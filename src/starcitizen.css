@@ -2191,6 +2191,52 @@ html {
   opacity: 1;
   transform: none;
 }
+/* The video and its shade: the part the compass's silhouette reveals. */
+.sccs__portal {
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+}
+/* The solid compass and the name under it, placed by reveal.js; only shown while the header opens out of it. */
+.sccs__art,
+.sccs__byline {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.sccs__art {
+  width: 894px;
+  height: auto;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0 50px rgba(224, 38, 46, 0.22));
+}
+.sccs__byline {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--sc-cs-brass-hi);
+}
+/* Opening out of the compass: the header pins over a run while it grows; the text follows the scroll. */
+.sccs.is-portal .sccs__run {
+  height: 250vh;
+}
+.sccs.is-portal .sccs__top {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 0;
+}
+.sccs.is-portal .sccs__art,
+.sccs.is-portal .sccs__byline {
+  display: block;
+}
+.sccs.is-portal .sccs__inner {
+  transition: none;
+}
 .sccs__eyebrow {
   color: #e06a6a;
 }
@@ -2552,8 +2598,11 @@ html {
     flex-direction: column;
     align-items: stretch;
   }
+  .sccs__portal,
   .sccs__media {
     position: relative;
+  }
+  .sccs__media {
     aspect-ratio: 16 / 9;
   }
   .sccs__shade {
@@ -2562,6 +2611,30 @@ html {
   .sccs__inner {
     padding: 8px 20px 40px;
     margin-top: -40px;
+  }
+  /* Opening out of the compass, the video fills the screen behind the text instead of sitting above it. */
+  .sccs.is-portal .sccs__top {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .sccs.is-portal .sccs__portal,
+  .sccs.is-portal .sccs__media {
+    position: absolute;
+    inset: 0;
+  }
+  .sccs.is-portal .sccs__media {
+    aspect-ratio: auto;
+  }
+  .sccs.is-portal .sccs__shade {
+    display: block;
+  }
+  .sccs.is-portal .sccs__inner {
+    margin-top: 0;
+    padding: 0 20px 36px;
+  }
+  .sccs__byline {
+    font-size: 11px;
+    letter-spacing: 0.4em;
   }
   .sccs__lead {
     font-size: 16px;

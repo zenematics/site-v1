@@ -1,87 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import { useMarkReveal } from './reveal.js';
 
 // BlightVeil's PvP recruitment (ORGS.blightveil in data.js): the logo's crimson and mint on near-black. Footage is
 // from their "vs Hyperion" video, cut before its outro (which has the old logo): a muted loop behind the header, three
 // clips that play while on screen, and the whole reel with sound in a dialog. Their tournament run is a YouTube
 // stream, embedded only when played.
 //
-// The header opens out of the mark, as the Zenderal page's sections open out of its emblem: the section pins
-// (.scbv__top over .scbv__run), the crimson mark rests in the middle of a black screen, then it fades as the footage
-// shows through its silhouette (mark-mask.png: the mark with its holes filled), which grows from the sun until the
-// sun covers the screen; then the header fades in. Reduced motion leaves a plain header.
+// The header opens out of the crimson mark (reveal.js), the footage showing through it as it grows from the sun.
 
 const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/blightveil/`;
 // mark.webp's size, and its sun (the largest solid circle above the V): centre as fractions of the art's width and
-// height, radius as a fraction of its width.
+// height, radius as a fraction of its width. mark-mask.png is the mark with its holes filled.
 const MARK = { w: 600, ratio: 858 / 600, cx: 0.5, cy: 0.2238, radius: 0.1536 };
-const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const ease = (x) => x * x * (3 - 2 * x);
-
-function useReveal(root) {
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const section = root.current;
-    const run = section.querySelector('.scbv__run');
-    const pin = run.querySelector('.scbv__top');
-    const portal = pin.querySelector('.scbv__portal');
-    const art = pin.querySelector('.scbv__art');
-    const byline = pin.querySelector('.scbv__byline');
-    const inner = pin.querySelector('.scbv__inner');
-    const shade = pin.querySelector('.scbv__shade');
-    const mask = `url(${DIR}mark-mask.png)`;
-    section.classList.add('is-portal');
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      // 0 as the pin sticks, 1 as it lets go; the mark rests at 0, so it scrolls in with the pin first.
-      const t = ramp(-run.getBoundingClientRect().top, 0, run.offsetHeight - pin.offsetHeight);
-      const text = ease(ramp(t, 0.55, 0.72));
-      inner.style.opacity = text.toFixed(3);
-      // Hidden until it fades in, so its buttons can't be clicked through the mark.
-      inner.style.visibility = text > 0 ? '' : 'hidden';
-      // The footage shows bright through the mark; the shade that keeps the text readable comes in with the text.
-      shade.style.opacity = (0.3 + 0.7 * text).toFixed(3);
-      if (t === 1) {
-        portal.style.maskImage = portal.style.maskSize = portal.style.maskPosition = '';
-        art.style.opacity = byline.style.opacity = '0';
-        return;
-      }
-      // The mark is centred at rest; it grows about the sun's centre until the sun covers the farthest corner.
-      const W = pin.offsetWidth;
-      const H = pin.offsetHeight;
-      const w0 = Math.min(W * 0.5, (H * 0.56) / MARK.ratio);
-      const ax = W / 2;
-      const ay = H / 2 - (0.5 - MARK.cy) * w0 * MARK.ratio;
-      const w1 = Math.hypot(Math.max(ax, W - ax), Math.max(ay, H - ay)) / MARK.radius;
-      const w = w0 * (w1 / w0) ** ease(ramp(t, 0.08, 0.6));
-      const h = w * MARK.ratio;
-      const x = ax - MARK.cx * w;
-      const y = ay - MARK.cy * h;
-      portal.style.maskImage = mask;
-      portal.style.maskSize = `${w.toFixed(1)}px ${h.toFixed(1)}px`;
-      portal.style.maskPosition = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-      const solid = 1 - ease(ramp(t, 0.04, 0.24));
-      art.style.opacity = solid.toFixed(3);
-      art.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(w / MARK.w).toFixed(4)})`;
-      byline.style.opacity = solid.toFixed(3);
-      byline.style.transform = `translate(${ax}px, ${(y + h + 28).toFixed(1)}px) translateX(-50%)`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    return () => {
-      removeEventListener('scroll', onScroll);
-      removeEventListener('resize', onScroll);
-      cancelAnimationFrame(frame);
-      section.classList.remove('is-portal');
-      for (const el of [portal, art, byline, inner, shade]) el.removeAttribute('style');
-    };
-  }, [root]);
-}
-
+const MASK = `${DIR}mark-mask.png`;
 // Plays while at least half on screen (and not under reduced motion), paused otherwise.
 function useInView(ref, { play = true } = {}) {
   useEffect(() => {
@@ -159,7 +90,7 @@ function Tournament({ t }) {
 
 export default function Blightveil({ org }) {
   const root = useRef(null);
-  useReveal(root);
+  useMarkReveal(root, { prefix: 'scbv', mark: MARK, mask: MASK });
   const dialog = useRef(null);
   const reel = useRef(null);
   const open = () => {

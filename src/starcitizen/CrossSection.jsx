@@ -1,12 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useMarkReveal } from './reveal.js';
 
 // Cross Section's piracy recruitment (ORGS.crossSection in data.js), in the colours of their compass-and-skull mark:
-// smoke black, steel, brass and a red glow. It opens on their logo reveal, which plays once when the section comes
-// on screen and holds on its last frame, the skull's eyes lit; the heading fades in as it ends. Then the job, step by
+// smoke black, steel, brass and a red glow. The header opens out of the compass (reveal.js): it rests solid on black
+// (compass-mark.webp, cut from their RSI logo), then their logo reveal video starts and shows through the compass's
+// silhouette as it grows until the dial covers the screen; the video holds on its last frame, the skull's eyes lit,
+// and the heading fades in. Then the job, step by
 // step, the crew's own clips (YouTube Shorts, one playing at a time), and what the crew is like. Reduced motion shows
 // the finished mark with everything in place.
 
 const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/cross-section/`;
+// compass-mark.webp's size, and its dial (the largest solid circle): centre as fractions of the art's width and
+// height, radius as a fraction of its width. compass-mask.png is its silhouette: the ring and the four points.
+const MARK = { w: 894, ratio: 848 / 894, cx: 0.5022, cy: 0.5, radius: 0.3546 };
+const MASK = `${DIR}compass-mask.png`;
 
 // The Shorts: posters in a row (a sideways strip on phones); playing one swaps it for the player, and any other that
 // was playing goes back to its poster.
@@ -53,62 +60,57 @@ function Clips({ clips }) {
 }
 
 export default function CrossSection({ org }) {
+  const root = useRef(null);
   const video = useRef(null);
-  // Reduced motion: the finished mark as a still, and no reveal.
+  // Reduced motion: the finished mark as a still, the heading in place, and no reveal.
   const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [done, setDone] = useState(still);
-
-  useEffect(() => {
-    const v = video.current;
-    if (done || !v) return;
-    let timer = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        v.play().catch(() => setDone(true));
-        // In case it never plays through (data saver, a stalled load), the text still comes in.
-        timer = setTimeout(() => setDone(true), 11000);
-      },
-      { threshold: 0.45 }
-    );
-    io.observe(v);
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-    };
-  }, [done]);
+  // The logo reveal plays once, as the compass starts to open.
+  useMarkReveal(root, { prefix: 'sccs', mark: MARK, mask: MASK, onOpen: () => video.current?.play().catch(() => {}) });
 
   return (
-    <section id="cross-section" className={`sccs${done ? ' is-done' : ''}`}>
-      <div className="sccs__top">
-        <div className="sccs__media">
-          {still ? (
-            <img src={`${DIR}compass.webp`} alt="" className="sccs__video" />
-          ) : (
-            <video
-              ref={video}
-              className="sccs__video"
-              muted
-              playsInline
-              preload="auto"
-              poster={`${DIR}compass-plain.webp`}
-              onEnded={() => setDone(true)}
-            >
-              <source src={`${DIR}reveal.webm`} type="video/webm" />
-              <source src={`${DIR}reveal.mp4`} type="video/mp4" />
-            </video>
-          )}
-        </div>
-        <div className="sccs__shade" aria-hidden="true" />
-        <div className="sccs__inner">
-          <div className="eyebrow-row">
-            <span className="eyebrow sccs__eyebrow">Org recruitment · {org.focus}</span>
-            <span className="sccs__sid">[{org.sid}]</span>
+    <section ref={root} id="cross-section" className={`sccs${still ? ' is-done' : ''}`}>
+      <div className="sccs__run">
+        <div className="sccs__top">
+          <div className="sccs__portal">
+            <div className="sccs__media">
+              {still ? (
+                <img src={`${DIR}compass.webp`} alt="" className="sccs__video" />
+              ) : (
+                <video
+                  ref={video}
+                  className="sccs__video"
+                  muted
+                  playsInline
+                  preload="auto"
+                  poster={`${DIR}compass-plain.webp`}
+                >
+                  <source src={`${DIR}reveal.webm`} type="video/webm" />
+                  <source src={`${DIR}reveal.mp4`} type="video/mp4" />
+                </video>
+              )}
+            </div>
+            <div className="sccs__shade" aria-hidden="true" />
           </div>
-          <h2 className="sccs__title">{org.name}</h2>
-          <p className="sccs__lead">{org.lead}</p>
-          <p className="sccs__kicker">{org.kicker}</p>
+          <img
+            src={`${DIR}compass-mark.webp`}
+            alt=""
+            className="sccs__art"
+            width="894"
+            height="848"
+            aria-hidden="true"
+          />
+          <span className="sccs__byline" aria-hidden="true">
+            {org.name}
+          </span>
+          <div className="sccs__inner">
+            <div className="eyebrow-row">
+              <span className="eyebrow sccs__eyebrow">Org recruitment · {org.focus}</span>
+              <span className="sccs__sid">[{org.sid}]</span>
+            </div>
+            <h2 className="sccs__title">{org.name}</h2>
+            <p className="sccs__lead">{org.lead}</p>
+            <p className="sccs__kicker">{org.kicker}</p>
+          </div>
         </div>
       </div>
 
