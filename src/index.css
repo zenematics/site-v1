@@ -496,6 +496,27 @@ a:hover {
   text-transform: uppercase;
   color: #d9d6d0;
 }
+/* A game with its own guides page (GUIDE_TAGS in Hero.jsx): the guides amber, with an arrow that nudges on hover. */
+.tag--link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-color: rgba(224, 149, 61, 0.7);
+  color: #f0c38b;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.tag--link:hover {
+  border-color: #e0953d;
+  background: rgba(224, 149, 61, 0.14);
+  color: #fff;
+}
+.tag__arrow {
+  letter-spacing: 0;
+  transition: transform 0.2s ease;
+}
+.tag--link:hover .tag__arrow {
+  transform: translateX(3px);
+}
 
 /* ---------- Buttons ---------- */
 .actions {

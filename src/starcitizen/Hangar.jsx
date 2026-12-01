@@ -1,0 +1,485 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { shipByName, thumbOf } from './ships.js';
+import SHOPS from './shops.json';
+
+// The loadouts: one ship at a time on a holo table in 3D (ship3d.js), picked from a strip grouped by the meta report's
+// roles, beside its spec card. A ship draws in as a hologram in its colour (its org's, or the page's amber), a scan
+// turns it solid nose to tail, then it idles, turning slowly; dragging the table turns it. Picking another runs the
+// scan back and fades it as the next one draws in. Each part on the card opens where it's sold in game (shops.json,
+// from UEX). `#loadout-<id>` opens a ship and scrolls here (the meta report and Cross Section link that way).
+
+const COLORS = { 'cross-section': '#ff6a4d', blightveil: '#b9dfd9' };
+const PLAIN = '#e0953d';
+const ORG_NAMES = { 'cross-section': 'Cross Section', blightveil: 'BlightVeil' };
+const colorOf = (l) => COLORS[l.org] ?? PLAIN;
+const ROLE_NAMES = { light: 'Light', medium: 'Medium', heavy: 'Heavy', interdiction: 'Interdiction' };
+
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => x * x * (3 - 2 * x);
+// Seconds: drawing in, then the scan to solid; the old ship's un-scan and fade; how long the new one waits.
+const DRAW = 0.9;
+const SCAN = [0.55, 1.2];
+const OUT = 0.5;
+const GAP = 0.18;
+
+function useReduced() {
+  const [reduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return reduced;
+}
+
+const fmt = (n) => (n == null ? '—' : n.toLocaleString('en-GB'));
+
+// Where a part is sold: the shops grouped by system, cheapest first in each.
+function Shops({ part }) {
+  const info = SHOPS.parts[part];
+  if (!info?.shops.length) {
+    return (
+      <p className="schangar__shopsnone">
+        Not sold in any shop UEX has on record: it comes fitted to the ship, so keep the stock one or swap it out.
+      </p>
+    );
+  }
+  const systems = [];
+  for (const s of info.shops) {
+    let g = systems.find((x) => x.name === s[0]);
+    if (!g) systems.push((g = { name: s[0], rows: [] }));
+    g.rows.push(s);
+  }
+  return (
+    <div className="schangar__shops">
+      {info.uex !== part && <p className="schangar__shopsname">Sold as {info.uex}</p>}
+      {systems.map((g) => (
+        <div key={g.name} className="schangar__sys">
+          <h5 className="schangar__sysname">
+            {g.name}
+            <span>
+              {g.rows.length} {g.rows.length === 1 ? 'shop' : 'shops'}
+            </span>
+          </h5>
+          <ul className="schangar__shoplist">
+            {g.rows.map(([, body, place, store, price]) => (
+              <li key={`${place}${store}`} className="schangar__shop">
+                <span className="schangar__place">
+                  {place}
+                  {body && <small>{body}</small>}
+                </span>
+                <span className="schangar__store">{store}</span>
+                <span className={`schangar__price${price === info.from ? ' is-low' : ''}`}>{fmt(price)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Card({ loadout }) {
+  const ship = shipByName(loadout.ship);
+  const [open, setOpen] = useState(null);
+  const stats = [
+    ['SCM', ship && `${fmt(ship.scm)} m/s`],
+    ['Boost', ship && `${fmt(ship.ab)} m/s`],
+    ['Mass', ship && `${fmt(Math.round(ship.mass / 1000))} t`],
+    ['Length', ship && `${fmt(ship.length)} m`],
+  ];
+  let row = 0;
+  return (
+    <article className="schangar__card" style={{ '--c': colorOf(loadout) }}>
+      <header className="schangar__cardhead">
+        <span className="eyebrow schangar__maker">
+          {ship?.maker} · {ship?.focus}
+        </span>
+        <h3 className="schangar__ship">{loadout.ship}</h3>
+        <p className="schangar__tagline">{loadout.tagline}</p>
+        <p className="schangar__blurb">{loadout.text}</p>
+      </header>
+      <dl className="schangar__stats">
+        {stats.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="schangar__hint">Tap a part for where to buy it.</p>
+      {loadout.groups.map((g) => (
+        <div key={g.name} className="schangar__group">
+          <h4 className="schangar__groupname">{g.name}</h4>
+          <ul className="schangar__slots">
+            {g.slots.map((s) => {
+              const part = s.pick ?? s.stock;
+              const key = `${g.name}${s.mount}${s.stock}`;
+              const on = open === key;
+              const from = SHOPS.parts[part]?.from;
+              return (
+                <li key={key} className={`schangar__slot${on ? ' is-open' : ''}`} style={{ '--row': row++ }}>
+                  <button
+                    type="button"
+                    className="schangar__slotbtn"
+                    aria-expanded={on}
+                    onClick={() => setOpen(on ? null : key)}
+                  >
+                    <span className="schangar__size">S{s.size}</span>
+                    <span className="schangar__part">
+                      {s.pick ? (
+                        <>
+                          <s className="schangar__stock">{s.stock}</s>
+                          <span className="schangar__pick">{s.pick}</span>
+                        </>
+                      ) : (
+                        s.stock
+                      )}
+                      <small className="schangar__mount">
+                        {s.mount}
+                        {s.why ? ` · ${s.why}` : ''}
+                      </small>
+                    </span>
+                    <span className="schangar__from">
+                      {from != null ? (
+                        <>
+                          <small>from</small>
+                          {fmt(from)}
+                        </>
+                      ) : (
+                        <small>Stock only</small>
+                      )}
+                    </span>
+                    <span className="schangar__qty">×{s.qty}</span>
+                  </button>
+                  {on && <Shops part={part} />}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      <p className="schangar__credit">
+        Prices in aUEC from{' '}
+        <a href={SHOPS.url} target="_blank" rel="noopener noreferrer">
+          {SHOPS.source}
+        </a>
+        ’s community reports, {SHOPS.updated}. Stock parts from{' '}
+        <a href={ship?.url} target="_blank" rel="noopener noreferrer">
+          RSI’s spec sheet
+        </a>
+        .
+      </p>
+      {loadout.org && (
+        <a href={`#${loadout.org}`} className="schangar__org">
+          Flown by {ORG_NAMES[loadout.org]} <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </article>
+  );
+}
+
+export default function Hangar({ loadouts, roles }) {
+  const reduced = useReduced();
+  const root = useRef(null);
+  const view = useRef(null);
+  const [current, setCurrent] = useState(0);
+  const [live, setLive] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const want = useRef(0);
+  const n = loadouts.length;
+  const loadout = loadouts[current];
+
+  // The strip: the loadouts under the meta report's roles, in that order (anything unranked last).
+  const groups = useMemo(() => {
+    const roleOf = (l) => roles.find((r) => Object.values(r.tiers).flat().includes(l.ship))?.id ?? 'other';
+    const ids = [...roles.map((r) => r.id), 'other'];
+    return ids
+      .map((id) => ({
+        id,
+        name: ROLE_NAMES[id] ?? 'Other',
+        items: loadouts.map((l, i) => ({ l, i })).filter(({ l }) => roleOf(l) === id),
+      }))
+      .filter((g) => g.items.length);
+  }, [loadouts, roles]);
+
+  // Picking keeps the address in step (without a history entry), so a ship can be linked.
+  const pick = (i) => {
+    want.current = i;
+    setCurrent(i);
+    history.replaceState(null, '', `#loadout-${loadouts[i].id}`);
+  };
+
+  // `#loadout-<id>` (on arrival, or a link on the page) opens that ship and brings the section up. Links are caught
+  // on click too: picking a ship already put its hash in the address, and following the same hash fires nothing.
+  useEffect(() => {
+    const open = (hash) => {
+      const id = /^#loadout-(.+)$/.exec(hash)?.[1];
+      const i = loadouts.findIndex((l) => l.id === id);
+      if (i < 0) return false;
+      want.current = i;
+      setCurrent(i);
+      root.current.scrollIntoView();
+      return true;
+    };
+    const onHash = () => open(location.hash);
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href^="#loadout-"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (open(a.hash)) {
+        e.preventDefault();
+        history.replaceState(null, '', a.hash);
+      }
+    };
+    onHash();
+    addEventListener('hashchange', onHash);
+    document.addEventListener('click', onClick);
+    return () => {
+      removeEventListener('hashchange', onHash);
+      document.removeEventListener('click', onClick);
+    };
+  }, [loadouts]);
+
+  useEffect(() => {
+    const box = view.current;
+    const stage = box.querySelector('.schangar__stage');
+    let cancelled = false;
+    let three = null;
+    let frame = 0;
+    let inView = false;
+    const ready = new Set();
+    const t0 = performance.now();
+    const now = () => (performance.now() - t0) / 1000;
+    // The ship on the table (`on`, entered at `since`, once it's loaded and the section is in view) and the one
+    // leaving it (`off`, from `offAt`, with how solid it was).
+    let on = -1;
+    let since = 0;
+    let off = -1;
+    let offAt = 0;
+    let offSolid = 1;
+    // Dragging turns the ship (yaw) and tips it (pitch); it keeps the turn when let go.
+    const drag = { yaw: 0, pitch: 0, x: 0, y: 0, id: null };
+
+    const enter = (i, t) => {
+      if (on >= 0 && on !== i) {
+        off = on;
+        offAt = t;
+        offSolid = reduced ? 1 : ease(clamp((t - since - SCAN[0]) / SCAN[1]));
+      }
+      on = i;
+      since = t + (off >= 0 && !reduced ? GAP : 0);
+      setLoading(false);
+    };
+
+    const poseOf = (i, t) => {
+      const sway = reduced ? 0 : Math.sin(t * 0.32) * 0.28;
+      const base = { yaw: -0.65 + sway + drag.yaw, pitch: 0.3 + drag.pitch, roll: 0, x: 0, y: 0.02, scale: 1 };
+      if (i === on) {
+        const e = t - since;
+        if (reduced) return { ...base, draw: 1, solid: 1, fade: 1 };
+        const spin = 1 - ease(clamp(e / 1.8));
+        return {
+          ...base,
+          draw: ease(clamp(e / DRAW)),
+          solid: ease(clamp((e - SCAN[0]) / SCAN[1])),
+          fade: 1,
+          yaw: base.yaw - 0.9 * spin,
+          roll: -0.22 * spin,
+          scale: 1 - 0.06 * spin,
+        };
+      }
+      if (i === off) {
+        const x = reduced ? 1 : clamp((t - offAt) / OUT);
+        return {
+          ...base,
+          draw: 1,
+          solid: offSolid * (1 - ease(clamp(x * 1.6))),
+          fade: 1 - ease(x),
+          x: 0.05 * ease(x),
+          scale: 1 - 0.08 * ease(x),
+        };
+      }
+      return { draw: 0, fade: 0 };
+    };
+
+    const loop = () => {
+      frame = 0;
+      if (!three) return;
+      const t = now();
+      const w = want.current;
+      // Ask for the wanted ship; it takes the table once it's in and the section has been seen.
+      if (w !== on && inView) {
+        three.load(w);
+        if (ready.has(w)) enter(w, t);
+        else setLoading(true);
+      }
+      if (off >= 0 && t - offAt > OUT) off = -1;
+      for (let i = 0; i < n; i++) three.set(i, poseOf(i, t));
+      if (inView) frame = requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(loop);
+    };
+
+    // Mount once the section is near; start the show once it's actually on screen.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || three) return;
+        near.disconnect();
+        import('./ship3d.js')
+          .then(({ mount }) => {
+            if (cancelled) return;
+            three = mount(
+              stage,
+              loadouts.map((l) => ({ model: l.model, nose: l.nose, color: colorOf(l) })),
+              (i) => {
+                ready.add(i);
+                setLive(true);
+                kick();
+              }
+            );
+            three.load(want.current);
+            kick();
+          })
+          .catch(() => {});
+      },
+      { rootMargin: '60% 0px' }
+    );
+    near.observe(box);
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        if (inView) kick();
+      },
+      { threshold: 0.3 }
+    );
+    seen.observe(box);
+    // Kicks the loop when the pick changes (the loop stops itself off screen).
+    const onPick = () => kick();
+    box.addEventListener('pick', onPick);
+
+    const down = (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      drag.id = e.pointerId;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      box.setPointerCapture(e.pointerId);
+      box.classList.add('is-dragging');
+    };
+    const move = (e) => {
+      if (e.pointerId !== drag.id) return;
+      drag.yaw += (e.clientX - drag.x) * 0.008;
+      drag.pitch = Math.max(-0.45, Math.min(0.45, drag.pitch + (e.clientY - drag.y) * 0.004));
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      kick();
+    };
+    const up = (e) => {
+      if (e.pointerId !== drag.id) return;
+      drag.id = null;
+      box.classList.remove('is-dragging');
+    };
+    box.addEventListener('pointerdown', down);
+    box.addEventListener('pointermove', move);
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
+
+    return () => {
+      cancelled = true;
+      near.disconnect();
+      seen.disconnect();
+      cancelAnimationFrame(frame);
+      box.removeEventListener('pick', onPick);
+      box.removeEventListener('pointerdown', down);
+      box.removeEventListener('pointermove', move);
+      box.removeEventListener('pointerup', up);
+      box.removeEventListener('pointercancel', up);
+      three?.dispose();
+    };
+  }, [loadouts, n, reduced]);
+
+  // Wake the table's loop when the pick changes, and bring its button into the strip when the strip scrolls
+  // sideways (phones).
+  useEffect(() => {
+    view.current?.dispatchEvent(new Event('pick'));
+    const strip = root.current.querySelector('.schangar__picker');
+    const btn = strip.querySelector('.schangar__pickbtn.is-on');
+    if (!btn || strip.scrollWidth <= strip.clientWidth) return;
+    const s = strip.getBoundingClientRect();
+    const b = btn.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+    if (b.left < s.left + pad || b.right > s.right - pad) {
+      strip.scrollBy({ left: b.left - s.left - pad, behavior: reduced ? 'auto' : 'smooth' });
+    }
+  }, [current, reduced]);
+
+  return (
+    <section ref={root} id="loadouts" className="schangar">
+      <div className="schangar__inner">
+        <header className="schangar__head">
+          <span className="eyebrow schangar__eyebrow">Loadouts</span>
+          <h2 className="schangar__title">On the holo table</h2>
+          <p className="schangar__text">
+            {n} combat ships, stock fits straight from RSI’s spec sheets. Pick one, drag it round, and open any part
+            for every shop that sells it.
+          </p>
+        </header>
+
+        <nav className="schangar__picker" aria-label="Ships">
+          {groups.map((g) => (
+            <div key={g.id} className="schangar__role">
+              <span className="schangar__rolename">{g.name}</span>
+              <div className="schangar__ships">
+                {g.items.map(({ l, i }) => {
+                  const thumb = thumbOf(shipByName(l.ship));
+                  return (
+                    <button
+                      key={l.id}
+                      type="button"
+                      className={`schangar__pickbtn${i === current ? ' is-on' : ''}`}
+                      style={{ '--c': colorOf(l) }}
+                      aria-pressed={i === current}
+                      onClick={() => pick(i)}
+                    >
+                      {thumb && <img src={thumb} alt="" loading="lazy" width="96" height="54" />}
+                      <span>{l.ship}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+
+        <div className="schangar__bay" style={{ '--c': colorOf(loadout) }}>
+          <div ref={view} className={`schangar__view${live ? ' is-live' : ''}`}>
+            <div className="schangar__grid" aria-hidden="true" />
+            <div className="schangar__table" aria-hidden="true" />
+            <p key={loadout.id} className="schangar__name" style={{ '--len': loadout.ship.length }} aria-hidden="true">
+              {loadout.ship}
+            </p>
+            <div className="schangar__stage" aria-hidden="true" />
+            <span className={`schangar__loading${loading ? ' is-on' : ''}`} aria-hidden="true">
+              Loading hologram
+            </span>
+            <span className="schangar__drag" aria-hidden="true">
+              Drag to turn
+            </span>
+            <div className="schangar__steps">
+              <button
+                type="button"
+                className="schangar__arrow"
+                aria-label="Previous ship"
+                onClick={() => pick((current + n - 1) % n)}
+              >
+                ‹
+              </button>
+              <span className="schangar__count">
+                {String(current + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+              </span>
+              <button type="button" className="schangar__arrow" aria-label="Next ship" onClick={() => pick((current + 1) % n)}>
+                ›
+              </button>
+            </div>
+          </div>
+          <Card key={loadout.id} loadout={loadout} />
+        </div>
+      </div>
+    </section>
+  );
+}

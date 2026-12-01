@@ -21,6 +21,7 @@ export default defineConfig({
         zenderal: resolve(import.meta.dirname, 'zenderal/index.html'),
         zenderalDocs: resolve(import.meta.dirname, 'zenderal/docs/index.html'),
         zenderalGuide: resolve(import.meta.dirname, 'zenderal/guide/index.html'),
+        starCitizen: resolve(import.meta.dirname, 'star-citizen/index.html'),
         ...guidePages,
       },
     },

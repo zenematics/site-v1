@@ -5,6 +5,13 @@ import YouTube from './YouTube.jsx';
 
 const ACCENT = { content: '#a975ff', contentText: '#6a2fd6', guides: '#e0953d', zenderal: '#c9c5bd' };
 
+// The games under Build Guides; those with a page link to it.
+export const GUIDE_TAGS = [
+  { name: 'LoreRim' },
+  { name: 'Enderal' },
+  { name: 'Star Citizen', href: `${import.meta.env.BASE_URL}star-citizen/` },
+];
+
 // Visual state for one panel given which panel (if any) is active.
 function panelState(i, active) {
   const idle = active == null;
@@ -307,9 +314,16 @@ export default function Hero({ zenderalStage = 'Beta' }) {
             Video and written walkthroughs for modlists and games — perks, spells, gear and the order to take them.
           </p>
           <div className="tags">
-            {['LoreRim', 'Enderal', 'Star Citizen'].map((t) => (
-              <span key={t} className="tag">{t}</span>
-            ))}
+            {GUIDE_TAGS.map((t) =>
+              t.href ? (
+                <a key={t.name} href={t.href} className="tag tag--link">
+                  {t.name}
+                  <span className="tag__arrow" aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <span key={t.name} className="tag">{t.name}</span>
+              )
+            )}
           </div>
           <div className="actions">
             <span aria-disabled="true" className="btn btn--disabled">
