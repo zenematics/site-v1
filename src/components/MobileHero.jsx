@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { LINKS, PANEL_VIDEOS, stageLabel } from '../config.js';
 import Logo from '../zenderal/Logo.jsx';
 import YouTube from './YouTube.jsx';
-import { GUIDE_TAGS } from './Hero.jsx';
+import { SC_BACKDROP, SC_BADGE, SC_CLIP, SC_LOGO, SC_MARK, SC_NOTICE, ScLinks, useOpenPlay } from './Hero.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -47,6 +47,20 @@ function Idle({ eyebrow, title, meta }) {
   );
 }
 
+// The Star Citizen video, in the band's video slot: plays muted (with controls) while the band is open.
+function BandClip({ on }) {
+  const ref = useRef(null);
+  useOpenPlay(ref, on);
+  return (
+    <div className="mband__video mband__video--wide">
+      <video ref={ref} muted loop playsInline controls preload="none" poster={`${SC_CLIP}.webp`} aria-label="Star Citizen PvP">
+        <source src={`${SC_CLIP}.webm`} type="video/webm" />
+        <source src={`${SC_CLIP}.mp4`} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
+
 export default function MobileHero({ zenderalStage = 'Beta' }) {
   const [active, setActive] = useState(null);
   const state = (i) => (active == null ? 'idle' : active === i ? 'on' : 'off');
@@ -83,42 +97,35 @@ export default function MobileHero({ zenderalStage = 'Beta' }) {
 
       <Band
         state={state(1)}
-        theme="guides"
-        label="Build Guides"
+        theme="starcitizen"
+        label="Star Citizen"
         accent="#e0953d"
         onOpen={() => setActive(1)}
         back={
           <>
-            <img src={`${BASE}uploads/guides-bg-home.webp`} alt="" className="mband__bg" />
+            {/* The Fankit wallpaper, unfiltered: a dark layer dims it instead. */}
+            <img src={SC_BACKDROP} alt="" className="mband__bg mband__bg--asis" />
+            <div className="mband__dim" />
             <div className="mband__scrim" />
           </>
         }
-        idle={<Idle eyebrow="Guides" title="Build Guides" meta="LoreRim · Star Citizen" />}
+        mark={SC_MARK}
+        idle={<Idle eyebrow="PvP · Piracy" title="Star Citizen" meta="Meta · Loadouts · Orgs" />}
       >
-        <span className="eyebrow mband__eyebrow">Guides</span>
-        <h2 className="panel__title panel__title--metal mband__heading">Build Guides</h2>
+        <BandClip on={state(1) === 'on'} />
+        <span className="eyebrow mband__eyebrow">PvP · Piracy</span>
+        <h2 className="panel__sclogo mband__sclogo">
+          <img src={SC_LOGO} alt="Star Citizen" width="1280" height="175" />
+        </h2>
         <p className="mband__desc">
-          Video and written walkthroughs for modlists and games — perks, spells, gear and the order to take them.
+          Ship meta reports, PvP loadouts with crafted parts, and the orgs Zen flies with: BlightVeil for PvP, Cross
+          Section for piracy.
         </p>
-        <div className="tags">
-          {GUIDE_TAGS.map((t) =>
-            t.href ? (
-              <a key={t.name} href={t.href} className="tag tag--link">
-                {t.name}
-                <span className="tag__arrow" aria-hidden="true">→</span>
-              </a>
-            ) : (
-              <span key={t.name} className="tag">{t.name}</span>
-            )
-          )}
-        </div>
-        <div className="actions">
-          <span aria-disabled="true" className="btn btn--disabled">
-            Browse guides
-            <span className="btn__divider" />
-            <span style={{ color: '#e0953d' }}>Coming soon</span>
-          </span>
-        </div>
+        <ScLinks />
+        <p className="panel__legal">
+          <img src={SC_BADGE} alt="Made by the community" width="192" height="192" />
+          {SC_NOTICE}
+        </p>
       </Band>
 
       <Band

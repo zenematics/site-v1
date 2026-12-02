@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import { entryOf } from './data.js';
 import { shipByName, thumbOf } from './ships.js';
 
-// The ship meta report (META in data.js): a role switch over a tier board, and the picked ship's numbers against the
-// rest of the board, why it sits there and what counters it. Movers since the last report and how it's ranked follow.
-// With `sample` set the board is the template's placeholder read, and says so.
+// The ship meta report (META in data.js): Zen's picks grouped by the job they do, not ranked. A tab per section
+// (dogfighting, piracy, fleet), a row per group of ships, and the picked ship's numbers against the rest of its
+// section, with any note on what it's for and a link to its loadout when the hangar has one.
 
 const STATS = [
   { key: 'scm', label: 'SCM speed', unit: 'm/s' },
@@ -13,43 +14,34 @@ const STATS = [
   { key: 'roll', label: 'Roll', unit: '°/s' },
   { key: 'mass', label: 'Mass', unit: 't', scale: 1 / 1000 },
 ];
-const RANK = { S: 0, A: 1, B: 2, C: 3 };
 // The hangar opens a ship from its hash (Hangar.jsx).
 const loadoutUrl = (l) => `#loadout-${l.id}`;
-
-function trendOf(change) {
-  if (!change) return null;
-  if (change.from == null) return { cls: 'new', label: 'New', text: 'New this report' };
-  const up = RANK[change.to] < RANK[change.from];
-  return { cls: up ? 'up' : 'down', label: up ? '▲' : '▼', text: `${change.from} → ${change.to}` };
-}
 
 const fmtDate = (iso) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-export default function Meta({ meta, loadouts }) {
-  const [roleId, setRoleId] = useState(meta.roles[0].id);
-  const role = meta.roles.find((r) => r.id === roleId);
-  const firstOf = (r) => meta.tiers.map((t) => r.tiers[t.id]?.[0]).find(Boolean);
-  const [picked, setPicked] = useState(() => firstOf(meta.roles[0]));
-  const changes = useMemo(() => new Map(meta.changes.map((c) => [c.ship, c])), [meta]);
-  const total = meta.roles.reduce((n, r) => n + Object.values(r.tiers).flat().length, 0);
+// A section's ships as { name, note, group }, in order.
+const entriesOf = (section) =>
+  section.groups.flatMap((g) => g.ships.map((s) => ({ ...entryOf(s), group: g })));
 
-  const pickRole = (r) => {
-    setRoleId(r.id);
-    setPicked(firstOf(r));
+export default function Meta({ meta, loadouts }) {
+  const [sectionId, setSectionId] = useState(meta.sections[0].id);
+  const section = meta.sections.find((s) => s.id === sectionId);
+  const entries = entriesOf(section);
+  const [picked, setPicked] = useState(() => entriesOf(meta.sections[0])[0].name);
+  const total = new Set(meta.sections.flatMap((s) => entriesOf(s).map((e) => e.name))).size;
+
+  const pickSection = (s) => {
+    setSectionId(s.id);
+    setPicked(entriesOf(s)[0].name);
   };
 
-  // Everything on this role's board, for the stat bars' scale.
-  const board = Object.values(role.tiers)
-    .flat()
-    .map(shipByName)
-    .filter(Boolean);
-  const ship = shipByName(picked);
-  const tierOf = (name) => meta.tiers.find((t) => role.tiers[t.id]?.includes(name))?.id;
-  const note = meta.notes[picked] || {};
-  const loadout = loadouts.find((l) => l.ship === picked);
-  const trend = trendOf(changes.get(picked));
+  // Everything in this section, for the stat bars' scale.
+  const board = entries.map((e) => shipByName(e.name)).filter(Boolean);
+  const entry = entries.find((e) => e.name === picked) ?? entries[0];
+  const ship = shipByName(entry.name);
+  const note = meta.notes[entry.name] || {};
+  const loadout = loadouts.find((l) => l.ship === entry.name);
 
   return (
     <section id="meta" className="scmeta">
@@ -57,7 +49,6 @@ export default function Meta({ meta, loadouts }) {
         <header className="scmeta__head">
           <div className="eyebrow-row">
             <span className="eyebrow scmeta__eyebrow">Ship meta report</span>
-            {meta.sample && <span className="scmeta__badge">Template · sample tiers</span>}
           </div>
           <h2 className="scmeta__title">
             The meta <span className="scmeta__patch">{meta.patch}</span>
@@ -73,72 +64,63 @@ export default function Meta({ meta, loadouts }) {
               <dd>{fmtDate(meta.updated)}</dd>
             </div>
             <div>
-              <dt>Ranked</dt>
-              <dd>{total} ships</dd>
+              <dt>Ships</dt>
+              <dd>{total}</dd>
             </div>
           </dl>
         </header>
 
-        <div className="scmeta__roles" role="tablist" aria-label="Role">
-          {meta.roles.map((r) => (
+        <div className="scmeta__roles" role="tablist" aria-label="Section">
+          {meta.sections.map((s) => (
             <button
-              key={r.id}
+              key={s.id}
               type="button"
               role="tab"
-              aria-selected={r.id === roleId}
-              className={`scmeta__role${r.id === roleId ? ' is-on' : ''}`}
-              onClick={() => pickRole(r)}
+              aria-selected={s.id === sectionId}
+              className={`scmeta__role${s.id === sectionId ? ' is-on' : ''}`}
+              onClick={() => pickSection(s)}
             >
-              {r.name}
-              <span className="scmeta__count">{Object.values(r.tiers).flat().length}</span>
+              {s.name}
+              <span className="scmeta__count">{entriesOf(s).length}</span>
             </button>
           ))}
         </div>
 
         <div className="scmeta__board">
-          <div className="scmeta__tiers" role="tabpanel" aria-label={role.name}>
-            <p className="scmeta__blurb">{role.blurb}</p>
-            {meta.tiers.map((t) => {
-              const names = role.tiers[t.id] || [];
-              return (
-                <div key={t.id} className="scmeta__tier" data-tier={t.id}>
-                  <div className="scmeta__tierlabel">
-                    <b>{t.id}</b>
-                    <small>{t.name}</small>
-                  </div>
-                  <ul className="scmeta__ships">
-                    {names.map((name) => {
-                      const s = shipByName(name);
-                      const tr = trendOf(changes.get(name));
-                      return (
-                        <li key={name}>
-                          <button
-                            type="button"
-                            className={`scmeta__ship${name === picked ? ' is-on' : ''}`}
-                            onClick={() => setPicked(name)}
-                            aria-pressed={name === picked}
-                          >
-                            {thumbOf(s) ? (
-                              <img src={thumbOf(s)} alt="" className="scmeta__thumb" loading="lazy" />
-                            ) : (
-                              <span className="scmeta__thumb" />
-                            )}
-                            <span className="scmeta__shipname">{name}</span>
-                            <span className="scmeta__maker">{s?.makerCode}</span>
-                            {tr && (
-                              <span className={`scmeta__trend scmeta__trend--${tr.cls}`} title={tr.text}>
-                                {tr.label}
-                              </span>
-                            )}
-                          </button>
-                        </li>
-                      );
-                    })}
-                    {!names.length && <li className="scmeta__empty">Nothing here this patch</li>}
-                  </ul>
+          <div className="scmeta__groups" role="tabpanel" aria-label={section.name}>
+            <p className="scmeta__blurb">{section.blurb}</p>
+            {section.groups.map((g) => (
+              <div key={g.id} className="scmeta__group">
+                <div className="scmeta__grouplabel">
+                  <b>{g.name}</b>
+                  <small>{g.blurb}</small>
                 </div>
-              );
-            })}
+                <ul className="scmeta__ships">
+                  {g.ships.map((raw) => {
+                    const e = entryOf(raw);
+                    const s = shipByName(e.name);
+                    return (
+                      <li key={e.name}>
+                        <button
+                          type="button"
+                          className={`scmeta__ship${e.name === entry.name ? ' is-on' : ''}`}
+                          onClick={() => setPicked(e.name)}
+                          aria-pressed={e.name === entry.name}
+                        >
+                          {thumbOf(s) ? (
+                            <img src={thumbOf(s)} alt="" className="scmeta__thumb" loading="lazy" />
+                          ) : (
+                            <span className="scmeta__thumb" />
+                          )}
+                          <span className="scmeta__shipname">{e.name}</span>
+                          <span className="scmeta__maker">{e.note ?? s?.makerCode}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
 
           <aside className="scmeta__detail" aria-live="polite">
@@ -146,15 +128,13 @@ export default function Meta({ meta, loadouts }) {
               <>
                 <div className="scmeta__hero">
                   {thumbOf(ship) && <img key={ship.id} src={thumbOf(ship)} alt="" className="scmeta__heroimg" />}
-                  <span className={`scmeta__tierchip scmeta__tierchip--${tierOf(picked)}`}>{tierOf(picked)}</span>
+                  <span className="scmeta__chip">{entry.group.name}</span>
                 </div>
                 <span className="eyebrow scmeta__detailmaker">
                   {ship.maker} · {ship.focus}
                 </span>
-                <h3 className="scmeta__detailname">
-                  {ship.name}
-                  {trend && <span className={`scmeta__trend scmeta__trend--${trend.cls}`}>{trend.text}</span>}
-                </h3>
+                <h3 className="scmeta__detailname">{ship.name}</h3>
+                {entry.note && <p className="scmeta__use">{entry.note}.</p>}
                 <ul className="scmeta__bars">
                   {STATS.map((st) => {
                     const v = ship[st.key];
@@ -174,10 +154,10 @@ export default function Meta({ meta, loadouts }) {
                     );
                   })}
                 </ul>
-                <p className="scmeta__barnote">Bars against the best on this board · RSI ship matrix</p>
+                <p className="scmeta__barnote">Bars against the best in {section.name.toLowerCase()} · RSI ship matrix</p>
                 {note.why && (
                   <p className="scmeta__note">
-                    <b>Why it’s here</b>
+                    <b>Why</b>
                     {note.why}
                   </p>
                 )}
@@ -202,35 +182,6 @@ export default function Meta({ meta, loadouts }) {
               <p className="scmeta__note">Pick a ship.</p>
             )}
           </aside>
-        </div>
-
-        <div className="scmeta__foot">
-          <div className="scmeta__changes">
-            <h3 className="scmeta__subhead">Movers since the last report</h3>
-            <ul>
-              {meta.changes.map((c) => {
-                const tr = trendOf(c);
-                return (
-                  <li key={c.ship}>
-                    <span className={`scmeta__trend scmeta__trend--${tr.cls}`}>{tr.label}</span>
-                    <b>{c.ship}</b>
-                    <span className="scmeta__move">
-                      {c.from ?? '—'} → {c.to}
-                    </span>
-                    <span className="scmeta__why">{c.note}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="scmeta__method">
-            <h3 className="scmeta__subhead">How it’s ranked</h3>
-            <ul>
-              {meta.method.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>

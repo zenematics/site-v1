@@ -1,0 +1,662 @@
+{
+ "source": "https://api.star-citizen.wiki/api/locations/positions",
+ "fetched": "2026-12-02",
+ "systems": {
+  "stanton": {
+   "ARC-L1 Wide Forest Station": [
+    16.7292,
+    -19.942
+   ],
+   "ARC-L2 Lively Pathway Station": [
+    20.451,
+    -24.3681
+   ],
+   "ARC-L3 Modern Express Station": [
+    -25.0455,
+    14.4633
+   ],
+   "ARC-L4 Faint Glen Station": [
+    28.4761,
+    5.0189
+   ],
+   "ARC-L5 Yellow Core Station": [
+    -9.8958,
+    -27.1752
+   ],
+   "Aberdeen": [
+    12.9058,
+    0.041
+   ],
+   "ArcCorp": [
+    18.5877,
+    -22.1519
+   ],
+   "Area18": [
+    18.5869,
+    -22.152
+   ],
+   "Arial": [
+    12.8927,
+    -0.0315
+   ],
+   "Baijini Point": [
+    18.5869,
+    -22.1522
+   ],
+   "CRU-L1 Ambitious Dream Station": [
+    -17.0688,
+    -2.3995
+   ],
+   "CRU-L4 Shallow Fields Station": [
+    -7.1738,
+    -17.7501
+   ],
+   "CRU-L5 Beautiful Glen Station": [
+    -11.785,
+    15.0912
+   ],
+   "Calliope": [
+    22.5258,
+    37.2026
+   ],
+   "Cellin": [
+    -18.9876,
+    -2.709
+   ],
+   "Clio": [
+    22.4474,
+    37.2805
+   ],
+   "Comm Array ST1-02": [
+    12.8303,
+    0.1144
+   ],
+   "Comm Array ST1-13": [
+    12.8926,
+    -0.031
+   ],
+   "Comm Array ST1-48": [
+    12.793,
+    -0.0741
+   ],
+   "Comm Array ST1-61": [
+    12.8514,
+    -0.0008
+   ],
+   "Comm Array ST1-92": [
+    12.9053,
+    0.0409
+   ],
+   "Comm Array ST2-28": [
+    -18.9874,
+    -2.7087
+   ],
+   "Comm Array ST2-47": [
+    -18.931,
+    -2.6103
+   ],
+   "Comm Array ST2-55": [
+    -18.9636,
+    -2.6562
+   ],
+   "Comm Array ST2-76": [
+    -19.0228,
+    -2.6145
+   ],
+   "Comm Array ST3-18": [
+    18.7032,
+    -22.1216
+   ],
+   "Comm Array ST3-35": [
+    18.38,
+    -22.0007
+   ],
+   "Comm Array ST3-90": [
+    18.5884,
+    -22.1526
+   ],
+   "Comm Array ST4-22": [
+    22.4607,
+    37.1838
+   ],
+   "Comm Array ST4-31": [
+    22.5261,
+    37.2031
+   ],
+   "Comm Array ST4-59": [
+    22.4472,
+    37.281
+   ],
+   "Comm Array ST4-64": [
+    22.4365,
+    37.2906
+   ],
+   "Covalex Shipping Hub Gundo": [
+    -18.9308,
+    -2.6097
+   ],
+   "Crusader": [
+    -18.9622,
+    -2.665
+   ],
+   "Daymar": [
+    -18.9305,
+    -2.6102
+   ],
+   "Euterpe": [
+    22.4361,
+    37.2904
+   ],
+   "Everus Harbor": [
+    12.8499,
+    -0.0009
+   ],
+   "Grim HEX": [
+    -19.0235,
+    -2.6136
+   ],
+   "HUR-L1 Green Glade Station": [
+    11.5614,
+    -0.0003
+   ],
+   "HUR-L2 Faithful Dream Station": [
+    14.1396,
+    -0.002
+   ],
+   "HUR-L3 Thundering Express Station": [
+    -12.8447,
+    -0.0016
+   ],
+   "HUR-L4 Melodic Fields Station": [
+    6.4276,
+    11.1248
+   ],
+   "HUR-L5 High Course Station": [
+    6.4257,
+    -11.1284
+   ],
+   "Hurston": [
+    12.8505,
+    0
+   ],
+   "Ita": [
+    12.8302,
+    0.1149
+   ],
+   "Lorville": [
+    12.8501,
+    -0.0008
+   ],
+   "Lyria": [
+    18.7036,
+    -22.1217
+   ],
+   "MIC-L1 Shallow Frontier Station": [
+    20.2158,
+    33.4671
+   ],
+   "MIC-L2 Long Forest Station": [
+    24.7138,
+    40.9129
+   ],
+   "MIC-L3 Endless Odyssey Station": [
+    -22.4522,
+    -37.1799
+   ],
+   "MIC-L4 Red Crossroads Station": [
+    -20.9687,
+    38.0561
+   ],
+   "MIC-L5 Modern Icarus Station": [
+    43.4486,
+    -0.8577
+   ],
+   "Magda": [
+    12.7927,
+    -0.0745
+   ],
+   "New Babbage": [
+    22.4626,
+    37.1862
+   ],
+   "Nyx Gateway": [
+    -62.2843,
+    23.4676
+   ],
+   "Orison": [
+    -18.9569,
+    -2.6658
+   ],
+   "Port Tressler": [
+    22.4626,
+    37.1863
+   ],
+   "Pyro Gateway": [
+    3.3105,
+    -27.9794
+   ],
+   "Security Post Kareah": [
+    -18.9876,
+    -2.7094
+   ],
+   "Seraphim Station": [
+    -18.9563,
+    -2.6663
+   ],
+   "Stanton": [
+    0,
+    0
+   ],
+   "Terra Gateway": [
+    51.1182,
+    -5.27
+   ],
+   "Wala": [
+    18.3796,
+    -22.0005
+   ],
+   "Wikelo Emporium Dasi Station": [
+    14.3334,
+    2.0012
+   ],
+   "Wikelo Emporium Kinga Station": [
+    23.7614,
+    39.2254
+   ],
+   "Wikelo Emporium Selo Station": [
+    -20.1566,
+    -1.2631
+   ],
+   "Yela": [
+    -19.0229,
+    -2.614
+   ],
+   "microTech": [
+    22.4621,
+    37.1857
+   ]
+  },
+  "pyro": {
+   "Adir": [
+    42.2638,
+    -7.3557
+   ],
+   "Bloom": [
+    -8.9008,
+    -15.4171
+   ],
+   "Checkmate": [
+    1.8334,
+    10.4345
+   ],
+   "Cluster BGR-560": [
+    -13.9507,
+    -12.4677
+   ],
+   "Cluster CAJ-445": [
+    -5.4817,
+    -21.4912
+   ],
+   "Cluster DLO-486": [
+    -31.8983,
+    -55.8188
+   ],
+   "Cluster EMM-567": [
+    -54.5008,
+    -42.445
+   ],
+   "Cluster FSN-704": [
+    42.745,
+    -7.2433
+   ],
+   "Cluster GRP-839": [
+    42.494,
+    -7.2991
+   ],
+   "Cluster HJS-232": [
+    -55.619,
+    -47.8427
+   ],
+   "Cluster JWY-925": [
+    -1.0725,
+    -38.7314
+   ],
+   "Cluster KKE-717": [
+    46.4284,
+    -6.1902
+   ],
+   "Cluster LHB-976": [
+    -57.7188,
+    -24.8306
+   ],
+   "Cluster MNK-833": [
+    -38.6251,
+    -38.3062
+   ],
+   "Cluster NBD-102": [
+    13.8098,
+    15.3869
+   ],
+   "Cluster RSC-340": [
+    41.0785,
+    -5.7233
+   ],
+   "Cluster WDH-387": [
+    38.7756,
+    -6.7838
+   ],
+   "Cluster YKA-011": [
+    42.2893,
+    -7.6141
+   ],
+   "Dudley & Daughters": [
+    23.3426,
+    -64.226
+   ],
+   "Endgame": [
+    48.2968,
+    48.292
+   ],
+   "Fairo": [
+    42.4031,
+    -7.4985
+   ],
+   "Fuego": [
+    42.3645,
+    -7.3284
+   ],
+   "Gaslight": [
+    46.4944,
+    -8.1909
+   ],
+   "Ignis": [
+    42.2969,
+    -7.5086
+   ],
+   "Megumi Refueling": [
+    -59.1456,
+    34.1455
+   ],
+   "Monox": [
+    9.1984,
+    5.3107
+   ],
+   "Nyx Gateway": [
+    32.994,
+    -38.1517
+   ],
+   "Orbituary": [
+    -8.9004,
+    -15.4178
+   ],
+   "PYAM-EXHANG-0-1": [
+    1.0148,
+    -2.2171
+   ],
+   "PYAM-SUPVISR-3-4": [
+    8.9006,
+    -15.4001
+   ],
+   "PYAM-SUPVISR-3-5": [
+    -11.4467,
+    13.6119
+   ],
+   "Patch City": [
+    11.4453,
+    13.6223
+   ],
+   "Pyro": [
+    0,
+    0
+   ],
+   "Pyro I": [
+    1.72,
+    -8.092
+   ],
+   "Pyro IV": [
+    42.6145,
+    -7.273
+   ],
+   "Pyro V": [
+    42.2853,
+    -7.4546
+   ],
+   "RAB-ALPHA": [
+    -2.3973,
+    7.2673
+   ],
+   "RAB-BRAVO": [
+    -16.6677,
+    1.9431
+   ],
+   "RAB-CHARLIE": [
+    -2.066,
+    -16.0912
+   ],
+   "RAB-COOK": [
+    -60.6956,
+    -43.7044
+   ],
+   "RAB-DELTA": [
+    42.114,
+    -7.521
+   ],
+   "RAB-ECHO": [
+    42.6389,
+    -7.3328
+   ],
+   "RAB-FOXTROT": [
+    28.676,
+    0.8712
+   ],
+   "RAB-GULF": [
+    -13.17,
+    -24.0824
+   ],
+   "RAB-HELIO": [
+    42.2026,
+    -2.8056
+   ],
+   "RAB-IGNITION": [
+    -12.1743,
+    12.999
+   ],
+   "RAB-ION": [
+    -49.2856,
+    -48.833
+   ],
+   "RAB-JAK": [
+    51.6758,
+    0.3297
+   ],
+   "RAB-KILO": [
+    10.8241,
+    14.0561
+   ],
+   "RAB-LAMDA": [
+    42.5624,
+    -7.2616
+   ],
+   "RAB-LYNX": [
+    -54.2639,
+    -39.3289
+   ],
+   "RAB-MAT": [
+    -39.5149,
+    -21.2875
+   ],
+   "RAB-NOVEMBER": [
+    8.2779,
+    -6.1882
+   ],
+   "RAB-OVER": [
+    42.6032,
+    -7.1983
+   ],
+   "RAB-POINT": [
+    38.2139,
+    -7.1716
+   ],
+   "RAB-QUAGMIRE": [
+    54.0783,
+    -14.4146
+   ],
+   "RAB-ROTH": [
+    24.9009,
+    -12.4142
+   ],
+   "RAB-SIERRA": [
+    46.3909,
+    -8.877
+   ],
+   "RAB-TUNG": [
+    -3.1698,
+    8.674
+   ],
+   "RAB-ULTRA": [
+    -28.2059,
+    -33.3948
+   ],
+   "RAB-VICTORY": [
+    46.1969,
+    -4.7552
+   ],
+   "RAB-WHISKEY": [
+    -8.3813,
+    -17.6976
+   ],
+   "RAB-XENO": [
+    27.6986,
+    -23.6946
+   ],
+   "RAB-YORK": [
+    0.9431,
+    -13.8592
+   ],
+   "RAB-ZETA": [
+    45.1983,
+    -11.4839
+   ],
+   "Rat's Nest": [
+    3.7326,
+    -42.7669
+   ],
+   "Rod's Fuel 'N Supplies": [
+    14.6643,
+    40.3386
+   ],
+   "Ruin Station": [
+    -52.3368,
+    -43.9179
+   ],
+   "Stanton Gateway": [
+    -37.6092,
+    37.4357
+   ],
+   "Starlight Service Station": [
+    -7.7566,
+    -14.0089
+   ],
+   "Terminus": [
+    -52.3365,
+    -43.9182
+   ],
+   "Vatra": [
+    42.2167,
+    -7.4262
+   ],
+   "Vuur": [
+    42.1644,
+    -7.5825
+   ]
+  },
+  "nyx": {
+   "Levski": [
+    -9.6417,
+    -11.4907
+   ],
+   "Nyx": [
+    0,
+    0
+   ],
+   "Nyx I": [
+    6.4952,
+    -3.75
+   ],
+   "Nyx II": [
+    -3.5912,
+    9.8668
+   ],
+   "Nyx III": [
+    -29.1097,
+    -24.4259
+   ],
+   "People's Service Station Alpha": [
+    -45.8043,
+    -14.3513
+   ],
+   "People's Service Station Delta": [
+    -6.4325,
+    -47.567
+   ],
+   "People's Service Station Lambda": [
+    43.3278,
+    20.6568
+   ],
+   "People's Service Station Theta": [
+    40.4727,
+    -25.8063
+   ],
+   "Pyro Gateway": [
+    -12,
+    20.7846
+   ],
+   "QV Breaker Station BRK-127": [
+    47.2704,
+    -8.335
+   ],
+   "QV Breaker Station BRK-204": [
+    -45.105,
+    16.4169
+   ],
+   "QV Breaker Station BRK-320": [
+    -27.5312,
+    39.3186
+   ],
+   "QV Breaker Station BRK-425": [
+    27.531,
+    -39.3184
+   ],
+   "QV Breaker Station BRK-546": [
+    16.4169,
+    45.1052
+   ],
+   "Stanton Gateway": [
+    -13.4999,
+    -23.3827
+   ],
+   "Transit Point Glaciem Alpha": [
+    -13.5924,
+    6.3382
+   ],
+   "Transit Point Glaciem Bravo": [
+    9.6402,
+    -11.4888
+   ],
+   "Transit Point Glaciem Charlie": [
+    9.6402,
+    11.4888
+   ]
+  }
+ },
+ "links": [
+  [
+   "nyx",
+   "pyro"
+  ],
+  [
+   "pyro",
+   "stanton"
+  ]
+ ]
+}

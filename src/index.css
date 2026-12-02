@@ -157,6 +157,14 @@ a:hover {
   object-position: center;
   transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
 }
+/* Dims art that can't take filters (see PhotoLayers' asIs). */
+.panel__dim {
+  position: absolute;
+  inset: 0;
+  background: #07080a;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
 .panel__shade {
   position: absolute;
   inset: 0;
@@ -417,6 +425,52 @@ a:hover {
   width: 100%;
   height: 100%;
 }
+/* The Star Citizen panel's video: cropped to its widescreen frame, so the slot is wider than 16:9. */
+.panel__video--wide {
+  width: min(var(--video-room, calc(100cqw - 112px)), calc(var(--avail) * 1280 / 548));
+  aspect-ratio: 1280 / 548;
+  background: #000;
+}
+.panel__video video,
+.mband__video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.mband__video--wide {
+  aspect-ratio: 1280 / 548;
+}
+/* The official Star Citizen logo as the panel's title: CIG's Fankit image, never recoloured or given effects. */
+.panel__sclogo {
+  margin: 4px 0 2px;
+  line-height: 0;
+}
+.panel__sclogo img {
+  display: block;
+  width: min(520px, 100%);
+  height: auto;
+}
+.mband__sclogo img {
+  width: min(340px, 100%);
+}
+/* CIG's Made By The Community logo and trademark notice (the Fankit asks for them on a fan site's home page). */
+.panel__legal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 0;
+  max-width: 560px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #8d887f;
+}
+.panel__legal img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
 .panel__title {
   margin: 0;
   font-family: inherit;
@@ -496,27 +550,6 @@ a:hover {
   text-transform: uppercase;
   color: #d9d6d0;
 }
-/* A game with its own guides page (GUIDE_TAGS in Hero.jsx): the guides amber, with an arrow that nudges on hover. */
-.tag--link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-color: rgba(224, 149, 61, 0.7);
-  color: #f0c38b;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.tag--link:hover {
-  border-color: #e0953d;
-  background: rgba(224, 149, 61, 0.14);
-  color: #fff;
-}
-.tag__arrow {
-  letter-spacing: 0;
-  transition: transform 0.2s ease;
-}
-.tag--link:hover .tag__arrow {
-  transform: translateX(3px);
-}
 
 /* ---------- Buttons ---------- */
 .actions {
@@ -538,12 +571,32 @@ a:hover {
 .actions--lead .btn:first-child {
   grid-column: 1 / -1;
 }
+/* The lead button over pairs (the Star Citizen panel's five links). */
+.actions--pairs {
+  grid-template-columns: repeat(2, auto);
+}
 @media (max-width: 759px) {
   .actions--lead {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-self: stretch;
     gap: 10px;
+  }
+  .actions--pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* A coming-soon button stacks its label over "Soon" to fit half the row. */
+  .actions--pairs .btn--disabled {
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .actions--pairs .btn__divider {
+    display: none;
+  }
+  .actions--pairs .btn--disabled > span:last-child {
+    font-size: 10px;
   }
   .actions--lead .btn {
     padding-left: 8px;
@@ -597,6 +650,7 @@ a:hover {
 .btn--disabled {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #8d887f;
@@ -802,6 +856,23 @@ a:hover {
 }
 .mband.is-off .mband__bg {
   filter: brightness(0.3) saturate(0.3);
+}
+/* Art that can't take filters (the Star Citizen band's Fankit wallpaper): a dark layer dims it instead. */
+.mband .mband__bg.mband__bg--asis {
+  filter: none;
+}
+.mband__dim {
+  position: absolute;
+  inset: 0;
+  background: #07080a;
+  opacity: 0.45;
+  transition: opacity 0.8s ease;
+}
+.mband.is-on .mband__dim {
+  opacity: 0.2;
+}
+.mband.is-off .mband__dim {
+  opacity: 0.72;
 }
 /* The open band is tall and crops the art's sides, so it drifts across them. */
 .mband.is-on .mband__bg {

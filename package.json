@@ -12,7 +12,8 @@
     "import:prophecy": "node scripts/import-prophecy.mjs",
     "gen:guide": "node scripts/gen-guide-pages.mjs",
     "import:ships": "node scripts/import-ships.mjs",
-    "import:shops": "node scripts/import-shops.mjs"
+    "import:shops": "node scripts/import-shops.mjs",
+    "import:systems": "node scripts/import-systems.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

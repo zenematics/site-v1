@@ -4,7 +4,7 @@
 // With no path it fetches https://robertsspaceindustries.com/ship-matrix/index.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { LOADOUTS, META } from '../src/starcitizen/data.js';
+import { LOADOUTS, META, entryOf } from '../src/starcitizen/data.js';
 
 const MATRIX = 'https://robertsspaceindustries.com/ship-matrix/index';
 const out = fileURLToPath(new URL('../src/starcitizen/ships.json', import.meta.url));
@@ -38,8 +38,7 @@ const slug = (name) =>
 const num = (v) => (v == null || v === '' ? null : Number(v));
 
 const named = new Set([
-  ...META.roles.flatMap((r) => Object.values(r.tiers).flat()),
-  ...META.changes.map((c) => c.ship),
+  ...META.sections.flatMap((sec) => sec.groups.flatMap((g) => g.ships.map((s) => entryOf(s).name))),
   ...LOADOUTS.map((l) => l.ship),
 ]);
 

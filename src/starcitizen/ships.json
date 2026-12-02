@@ -360,6 +360,30 @@
   "thumb": "scythe.jpg"
  },
  {
+  "id": "idris-m",
+  "name": "Idris-M",
+  "maker": "Aegis Dynamics",
+  "makerCode": "AEGS",
+  "focus": "Frigate",
+  "size": "Capital",
+  "status": "flight-ready",
+  "crew": [
+   28,
+   28
+  ],
+  "length": 243,
+  "beam": 127,
+  "height": 57.5,
+  "mass": 37854373,
+  "scm": 110,
+  "ab": 850,
+  "pitch": 6,
+  "yaw": 6,
+  "roll": 11,
+  "url": "https://robertsspaceindustries.com/pledge/ships/aegis-idris/Idris-M",
+  "thumb": "idris-m.jpg"
+ },
+ {
   "id": "p-52-merlin",
   "name": "P-52 Merlin",
   "maker": "Kruger Intergalactic",
@@ -765,7 +789,7 @@
   "yaw": 45,
   "roll": 160,
   "url": "https://robertsspaceindustries.com/pledge/ships/sabre/Sabre-Raven-EX",
-  "thumb": null
+  "thumb": "sabre-raven-ex.jpg"
  },
  {
   "id": "blade",
@@ -814,6 +838,30 @@
   "roll": 155,
   "url": "https://robertsspaceindustries.com/pledge/ships/drake-buccaneer/Buccaneer",
   "thumb": "buccaneer.jpg"
+ },
+ {
+  "id": "prowler-utility",
+  "name": "Prowler Utility",
+  "maker": "Esperia",
+  "makerCode": "ESPR",
+  "focus": "Light Freight",
+  "size": "Medium",
+  "status": "flight-ready",
+  "crew": [
+   2,
+   2
+  ],
+  "length": 34,
+  "beam": 32,
+  "height": 15,
+  "mass": 171700,
+  "scm": 208,
+  "ab": 1110,
+  "pitch": 35,
+  "yaw": 30,
+  "roll": 100,
+  "url": "https://robertsspaceindustries.com/pledge/ships/prowler/Prowler-Utility",
+  "thumb": "prowler-utility.jpg"
  },
  {
   "id": "razor-ex",
@@ -984,6 +1032,30 @@
   "thumb": null
  },
  {
+  "id": "srv",
+  "name": "SRV",
+  "maker": "Argo Astronautics",
+  "makerCode": "ARGO",
+  "focus": "Recovery",
+  "size": "Medium",
+  "status": "flight-ready",
+  "crew": [
+   1,
+   1
+  ],
+  "length": 31.5,
+  "beam": 21.5,
+  "height": 9.5,
+  "mass": 449970,
+  "scm": 200,
+  "ab": 1100,
+  "pitch": 30,
+  "yaw": 30,
+  "roll": 60,
+  "url": "https://robertsspaceindustries.com/pledge/ships/argo-srv/SRV",
+  "thumb": "srv.jpg"
+ },
+ {
   "id": "mantis",
   "name": "Mantis",
   "maker": "Roberts Space Industries",
@@ -1102,6 +1174,30 @@
   "roll": 195,
   "url": "https://robertsspaceindustries.com/pledge/ships/talon/Talon-Shrike",
   "thumb": null
+ },
+ {
+  "id": "perseus",
+  "name": "Perseus",
+  "maker": "Roberts Space Industries",
+  "makerCode": "RSI",
+  "focus": "Heavy Gunship",
+  "size": "Large",
+  "status": "flight-ready",
+  "crew": [
+   6,
+   6
+  ],
+  "length": 100,
+  "beam": 50,
+  "height": 25,
+  "mass": 4037000,
+  "scm": 150,
+  "ab": 1050,
+  "pitch": 15,
+  "yaw": 15,
+  "roll": 25,
+  "url": "https://robertsspaceindustries.com/pledge/ships/perseus/Perseus",
+  "thumb": "perseus.jpg"
  },
  {
   "id": "scorpius",
@@ -1368,6 +1464,30 @@
   "thumb": "f7c-m-super-hornet-mk-ii.jpg"
  },
  {
+  "id": "ironclad",
+  "name": "Ironclad",
+  "maker": "Drake Interplanetary",
+  "makerCode": "DRAK",
+  "focus": "Heavy Freight",
+  "size": "Large",
+  "status": "flight-ready",
+  "crew": [
+   7,
+   7
+  ],
+  "length": 117,
+  "beam": 50,
+  "height": 25,
+  "mass": 720000,
+  "scm": 110,
+  "ab": 900,
+  "pitch": 10,
+  "yaw": 10,
+  "roll": 17,
+  "url": "https://robertsspaceindustries.com/pledge/ships/ironclad/Ironclad",
+  "thumb": "ironclad.jpg"
+ },
+ {
   "id": "starlancer-tac",
   "name": "Starlancer TAC",
   "maker": "MISC",
@@ -1486,6 +1606,30 @@
   "roll": 120,
   "url": "https://robertsspaceindustries.com/pledge/ships/guardian/Guardian-MX",
   "thumb": null
+ },
+ {
+  "id": "asgard",
+  "name": "Asgard",
+  "maker": "Anvil Aerospace",
+  "makerCode": "ANVL",
+  "focus": "Dropship",
+  "size": "Large",
+  "status": "flight-ready",
+  "crew": [
+   2,
+   2
+  ],
+  "length": 48,
+  "beam": 38,
+  "height": 12,
+  "mass": 610246.06,
+  "scm": 203,
+  "ab": 1075,
+  "pitch": 32.5,
+  "yaw": 27.5,
+  "roll": 95,
+  "url": "https://robertsspaceindustries.com/pledge/ships/anvil-asgard/Asgard",
+  "thumb": "asgard.jpg"
  },
  {
   "id": "meteor",
@@ -1632,6 +1776,30 @@
   "thumb": "m80.jpg"
  },
  {
+  "id": "tiburon",
+  "name": "Tiburon",
+  "maker": "Aegis Dynamics",
+  "makerCode": "AEGS",
+  "focus": "Heavy Gunship",
+  "size": "Large",
+  "status": "flight-ready",
+  "crew": [
+   7,
+   7
+  ],
+  "length": 121,
+  "beam": 68,
+  "height": 20,
+  "mass": 5158975,
+  "scm": 150,
+  "ab": 975,
+  "pitch": 13,
+  "yaw": 13,
+  "roll": 20,
+  "url": "https://robertsspaceindustries.com/pledge/ships/tiburon/Tiburon",
+  "thumb": "tiburon.jpg"
+ },
+ {
   "id": "pitbull",
   "name": "Pitbull",
   "maker": "Drake Interplanetary",
@@ -1704,6 +1872,30 @@
   "thumb": "s-65-stingray.jpg"
  },
  {
+  "id": "constellation-mk-v-centaurus",
+  "name": "Constellation Mk V Centaurus",
+  "maker": "Roberts Space Industries",
+  "makerCode": "RSI",
+  "focus": "Medium Freight / Gun Ship",
+  "size": "Large",
+  "status": "flight-ready",
+  "crew": [
+   4,
+   4
+  ],
+  "length": 82.5,
+  "beam": 47.5,
+  "height": 20.25,
+  "mass": 1240000,
+  "scm": 170,
+  "ab": 1075,
+  "pitch": 22,
+  "yaw": 18,
+  "roll": 35,
+  "url": "https://robertsspaceindustries.com/pledge/ships/constellation-mk-v/Constellation-Mk-V-Centaurus",
+  "thumb": "constellation-mk-v-centaurus.jpg"
+ },
+ {
   "id": "skylark",
   "name": "Skylark",
   "maker": "Roberts Space Industries",
@@ -1750,5 +1942,29 @@
   "roll": 160,
   "url": "https://robertsspaceindustries.com/pledge/ships/marauder/Marauder",
   "thumb": "marauder.jpg"
+ },
+ {
+  "id": "hyun",
+  "name": "Hyūn",
+  "maker": "Gatac Manufacture",
+  "makerCode": "GAMA",
+  "focus": "Generalist",
+  "size": "Large",
+  "status": "flight-ready",
+  "crew": [
+   1,
+   1
+  ],
+  "length": 36.8,
+  "beam": 22.6,
+  "height": 31.9,
+  "mass": 743959,
+  "scm": 160,
+  "ab": 965,
+  "pitch": 27,
+  "yaw": 27,
+  "roll": 65,
+  "url": "https://robertsspaceindustries.com/pledge/ships/hyun/Hy-n",
+  "thumb": "hyun.jpg"
  }
 ]

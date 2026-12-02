@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import Nav from '../components/Nav.jsx';
 import { LINKS } from '../config.js';
-import { LOADOUTS, META, ORGS } from '../starcitizen/data.js';
+import { LOADOUTS, META, ORGS, PIRACY } from '../starcitizen/data.js';
+import { LANES, SYSTEMS } from '../starcitizen/systems.js';
 import Meta from '../starcitizen/Meta.jsx';
 import Hangar from '../starcitizen/Hangar.jsx';
+import Piracy from '../starcitizen/Piracy.jsx';
 import Blightveil from '../starcitizen/Blightveil.jsx';
 import CrossSection from '../starcitizen/CrossSection.jsx';
 
@@ -11,8 +13,9 @@ const BASE = import.meta.env.BASE_URL;
 
 // The page's sections, for the hero's routes and the nav's links (which light up as each one is read).
 const SECTIONS = [
-  { id: 'meta', name: 'Meta report', note: `${META.patch}${META.sample ? ' · template' : ''}` },
-  { id: 'loadouts', name: 'Loadouts', note: `${LOADOUTS.length} ships · where to buy` },
+  { id: 'meta', name: 'Meta report', note: META.sections.map((s) => s.name).join(' · ') },
+  { id: 'loadouts', name: 'Loadouts', note: `${LOADOUTS.length} PvP fits · crafted parts` },
+  { id: 'piracy', name: 'Piracy report', note: `${PIRACY.spots.length} hot spots · ${SYSTEMS.map((s) => s.name).join(', ')}` },
   { id: 'blightveil', name: ORGS.blightveil.name, note: `${ORGS.blightveil.focus} org` },
   { id: 'cross-section', name: ORGS.crossSection.name, note: `${ORGS.crossSection.focus} org` },
 ];
@@ -86,9 +89,30 @@ export default function StarCitizen() {
           <a href={BASE} className="eyebrow schero__eyebrow">
             Zenematics · Build guides
           </a>
-          <h1 className="schero__title">Star Citizen</h1>
+          {/* The official logo from CIG's fankit (brand/), shown exactly as supplied: its guidelines rule out recolouring,
+              outlines, shadows and effects, so only its entrance moves. Amber brackets lock on, the logo is uncovered
+              from its emblem outwards with a scan line just ahead of each edge, and the brackets settle back. */}
+          <h1 className="schero__title">
+            <span className="schero__lock" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="schero__scan" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            <img
+              src={`${BASE}uploads/starcitizen/brand/star-citizen-logo.png`}
+              alt="Star Citizen"
+              width="1280"
+              height="175"
+              className="schero__logo"
+            />
+          </h1>
           <p className="schero__text">
-            Ship meta reports, PvP loadouts, and the orgs Zen flies with. Pick a heading, or scroll the whole brief.
+            Ship meta reports, PvP loadouts, where to hunt, and the orgs Zen flies with. Pick a heading, or scroll the whole brief.
           </p>
           <nav className="schero__routes" aria-label="On this page">
             {SECTIONS.map((s, i) => (
@@ -99,12 +123,27 @@ export default function StarCitizen() {
               </a>
             ))}
           </nav>
+          {/* CIG's fankit asks fan sites to show its Made By The Community logo and this trademark notice where visitors
+              see them; the footer repeats the notice. */}
+          <p className="schero__fan">
+            <img
+              src={`${BASE}uploads/starcitizen/brand/made-by-the-community.png`}
+              alt="Made by the community"
+              width="192"
+              height="192"
+            />
+            <span>
+              Star Citizen®, Roberts Space Industries® and Cloud Imperium® are registered trademarks of Cloud Imperium
+              Rights LLC.
+            </span>
+          </p>
         </div>
       </header>
 
       <main>
         <Meta meta={META} loadouts={LOADOUTS} />
-        <Hangar loadouts={LOADOUTS} roles={META.roles} />
+        <Hangar loadouts={LOADOUTS} meta={META} />
+        <Piracy report={PIRACY} systems={SYSTEMS} lanes={LANES} meta={META} loadouts={LOADOUTS} />
         <Blightveil org={ORGS.blightveil} />
         <CrossSection org={ORGS.crossSection} />
       </main>
@@ -128,8 +167,9 @@ export default function StarCitizen() {
           </div>
           <p className="scfoot__legal">
             Fan content, not endorsed by Cloud Imperium. Star Citizen®, Roberts Space Industries® and Cloud Imperium® are
-            trademarks of Cloud Imperium Rights LLC. Ship models from RSI’s holo viewer; ship stats and thumbnails from
-            the RSI ship matrix.
+            registered trademarks of Cloud Imperium Rights LLC. Star Citizen logo from the RSI Fankit; ship models from
+            RSI’s holo viewer; ship stats and thumbnails from the RSI ship matrix; star system positions from the Star Citizen
+            Wiki API; prices from UEX.
           </p>
         </div>
       </footer>

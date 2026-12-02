@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { shipByName, thumbOf } from './ships.js';
 import SHOPS from './shops.json';
+import { CRAFTING, PURCHASED, STOCK, entryOf } from './data.js';
 
 // The loadouts: one ship at a time on a holo table in 3D (ship3d.js), picked from a strip grouped by the meta report's
-// roles, beside its spec card. A ship draws in as a hologram in its colour (its org's, or the page's amber), a scan
+// groups, beside its spec card. A ship draws in as a hologram in its colour (its org's, or the page's amber), a scan
 // turns it solid nose to tail, then it idles, turning slowly; dragging the table turns it. Picking another runs the
 // scan back and fades it as the next one draws in. Each part on the card opens where it's sold in game (shops.json,
 // from UEX). `#loadout-<id>` opens a ship and scrolls here (the meta report and Cross Section link that way).
@@ -12,7 +13,6 @@ const COLORS = { 'cross-section': '#ff6a4d', blightveil: '#b9dfd9' };
 const PLAIN = '#e0953d';
 const ORG_NAMES = { 'cross-section': 'Cross Section', blightveil: 'BlightVeil' };
 const colorOf = (l) => COLORS[l.org] ?? PLAIN;
-const ROLE_NAMES = { light: 'Light', medium: 'Medium', heavy: 'Heavy', interdiction: 'Interdiction' };
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const ease = (x) => x * x * (3 - 2 * x);
@@ -29,14 +29,60 @@ function useReduced() {
 
 const fmt = (n) => (n == null ? '—' : n.toLocaleString('en-GB'));
 
+// How to craft a part the fit wants crafted: the quality to aim for, where its blueprint comes from (if known) and
+// where to craft it (CRAFTING in data.js).
+function Craft({ part, craft }) {
+  const bp = CRAFTING.parts[part];
+  return (
+    <div className="schangar__craft">
+      <b>Craft it{craft.quality ? ` at quality ${craft.quality}+` : ''}.</b>{' '}
+      {craft.note ? `${craft.note} ${CRAFTING.howto}` : CRAFTING.howto}
+      {bp?.blueprint && (
+        <span>
+          {' '}
+          Blueprint: {bp.blueprint}
+          {bp.url && (
+            <>
+              {' '}
+              <a href={bp.url} target="_blank" rel="noopener noreferrer">
+                Where it drops ↗
+              </a>
+            </>
+          )}
+        </span>
+      )}
+      <small className="schangar__craftsrc">
+        Crafting from{' '}
+        {CRAFTING.sources.map((src, i) => (
+          <span key={src.url}>
+            {i > 0 && ' and '}
+            <a href={src.url} target="_blank" rel="noopener noreferrer">
+              {src.name}
+            </a>
+          </span>
+        ))}
+        .
+      </small>
+    </div>
+  );
+}
+
 // Where a part is sold: the shops grouped by system, cheapest first in each.
-function Shops({ part }) {
+function Shops({ part, craft, inMeta }) {
   const info = SHOPS.parts[part];
+  const crafted = craft && <Craft part={part} craft={craft} />;
   if (!info?.shops.length) {
     return (
-      <p className="schangar__shopsnone">
-        Not sold in any shop UEX has on record: it comes fitted to the ship, so keep the stock one or swap it out.
-      </p>
+      <div className="schangar__shops">
+        {crafted}
+        <p className="schangar__shopsnone">
+          {craft
+            ? 'Not sold in any shop UEX has on record.'
+            : inMeta
+              ? 'Not sold in any shop UEX has on record: it comes from loot, mission rewards or crafting.'
+              : 'Not sold in any shop UEX has on record: it comes fitted to the ship, so keep the stock one or swap it out.'}
+        </p>
+      </div>
     );
   }
   const systems = [];
@@ -47,6 +93,7 @@ function Shops({ part }) {
   }
   return (
     <div className="schangar__shops">
+      {crafted}
       {info.uex !== part && <p className="schangar__shopsname">Sold as {info.uex}</p>}
       {systems.map((g) => (
         <div key={g.name} className="schangar__sys">
@@ -74,9 +121,38 @@ function Shops({ part }) {
   );
 }
 
+// The card's three fits: the crafted PvP meta fit (meta.groups), the same fit bought (each part no shop sells swapped
+// for PURCHASED's pick, or the stock part, or dropped), and RSI's stock fit (groups).
+const FITS = [
+  ['crafted', 'Crafted'],
+  ['purchased', 'Non-crafted'],
+  ['stock', 'Stock'],
+];
+const PURCHASED_NOTE =
+  'Everything here is sold in shops. Crafted stealth parts give way to the best stealth parts on sale, a grade down; military parts aren’t sold at all, so they give way to civilian grade A shields and industrial grade A power plants and coolers; and the NDB repeaters give way to CF repeaters.';
+
+// A crafted fit's slot as bought: `instead` names the crafted part it stands in for. null: nothing to buy.
+function bought(s) {
+  const alt = s.buy !== undefined ? s.buy : PURCHASED[s.part];
+  if (alt === undefined) return { ...s, craft: undefined };
+  if (alt === null) return null;
+  if (alt === STOCK)
+    return { ...s, part: s.was ?? s.part, instead: s.part, kept: true, craft: undefined, why: undefined };
+  return { ...s, part: alt, instead: s.part, craft: undefined, why: undefined };
+}
+const boughtGroups = (groups) =>
+  groups.map((g) => ({ ...g, slots: g.slots.map(bought).filter(Boolean) })).filter((g) => g.slots.length);
+
+// "Stealth A", from UEX, for a component.
+const gradeOf = (part) => SHOPS.parts[part]?.grade;
+
 function Card({ loadout }) {
   const ship = shipByName(loadout.ship);
   const [open, setOpen] = useState(null);
+  const meta = loadout.meta;
+  const [fit, setFit] = useState(meta ? 'crafted' : 'stock');
+  const inMeta = fit !== 'stock';
+  const groups = fit === 'crafted' ? meta.groups : fit === 'purchased' ? boughtGroups(meta.groups) : loadout.groups;
   const stats = [
     ['SCM', ship && `${fmt(ship.scm)} m/s`],
     ['Boost', ship && `${fmt(ship.ab)} m/s`],
@@ -102,16 +178,52 @@ function Card({ loadout }) {
           </div>
         ))}
       </dl>
-      <p className="schangar__hint">Tap a part for where to buy it.</p>
-      {loadout.groups.map((g) => (
+      {meta && (
+        <div className="schangar__fit">
+          <div className="schangar__fitswitch" role="group" aria-label="Fit">
+            {FITS.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className={fit === id ? 'is-on' : ''}
+                aria-pressed={fit === id}
+                onClick={() => setFit(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <span className="schangar__fitpatch">Alpha {meta.patch}</span>
+        </div>
+      )}
+      {fit === 'crafted' && meta.note && <p className="schangar__fitnote">{meta.note}</p>}
+      {fit === 'purchased' && <p className="schangar__fitnote">{PURCHASED_NOTE}</p>}
+      <p className="schangar__hint">
+        Tap a part for {fit === 'crafted' ? 'how to craft it or where to buy it' : 'where to buy it'}.
+      </p>
+      {groups.map((g) => (
         <div key={g.name} className="schangar__group">
           <h4 className="schangar__groupname">{g.name}</h4>
           <ul className="schangar__slots">
             {g.slots.map((s) => {
-              const part = s.pick ?? s.stock;
-              const key = `${g.name}${s.mount}${s.stock}`;
+              const part = inMeta ? s.part : s.stock;
+              const craft = fit === 'crafted' && s.craft;
+              const grade = gradeOf(part);
+              const key = `${fit}${g.name}${s.mount}${part}`;
               const on = open === key;
-              const from = SHOPS.parts[part]?.from;
+              const info = SHOPS.parts[part];
+              const from = info?.from;
+              // The mount, then what this part replaces or stands in for.
+              let detail = '';
+              if (fit === 'crafted') detail = s.was && s.was !== s.part ? ` · was ${s.was}` : s.was ? ' · stock' : '';
+              if (fit === 'purchased' && s.instead) {
+                const ig = gradeOf(s.instead);
+                detail = s.kept
+                  ? ` · the stock part, in place of ${s.instead}`
+                  : ` · in place of ${s.instead}${ig ? ` (${ig}, crafted)` : ''}`;
+              }
+              // Bought: the cheapest shop, and how many more sell it.
+              const cheapest = fit === 'purchased' && info?.shops.find((x) => x[4] === from);
               return (
                 <li key={key} className={`schangar__slot${on ? ' is-open' : ''}`} style={{ '--row': row++ }}>
                   <button
@@ -122,18 +234,24 @@ function Card({ loadout }) {
                   >
                     <span className="schangar__size">S{s.size}</span>
                     <span className="schangar__part">
-                      {s.pick ? (
-                        <>
-                          <s className="schangar__stock">{s.stock}</s>
-                          <span className="schangar__pick">{s.pick}</span>
-                        </>
-                      ) : (
-                        s.stock
-                      )}
+                      <span
+                        className={inMeta && (s.instead || (s.was && s.was !== s.part)) ? 'schangar__pick' : undefined}
+                      >
+                        {part}
+                        {grade && <em className="schangar__grade">{grade}</em>}
+                        {craft && <em className="schangar__crafted">Crafted</em>}
+                      </span>
                       <small className="schangar__mount">
                         {s.mount}
-                        {s.why ? ` · ${s.why}` : ''}
+                        {detail}
                       </small>
+                      {fit === 'crafted' && s.why && <small className="schangar__why">{s.why}</small>}
+                      {cheapest && (
+                        <small className="schangar__buyat">
+                          Buy at {cheapest[2]} ({cheapest[3]})
+                          {info.shops.length > 1 ? ` and ${info.shops.length - 1} more` : ''}
+                        </small>
+                      )}
                     </span>
                     <span className="schangar__from">
                       {from != null ? (
@@ -142,12 +260,12 @@ function Card({ loadout }) {
                           {fmt(from)}
                         </>
                       ) : (
-                        <small>Stock only</small>
+                        <small>{craft ? 'Craft' : inMeta && s.was !== s.part ? 'Not sold' : 'Stock only'}</small>
                       )}
                     </span>
                     <span className="schangar__qty">×{s.qty}</span>
                   </button>
-                  {on && <Shops part={part} />}
+                  {on && <Shops part={part} craft={craft} inMeta={inMeta} />}
                 </li>
               );
             })}
@@ -155,7 +273,25 @@ function Card({ loadout }) {
         </div>
       ))}
       <p className="schangar__credit">
-        Prices in aUEC from{' '}
+        {inMeta && (
+          <>
+            Fit from{' '}
+            {meta.sources.map((src, i) => (
+              <span key={src.name}>
+                {i > 0 && (i === meta.sources.length - 1 ? ' and ' : ', ')}
+                {src.url ? (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">
+                    {src.name}
+                  </a>
+                ) : (
+                  src.name
+                )}
+              </span>
+            ))}
+            .{' '}
+          </>
+        )}
+        Prices (aUEC), classes and grades from{' '}
         <a href={SHOPS.url} target="_blank" rel="noopener noreferrer">
           {SHOPS.source}
         </a>
@@ -174,7 +310,7 @@ function Card({ loadout }) {
   );
 }
 
-export default function Hangar({ loadouts, roles }) {
+export default function Hangar({ loadouts, meta }) {
   const reduced = useReduced();
   const root = useRef(null);
   const view = useRef(null);
@@ -185,18 +321,20 @@ export default function Hangar({ loadouts, roles }) {
   const n = loadouts.length;
   const loadout = loadouts[current];
 
-  // The strip: the loadouts under the meta report's roles, in that order (anything unranked last).
+  // The strip: the loadouts under the meta report's groups, in report order; a ship in two groups (the Mantis is a
+  // dogfighting specialist and a piracy interdictor) sits in the first, and one the report doesn't list goes last.
   const groups = useMemo(() => {
-    const roleOf = (l) => roles.find((r) => Object.values(r.tiers).flat().includes(l.ship))?.id ?? 'other';
-    const ids = [...roles.map((r) => r.id), 'other'];
-    return ids
-      .map((id) => ({
-        id,
-        name: ROLE_NAMES[id] ?? 'Other',
-        items: loadouts.map((l, i) => ({ l, i })).filter(({ l }) => roleOf(l) === id),
-      }))
+    const all = [
+      ...meta.sections.flatMap((sec) =>
+        sec.groups.map((g) => ({ id: `${sec.id}-${g.id}`, name: g.name, ships: g.ships.map((s) => entryOf(s).name) }))
+      ),
+      { id: 'other', name: 'Other', ships: [] },
+    ];
+    const groupOf = (l) => all.find((g) => g.ships.includes(l.ship))?.id ?? 'other';
+    return all
+      .map((g) => ({ ...g, items: loadouts.map((l, i) => ({ l, i })).filter(({ l }) => groupOf(l) === g.id) }))
       .filter((g) => g.items.length);
-  }, [loadouts, roles]);
+  }, [loadouts, meta]);
 
   // Picking keeps the address in step (without a history entry), so a ship can be linked.
   const pick = (i) => {
@@ -412,11 +550,11 @@ export default function Hangar({ loadouts, roles }) {
     <section ref={root} id="loadouts" className="schangar">
       <div className="schangar__inner">
         <header className="schangar__head">
-          <span className="eyebrow schangar__eyebrow">Loadouts</span>
-          <h2 className="schangar__title">On the holo table</h2>
+          <span className="eyebrow schangar__eyebrow">PvP fits</span>
+          <h2 className="schangar__title">Ship Loadouts</h2>
           <p className="schangar__text">
-            {n} combat ships, stock fits straight from RSI’s spec sheets. Pick one, drag it round, and open any part
-            for every shop that sells it.
+            {n} combat ships with PvP meta fits for Alpha 4.10, crafted parts marked, and RSI’s stock fits a tap away.
+            Pick one, drag it round, and open any part for where to buy or craft it.
           </p>
         </header>
 
@@ -472,7 +610,12 @@ export default function Hangar({ loadouts, roles }) {
               <span className="schangar__count">
                 {String(current + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
               </span>
-              <button type="button" className="schangar__arrow" aria-label="Next ship" onClick={() => pick((current + 1) % n)}>
+              <button
+                type="button"
+                className="schangar__arrow"
+                aria-label="Next ship"
+                onClick={() => pick((current + 1) % n)}
+              >
                 ›
               </button>
             </div>

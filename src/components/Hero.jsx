@@ -3,14 +3,30 @@ import { LINKS, PANEL_VIDEOS } from '../config.js';
 import Logo from '../zenderal/Logo.jsx';
 import YouTube from './YouTube.jsx';
 
-const ACCENT = { content: '#a975ff', contentText: '#6a2fd6', guides: '#e0953d', zenderal: '#c9c5bd' };
+const ACCENT = { content: '#a975ff', contentText: '#6a2fd6', starCitizen: '#e0953d', zenderal: '#c9c5bd' };
 
-// The games under Build Guides; those with a page link to it.
-export const GUIDE_TAGS = [
-  { name: 'LoreRim' },
-  { name: 'Enderal' },
-  { name: 'Star Citizen', href: `${import.meta.env.BASE_URL}star-citizen/` },
+// The Star Citizen panel (standing in for Build Guides for now): its video, the official logo from CIG's Fankit
+// (shown as supplied, as the Fankit's guidelines ask), and links into the Star Citizen page's sections. A link with
+// no `href` is a section still to come.
+const SC = `${import.meta.env.BASE_URL}star-citizen/`;
+const SC_VIDEO = `${import.meta.env.BASE_URL}uploads/starcitizen/home/pvp-intro`;
+// The backdrop: a space dogfight, wallpaper SC_14 from CIG's Fankit, shown as supplied (no filters; see PhotoLayers'
+// `asIs`).
+export const SC_BACKDROP = `${import.meta.env.BASE_URL}uploads/starcitizen/home/fankit-sc14.webp`;
+// The panel's mark, as the Zenematics logo and the Zenderal emblem are theirs: the Anvil Arrow from above, nose up,
+// rendered from the hangar's model (RSI's holo-viewer mesh, through ship3d.js) on a transparent background.
+export const SC_MARK = { src: `${import.meta.env.BASE_URL}uploads/starcitizen/home/arrow-mark.webp`, ratio: '511 / 760' };
+export const SC_LOGO = `${import.meta.env.BASE_URL}uploads/starcitizen/brand/star-citizen-logo.png`;
+export const SC_BADGE = `${import.meta.env.BASE_URL}uploads/starcitizen/brand/made-by-the-community.png`;
+export const SC_LINKS = [
+  { name: 'Meta report', href: `${SC}#meta` },
+  { name: 'Ship Loadouts', href: `${SC}#loadouts` },
+  { name: 'Piracy Report', href: `${SC}#piracy` },
+  { name: 'BlightVeil', href: `${SC}#blightveil` },
+  { name: 'Cross Section', href: `${SC}#cross-section` },
 ];
+export const SC_NOTICE =
+  'Star Citizen\u00ae, Roberts Space Industries\u00ae and Cloud Imperium\u00ae are registered trademarks of Cloud Imperium Rights LLC.';
 
 // Visual state for one panel given which panel (if any) is active.
 function panelState(i, active) {
@@ -132,6 +148,63 @@ function PanelVideo({ s, id, title, room }) {
   );
 }
 
+// A video of our own in the slot (webm with an mp4 fallback, cropped to its widescreen frame): it loads nothing until
+// the panel opens, then plays muted with controls, so the sound can be turned on, and pauses when the panel closes.
+// Reduced motion leaves it on its poster.
+export function useOpenPlay(ref, on) {
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+    else v.pause();
+  }, [ref, on]);
+}
+
+export const SC_CLIP = SC_VIDEO;
+
+function PanelClip({ s, src, title, room }) {
+  const ref = useRef(null);
+  useOpenPlay(ref, s.on);
+  return (
+    <div
+      className="panel__video panel__video--wide"
+      style={{
+        ...(room && { '--video-room': room }),
+        opacity: s.fullOp,
+        pointerEvents: s.events,
+        transitionDelay: s.delay,
+      }}
+    >
+      <video ref={ref} muted loop playsInline controls preload="none" poster={`${src}.webp`} aria-label={title}>
+        <source src={`${src}.webm`} type="video/webm" />
+        <source src={`${src}.mp4`} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
+
+// Links into the Star Citizen page: the first solid on its own row, the rest in pairs under it; one still to come
+// shows as coming soon.
+export function ScLinks() {
+  return (
+    <div className="actions actions--lead actions--pairs">
+      {SC_LINKS.map((l, i) =>
+        l.href ? (
+          <a key={l.name} href={l.href} className={`btn ${i === 0 ? 'btn--light-solid' : 'btn--light-outline'}`}>
+            {l.name}
+          </a>
+        ) : (
+          <span key={l.name} aria-disabled="true" className="btn btn--disabled">
+            {l.name}
+            <span className="btn__divider" />
+            <span style={{ color: ACCENT.starCitizen }}>Soon</span>
+          </span>
+        )
+      )}
+    </div>
+  );
+}
+
 // The Zenderal wordmark in the video slot: its vines grow each time the panel opens
 // (it remounts), then it holds on the still logo.
 function PanelLogo({ s, room }) {
@@ -157,8 +230,9 @@ function Bar({ s, color }) {
 const PAN = ['center 0%', 'center 100%'];
 
 // While active, drift the image between its crop edges on a loop. On leave, pick
-// the pan up from wherever it is and ease it back to the start instead of snapping.
-function usePan(ref, on, enabled) {
+// the pan up from wherever it is and ease it back to its resting crop (`rest`)
+// instead of snapping.
+function usePan(ref, on, enabled, rest = PAN[0]) {
   useEffect(() => {
     const img = ref.current;
     if (!enabled || !img || !on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -175,28 +249,34 @@ function usePan(ref, on, enabled) {
       img.style.objectPosition = getComputedStyle(img).objectPosition;
       anim.cancel();
       void img.offsetWidth; // commit the frozen position so the return trip transitions
-      img.style.objectPosition = from;
+      img.style.objectPosition = rest;
     };
-  }, [ref, on, enabled]);
+  }, [ref, on, enabled, rest]);
 }
 
 // `showcase`: for artwork meant to be seen. No zoom, brighter when active, a scrim
 // that only shadows the bottom-left corner behind the text, and the image pans up
 // and down to reveal what the panel crops off.
-function PhotoLayers({ s, src, showcase = false }) {
+// `asIs`: art that mustn't be filtered (CIG's Fankit rules out effects on its assets), so a
+// dark layer over it does the dimming instead of brightness and saturation filters.
+const DIM = (s) => (s.on ? 0.12 : s.idleOp ? 0.45 : 0.72);
+// `rest`: where a showcase image's crop sits while its panel is closed (the narrow
+// strip), when its subject isn't in the middle.
+function PhotoLayers({ s, src, showcase = false, asIs = false, rest = PAN[0] }) {
   const ref = useRef(null);
-  usePan(ref, s.on, showcase);
+  usePan(ref, s.on, showcase, rest);
   const img = showcase
     ? {
         transform: 'scale(1)',
-        filter: s.on ? 'brightness(.9) saturate(1.05)' : s.filter,
-        objectPosition: PAN[0],
+        filter: asIs ? 'none' : s.on ? 'brightness(.9) saturate(1.05)' : s.filter,
+        objectPosition: s.on ? PAN[0] : rest,
         transition: 'object-position .9s cubic-bezier(.7,0,.2,1), filter .9s ease',
       }
-    : { transform: `scale(${s.scale})`, filter: s.filter };
+    : { transform: `scale(${s.scale})`, filter: asIs ? 'none' : s.filter };
   return (
     <>
       <img ref={ref} src={src} alt="" className="panel__bg" style={img} />
+      {asIs && <div className="panel__dim" style={{ opacity: DIM(s) }} />}
       <div className="panel__shade" style={showcase && s.on ? { opacity: 0 } : undefined} />
       <div className={`panel__scrim${showcase ? ' panel__scrim--light' : ''}`} style={{ opacity: s.scrim }} />
     </>
@@ -223,6 +303,9 @@ export default function Hero({ zenderalStage = 'Beta' }) {
   // right, its right side cut off by the panel edge (as on the mobile hero).
   const logoW = p0.on ? '125vh' : 'min(70vh,90%)';
   const emblemW = p2.on ? 'min(52vh,36%)' : 'min(60vh,86%)';
+  // Open, the arrow mark grows into a faint watermark at the panel's right edge, which cuts it in half (as the
+  // Zenematics logo does in its panel).
+  const arrowW = p1.on ? '86vh' : 'min(42vh,64%)';
   // Marks are placed absolutely and slide right when their panel expands.
   const markPos = (top, w, expanded) => ({ top, left: markLeft(expanded, w) });
 
@@ -250,6 +333,22 @@ export default function Hero({ zenderalStage = 'Beta' }) {
         opacity: p2.on && !wide ? 0.3 : 1,
         ...markPos('42%', emblemW, p2.on),
         filter: 'drop-shadow(0 20px 40px rgba(0,0,0,.6)) brightness(1)',
+      }}
+    />
+  );
+
+  const arrowMark = (
+    <img
+      src={SC_MARK.src}
+      alt=""
+      className="panel__mark"
+      style={{
+        width: arrowW,
+        aspectRatio: SC_MARK.ratio,
+        // A touch stronger than the Zenematics logo's 0.07, over a busy backdrop.
+        opacity: p1.on ? 0.14 : 1,
+        ...(p1.on ? { top: '46%', left: 'calc(100% - 43vh)' } : markPos('44%', arrowW, false)),
+        filter: 'drop-shadow(0 20px 40px rgba(0,0,0,.65))',
       }}
     />
   );
@@ -292,46 +391,38 @@ export default function Hero({ zenderalStage = 'Beta' }) {
         </Expanded>
       </Panel>
 
-      {/* ---- Guides ---- */}
+      {/* ---- Star Citizen ---- */}
       <Panel s={p1} enter="bottom" onActivate={activate(1)}>
-        <PhotoLayers s={p1} src={`${import.meta.env.BASE_URL}uploads/guides-bg-home.webp`} showcase />
-        <Bar s={p1} color={ACCENT.guides} />
+        {/* Closed, the strip sits on the fighter firing in the foreground, left of centre. */}
+        <PhotoLayers s={p1} src={SC_BACKDROP} showcase asIs rest="30% 0%" />
+        {arrowMark}
+        <Bar s={p1} color={ACCENT.starCitizen} />
         <IdleLabel
           s={p1}
-          eyebrow="Guides"
-          eyebrowColor={ACCENT.guides}
-          title="Build Guides"
+          eyebrow="PvP · Piracy"
+          eyebrowColor={ACCENT.starCitizen}
+          title="Star Citizen"
           titleColor="#ece9e2"
-          meta="LoreRim · Star Citizen"
+          meta="Meta · Loadouts · Orgs"
           metaColor="#b8b4ac"
           ruleColor="#6f6a62"
         />
-        <VerticalLabel s={p1} label="Build Guides" color="#d9d6d0" accent={ACCENT.guides} />
+        <VerticalLabel s={p1} label="Star Citizen" color="#d9d6d0" accent={ACCENT.starCitizen} />
+        <PanelClip s={p1} src={SC_VIDEO} title="Star Citizen PvP" />
         <Expanded s={p1}>
-          <span className="eyebrow" style={{ color: ACCENT.guides }}>Guides</span>
-          <h2 className="panel__title panel__title--metal">Build Guides</h2>
+          <span className="eyebrow" style={{ color: ACCENT.starCitizen }}>PvP · Piracy</span>
+          <h2 className="panel__sclogo">
+            <img src={SC_LOGO} alt="Star Citizen" width="1280" height="175" />
+          </h2>
           <p className="panel__desc" style={{ color: '#c2beb6' }}>
-            Video and written walkthroughs for modlists and games — perks, spells, gear and the order to take them.
+            Ship meta reports, PvP loadouts with crafted parts, and the orgs Zen flies with: BlightVeil for PvP,
+            Cross Section for piracy.
           </p>
-          <div className="tags">
-            {GUIDE_TAGS.map((t) =>
-              t.href ? (
-                <a key={t.name} href={t.href} className="tag tag--link">
-                  {t.name}
-                  <span className="tag__arrow" aria-hidden="true">→</span>
-                </a>
-              ) : (
-                <span key={t.name} className="tag">{t.name}</span>
-              )
-            )}
-          </div>
-          <div className="actions">
-            <span aria-disabled="true" className="btn btn--disabled">
-              Browse guides
-              <span className="btn__divider" />
-              <span style={{ color: ACCENT.guides }}>Coming soon</span>
-            </span>
-          </div>
+          <ScLinks />
+          <p className="panel__legal">
+            <img src={SC_BADGE} alt="Made by the community" width="192" height="192" />
+            {SC_NOTICE}
+          </p>
         </Expanded>
       </Panel>
 
