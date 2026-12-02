@@ -146,11 +146,12 @@ const boughtGroups = (groups) =>
 // "Stealth A", from UEX, for a component.
 const gradeOf = (part) => SHOPS.parts[part]?.grade;
 
-function Card({ loadout }) {
+// `start` is the fit it opens on (the hidden sizers in the bay show each one).
+function Card({ loadout, start }) {
   const ship = shipByName(loadout.ship);
   const [open, setOpen] = useState(null);
   const meta = loadout.meta;
-  const [fit, setFit] = useState(meta ? 'crafted' : 'stock');
+  const [fit, setFit] = useState(start ?? (meta ? 'crafted' : 'stock'));
   const inMeta = fit !== 'stock';
   const groups = fit === 'crafted' ? meta.groups : fit === 'purchased' ? boughtGroups(meta.groups) : loadout.groups;
   const stats = [
@@ -272,47 +273,134 @@ function Card({ loadout }) {
           </ul>
         </div>
       ))}
-      <p className="schangar__credit">
-        {inMeta && (
-          <>
-            Fit from{' '}
-            {meta.sources.map((src, i) => (
-              <span key={src.name}>
-                {i > 0 && (i === meta.sources.length - 1 ? ' and ' : ', ')}
-                {src.url ? (
-                  <a href={src.url} target="_blank" rel="noopener noreferrer">
-                    {src.name}
-                  </a>
-                ) : (
-                  src.name
-                )}
-              </span>
-            ))}
-            .{' '}
-          </>
+      <footer className="schangar__cardfoot">
+        <p className="schangar__credit">
+          {inMeta && (
+            <>
+              Fit from{' '}
+              {meta.sources.map((src, i) => (
+                <span key={src.name}>
+                  {i > 0 && (i === meta.sources.length - 1 ? ' and ' : ', ')}
+                  {src.url ? (
+                    <a href={src.url} target="_blank" rel="noopener noreferrer">
+                      {src.name}
+                    </a>
+                  ) : (
+                    src.name
+                  )}
+                </span>
+              ))}
+              .{' '}
+            </>
+          )}
+          Prices (aUEC), classes and grades from{' '}
+          <a href={SHOPS.url} target="_blank" rel="noopener noreferrer">
+            {SHOPS.source}
+          </a>
+          ’s community reports, {SHOPS.updated}. Stock parts from{' '}
+          <a href={ship?.url} target="_blank" rel="noopener noreferrer">
+            RSI’s spec sheet
+          </a>
+          .
+        </p>
+        {loadout.org && (
+          <a href={`#${loadout.org}`} className="schangar__org">
+            Flown by {ORG_NAMES[loadout.org]} <span aria-hidden="true">→</span>
+          </a>
         )}
-        Prices (aUEC), classes and grades from{' '}
-        <a href={SHOPS.url} target="_blank" rel="noopener noreferrer">
-          {SHOPS.source}
-        </a>
-        ’s community reports, {SHOPS.updated}. Stock parts from{' '}
-        <a href={ship?.url} target="_blank" rel="noopener noreferrer">
-          RSI’s spec sheet
-        </a>
-        .
-      </p>
-      {loadout.org && (
-        <a href={`#${loadout.org}`} className="schangar__org">
-          Flown by {ORG_NAMES[loadout.org]} <span aria-hidden="true">→</span>
-        </a>
-      )}
+      </footer>
     </article>
+  );
+}
+
+// The readout under the table: how the ship flies (RSI's ship matrix) next to the other loadouts. Turn rates are the
+// card's missing numbers; each bar runs against the best of the loadouts, with a faint tick for each of the others,
+// and the rank beside it. Under it, the hull's size and where the meta report files the ship.
+const FLIGHT = [
+  { key: 'scm', label: 'SCM', unit: 'm/s' },
+  { key: 'ab', label: 'Boost', unit: 'm/s' },
+  { key: 'pitch', label: 'Pitch', unit: '°/s' },
+  { key: 'yaw', label: 'Yaw', unit: '°/s' },
+  { key: 'roll', label: 'Roll', unit: '°/s' },
+];
+const ordinal = (n) => {
+  const t = n % 100 >= 11 && n % 100 <= 13 ? 0 : n % 10;
+  return `${n}${t === 1 ? 'st' : t === 2 ? 'nd' : t === 3 ? 'rd' : 'th'}`;
+};
+
+function Readout({ loadout, loadouts, meta }) {
+  const ship = shipByName(loadout.ship);
+  if (!ship) return null;
+  const board = loadouts.map((l) => ({ name: l.ship, ship: shipByName(l.ship) })).filter((b) => b.ship);
+  const roles = meta.sections.flatMap((sec) =>
+    sec.groups.filter((g) => g.ships.some((s) => entryOf(s).name === loadout.ship)).map((g) => `${g.name} · ${sec.name}`)
+  );
+  return (
+    <div className="schangar__readout">
+      <div className="schangar__readhead">
+        <span className="eyebrow schangar__readtitle">Flight</span>
+        <span className="schangar__readnote">Against the {board.length} loadouts</span>
+      </div>
+      <ul className="schangar__meters">
+        {FLIGHT.map((f) => {
+          const v = ship[f.key];
+          const max = Math.max(...board.map((b) => b.ship[f.key] || 0));
+          if (v == null || !max) return null;
+          const above = board.filter((b) => b.ship[f.key] > v).length;
+          const tied = board.filter((b) => b.ship[f.key] === v).length > 1;
+          const rank = `${tied ? '=' : ''}${ordinal(above + 1)}`;
+          const best = board.find((b) => b.ship[f.key] === max).name;
+          return (
+            <li
+              key={f.key}
+              className={`schangar__meter${above === 0 ? ' is-best' : ''}`}
+              title={`${f.label}: ${fmt(v)} ${f.unit}, ${rank} of ${board.length}${above ? ` (best: ${best}, ${fmt(max)} ${f.unit})` : ''}`}
+            >
+              <span className="schangar__meterlabel">{f.label}</span>
+              <span className="schangar__track" aria-hidden="true">
+                <span className="schangar__fill" style={{ width: `${(100 * v) / max}%` }} />
+                {board.map((b) => (
+                  <i key={b.name} style={{ left: `${(100 * b.ship[f.key]) / max}%` }} />
+                ))}
+              </span>
+              <span className="schangar__metervalue">
+                {fmt(v)}
+                <small>{f.unit}</small>
+              </span>
+              <span className="schangar__rank">
+                {rank}
+                <span className="sr-only"> of {board.length}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <dl className="schangar__hull">
+        <div>
+          <dt>Size</dt>
+          <dd>
+            {fmt(ship.length)} × {fmt(ship.beam)} × {fmt(ship.height)} m<small>L × W × H</small>
+          </dd>
+        </div>
+        {roles.length > 0 && (
+          <div>
+            <dt>Meta report</dt>
+            <dd>
+              {roles.map((r) => (
+                <span key={r}>{r}</span>
+              ))}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
   );
 }
 
 export default function Hangar({ loadouts, meta }) {
   const reduced = useReduced();
   const root = useRef(null);
+  const bay = useRef(null);
   const view = useRef(null);
   const [current, setCurrent] = useState(0);
   const [live, setLive] = useState(false);
@@ -531,6 +619,25 @@ export default function Hangar({ loadouts, meta }) {
     };
   }, [loadouts, n, reduced]);
 
+  // The view fills the table's box down to the readout as the bay stands with no part open (the sizers' height), and
+  // keeps that height when an open part's shops stretch the card, sticking instead.
+  useEffect(() => {
+    const el = bay.current;
+    const sizers = el.querySelector('.schangar__sizers');
+    const box = el.querySelector('.schangar__viewbox');
+    const readout = el.querySelector('.schangar__readout');
+    const set = () => {
+      if (!sizers.offsetHeight) return el.style.removeProperty('--hold');
+      const cs = getComputedStyle(box);
+      const edges = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      el.style.setProperty('--hold', `${sizers.offsetHeight - edges - (readout?.offsetHeight ?? 0)}px`);
+    };
+    const sized = new ResizeObserver(set);
+    sized.observe(sizers);
+    if (readout) sized.observe(readout);
+    return () => sized.disconnect();
+  }, []);
+
   // Wake the table's loop when the pick changes, and bring its button into the strip when the strip scrolls
   // sideways (phones).
   useEffect(() => {
@@ -584,43 +691,59 @@ export default function Hangar({ loadouts, meta }) {
           ))}
         </nav>
 
-        <div className="schangar__bay" style={{ '--c': colorOf(loadout) }}>
-          <div ref={view} className={`schangar__view${live ? ' is-live' : ''}`}>
-            <div className="schangar__grid" aria-hidden="true" />
-            <div className="schangar__table" aria-hidden="true" />
-            <p key={loadout.id} className="schangar__name" style={{ '--len': loadout.ship.length }} aria-hidden="true">
-              {loadout.ship}
-            </p>
-            <div className="schangar__stage" aria-hidden="true" />
-            <span className={`schangar__loading${loading ? ' is-on' : ''}`} aria-hidden="true">
-              Loading hologram
-            </span>
-            <span className="schangar__drag" aria-hidden="true">
-              Drag to turn
-            </span>
-            <div className="schangar__steps">
-              <button
-                type="button"
-                className="schangar__arrow"
-                aria-label="Previous ship"
-                onClick={() => pick((current + n - 1) % n)}
-              >
-                ‹
-              </button>
-              <span className="schangar__count">
-                {String(current + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
-              </span>
-              <button
-                type="button"
-                className="schangar__arrow"
-                aria-label="Next ship"
-                onClick={() => pick((current + 1) % n)}
-              >
-                ›
-              </button>
+        <div ref={bay} className="schangar__bay" style={{ '--c': colorOf(loadout) }}>
+          {/* The table's box runs the card's full height, so the two line up: the view fills it down to the flight
+              readout and sticks while the card is read, when the card runs longer than the screen. */}
+          <div className="schangar__viewbox">
+            <div className="schangar__holo">
+              <div ref={view} className={`schangar__view${live ? ' is-live' : ''}`}>
+                <div className="schangar__grid" aria-hidden="true" />
+                <div className="schangar__table" aria-hidden="true" />
+                <p key={loadout.id} className="schangar__name" style={{ '--len': loadout.ship.length }} aria-hidden="true">
+                  {loadout.ship}
+                </p>
+                <div className="schangar__stage" aria-hidden="true" />
+                <span className={`schangar__loading${loading ? ' is-on' : ''}`} aria-hidden="true">
+                  Loading hologram
+                </span>
+                <span className="schangar__drag" aria-hidden="true">
+                  Drag to turn
+                </span>
+                <div className="schangar__steps">
+                  <button
+                    type="button"
+                    className="schangar__arrow"
+                    aria-label="Previous ship"
+                    onClick={() => pick((current + n - 1) % n)}
+                  >
+                    ‹
+                  </button>
+                  <span className="schangar__count">
+                    {String(current + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+                  </span>
+                  <button
+                    type="button"
+                    className="schangar__arrow"
+                    aria-label="Next ship"
+                    onClick={() => pick((current + 1) % n)}
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
             </div>
+            <Readout loadout={loadout} loadouts={loadouts} meta={meta} />
           </div>
-          <Card key={loadout.id} loadout={loadout} />
+          {/* Every ship's card in each of its fits, hidden in the same cell: the tallest sets the bay's height, so the
+              boxes keep their size whichever ship or fit is showing (an open part's shops can still stretch it). */}
+          <div className="schangar__cards">
+            <div className="schangar__sizers" aria-hidden="true" inert>
+              {loadouts.flatMap((l) =>
+                (l.meta ? FITS.map(([id]) => id) : ['stock']).map((f) => <Card key={`${l.id}-${f}`} loadout={l} start={f} />)
+              )}
+            </div>
+            <Card key={loadout.id} loadout={loadout} />
+          </div>
         </div>
       </div>
     </section>

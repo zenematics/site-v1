@@ -20,6 +20,60 @@ const SECTIONS = [
   { id: 'cross-section', name: ORGS.crossSection.name, note: `${ORGS.crossSection.focus} org` },
 ];
 
+// Each route's icon (32-unit line drawings in the amber): a chart for the meta report, a fighter from above for the
+// loadouts, a target for the piracy report, a skull in a compass ring for Cross Section (after their compass-and-skull
+// logo, which loses its skull as a one-colour shape). BlightVeil's is its own mark, the org's transparent export, used
+// as a mask so it takes the same colour.
+const ROUTE_ICONS = {
+  meta: (
+    <>
+      <path d="M4 27.5h24" />
+      <path d="M8 27.5v-8h4v8M14 27.5v-13h4v13M20 27.5v-19h4v19" />
+      <path d="M6.5 13.5 13 8l5 3 8.5-7M22.5 4h4v4" />
+    </>
+  ),
+  loadouts: (
+    <>
+      <path d="M16 3.5 19 13l9 11.5-8.2-1.8L18 28h-4l-1.8-5.3L4 24.5 13 13z" />
+      <path d="M16 9.5v9M14 13.2h4" />
+    </>
+  ),
+  piracy: (
+    <>
+      <circle cx="16" cy="16" r="8.5" />
+      <path d="M16 3v6M16 23v6M3 16h6M23 16h6" />
+      <circle className="schero__iconfill" cx="16" cy="16" r="1.8" />
+    </>
+  ),
+  'cross-section': (
+    <>
+      <circle cx="16" cy="16" r="11" />
+      <path className="schero__iconfill" d="M16 1.5l1.6 4h-3.2zM16 30.5l-1.6-4h3.2zM1.5 16l4-1.6v3.2zM30.5 16l-4 1.6v-3.2z" />
+      <path
+        className="schero__iconfill"
+        fillRule="evenodd"
+        d="M16 9.2c-3.4 0-5.6 2.3-5.6 5.2 0 1.7.8 3 2 3.8v2.6h7.2v-2.6c1.2-.8 2-2.1 2-3.8 0-2.9-2.2-5.2-5.6-5.2zM13.6 13.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM18.4 13.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM16 16.9l-.9 1.5h1.8z"
+      />
+    </>
+  ),
+};
+
+function RouteIcon({ id }) {
+  if (id === 'blightveil')
+    return (
+      <span
+        className="schero__icon schero__icon--mark"
+        style={{ '--mark': `url(${BASE}uploads/starcitizen/blightveil/mark.webp)` }}
+        aria-hidden="true"
+      />
+    );
+  return (
+    <svg className="schero__icon" viewBox="0 0 32 32" aria-hidden="true">
+      {ROUTE_ICONS[id]}
+    </svg>
+  );
+}
+
 // The hero's backdrop: BlightVeil footage (from their intro video: a soldier crossing the sand, a fighter over the
 // planet, then the capital-ship fleet fight), muted and looping; the poster is its first frame, and with reduced
 // motion it stays a still.
@@ -146,9 +200,10 @@ export default function StarCitizen() {
           <p className="schero__text">
             Ship meta reports, PvP loadouts, where to hunt, and the orgs Zen flies with. Pick a heading, or scroll the whole brief.
           </p>
-          <nav className="schero__routes" aria-label="On this page">
+          <nav className="schero__routes" aria-label="On this page" style={{ '--routes': SECTIONS.length }}>
             {SECTIONS.map((s, i) => (
               <a key={s.id} href={`#${s.id}`} className="schero__route">
+                <RouteIcon id={s.id} />
                 <span className="schero__num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="schero__routename">{s.name}</span>
                 <small className="schero__routenote">{s.note}</small>

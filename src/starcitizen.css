@@ -157,6 +157,7 @@ html {
   border-left: 0;
   border-top: 0;
 }
+/* Centred: the eyebrow, the logo, the line under it and the trademark notice; the routes run the full width. */
 .schero__inner {
   position: relative;
   width: 100%;
@@ -165,7 +166,9 @@ html {
   padding: 140px 72px 84px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 22px;
+  text-align: center;
 }
 .schero__eyebrow {
   color: var(--sc-amber);
@@ -176,7 +179,7 @@ html {
 /* The Star Citizen logo (CIG's fankit image, never recoloured or given effects; only its entrance moves). */
 .schero__title {
   position: relative;
-  width: min(900px, 100%);
+  width: min(1120px, 100%);
   margin: 14px 0 10px;
   line-height: 0;
 }
@@ -290,6 +293,7 @@ html {
 .schero__fan {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   margin: 6px 0 0;
   font-size: 13.5px;
@@ -304,7 +308,7 @@ html {
 }
 .schero__text {
   margin: 0;
-  max-width: 560px;
+  max-width: 640px;
   font-size: 19px;
   line-height: 1.6;
   font-weight: 300;
@@ -312,9 +316,12 @@ html {
   text-wrap: pretty;
   animation: sc-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.65s backwards;
 }
+/* The routes: one row of all the sections (--routes, their count, set on the nav), each an icon over its name. */
 .schero__routes {
+  align-self: stretch;
+  text-align: left;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--routes, 5), minmax(0, 1fr));
   gap: 1px;
   margin-top: 18px;
   background: var(--sc-line);
@@ -324,10 +331,14 @@ html {
 .schero__route {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 14px;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'icon num'
+    'name name'
+    'note note';
+  align-content: start;
   row-gap: 4px;
-  padding: 18px 20px;
+  padding: 18px 18px 20px;
   background: rgba(10, 11, 14, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -351,15 +362,46 @@ html {
 .schero__route:hover::before {
   transform: scaleY(1);
 }
+.schero__icon {
+  grid-area: icon;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  color: var(--sc-amber);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+.schero__iconfill {
+  fill: currentColor;
+  stroke: none;
+}
+/* An org's own mark, as a mask in the icons' colour. */
+.schero__icon--mark {
+  background: currentColor;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+.schero__route:hover .schero__icon {
+  color: #f0c38b;
+  transform: translateY(-2px);
+}
 .schero__num {
-  grid-row: span 2;
+  grid-area: num;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--sc-amber);
-  padding-top: 3px;
+  opacity: 0.7;
+  padding-top: 2px;
 }
 .schero__routename {
+  grid-area: name;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -367,6 +409,7 @@ html {
   color: #ece9e2;
 }
 .schero__routenote {
+  grid-area: note;
   font-size: 13px;
   color: #8d887f;
 }
@@ -376,9 +419,26 @@ html {
     transform: translateY(26px);
   }
 }
-@media (max-width: 999px) {
+/* Five across gets narrow before it stops fitting: tighter names first, then two columns with the odd one out across
+   both (so no empty cell shows the grid's line colour). */
+@media (max-width: 1199px) {
+  .schero__route {
+    padding: 16px 14px 18px;
+  }
+  .schero__routename {
+    font-size: 13.5px;
+    letter-spacing: 0.1em;
+  }
+  .schero__routenote {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 899px) {
   .schero__routes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .schero__route:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 759px) {
@@ -1036,21 +1096,38 @@ html {
   background: var(--c);
 }
 
-/* The bay: the table and the card side by side; the table stays in view while the card is read. */
+/* The bay: the table and the card side by side, the same width and the same height (the table's box runs the card's
+   length, with the same edges), and the table stays in view while the card is read. */
 .schangar__bay {
   --c: var(--sc-amber);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
+}
+.schangar__viewbox {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid var(--c);
+  background: #090a0d;
+}
+/* What the view has to move in: everything above the readout. The view fills it as the bay stands with no part open
+   (`--hold`, set in Hangar.jsx); when an open part's shops stretch the card, it keeps that height and sticks. */
+.schangar__holo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .schangar__view {
   position: sticky;
   top: 80px;
-  height: min(calc(100vh - 110px), 720px);
+  flex: 1 1 auto;
+  max-height: var(--hold, calc(100vh - 110px));
   min-height: 460px;
   overflow: hidden;
-  border: 1px solid var(--sc-line);
   background:
     radial-gradient(55% 50% at 50% 58%, color-mix(in srgb, var(--c) 9%, transparent), transparent 72%),
     #090a0d;
@@ -1217,10 +1294,167 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+/* The flight readout under the table: a meter per stat, the ship's bar in its holo colour against the best of the
+   loadouts, a faint tick for each of the others, then its value and rank. */
+.schangar__readout {
+  flex: none;
+  padding: 18px 22px 20px;
+  border-top: 1px solid var(--sc-line);
+  background: rgba(11, 12, 15, 0.82);
+}
+.schangar__readhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.schangar__readtitle {
+  font-size: 10px;
+  color: var(--c);
+}
+.schangar__readnote {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+.schangar__meters {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.schangar__meter {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 30px;
+}
+.schangar__meter + .schangar__meter {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+.schangar__meterlabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8d887f;
+}
+.schangar__track {
+  position: relative;
+  height: 6px;
+  border-radius: 0 3px 3px 0;
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+}
+.schangar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--c);
+  transition: width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.4s ease;
+}
+/* The other loadouts: a hairline each, standing proud of the track. */
+.schangar__track > i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  margin-left: -1px;
+  background: rgba(236, 233, 226, 0.32);
+}
+.schangar__metervalue {
+  justify-self: end;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #c9c5bd;
+  font-variant-numeric: tabular-nums;
+}
+.schangar__metervalue small {
+  margin-left: 4px;
+  font-size: 10px;
+  color: #6f6a62;
+}
+.schangar__rank {
+  min-width: 3.2em;
+  justify-self: end;
+  text-align: right;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #6f6a62;
+  font-variant-numeric: tabular-nums;
+}
+.schangar__meter.is-best .schangar__metervalue,
+.schangar__meter.is-best .schangar__rank {
+  color: #ece9e2;
+}
+.schangar__hull {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--sc-line);
+}
+.schangar__hull > div + div {
+  justify-self: end;
+  text-align: right;
+}
+.schangar__hull dt {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+.schangar__hull dd {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #ece9e2;
+}
+.schangar__hull dd small {
+  margin-left: 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #6f6a62;
+}
+.schangar__hull dd span {
+  display: block;
+}
+/* Two lines kept for the meta report's groups (the Mantis and the Sabre Raven sit in two), so the readout, and the
+   view above it, keep their height. */
+.schangar__hull > div + div dd {
+  min-height: 2.7em;
+}
+
+/* The card column: the live card over every ship's card in each fit, hidden (the sizers), so the tallest sets the
+   height and the boxes don't change size from ship to ship. The live card fills it, its credits at the foot. */
+.schangar__cards {
+  display: grid;
+  min-width: 0;
+}
+.schangar__cards > *,
+.schangar__sizers > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.schangar__sizers {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* The card. */
 .schangar__card {
   --c: var(--sc-amber);
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 26px 26px 22px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 2px solid var(--c);
@@ -1606,6 +1840,14 @@ html {
 .schangar__credit a:hover {
   color: #ece9e2;
 }
+.schangar__cardfoot {
+  margin-top: auto;
+}
+/* The sizers only lay out. */
+.schangar__sizers * {
+  animation: none;
+  transition: none;
+}
 .schangar__org {
   display: inline-block;
   margin-top: 14px;
@@ -1623,19 +1865,24 @@ html {
   .schangar__inner {
     padding: 0 32px;
   }
-  .schangar__bay {
-    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.95fr);
-  }
 }
 /* One column: the strip scrolls sideways, the table sits above the card. */
 @media (max-width: 899px) {
   .schangar__bay {
     grid-template-columns: minmax(0, 1fr);
   }
+  .schangar__holo {
+    flex: none;
+  }
+  .schangar__sizers {
+    display: none;
+  }
   .schangar__view {
     position: relative;
     top: auto;
+    flex: none;
     height: min(88vw, 520px);
+    max-height: none;
     min-height: 320px;
   }
   .schangar__picker {
@@ -1694,6 +1941,12 @@ html {
     left: 14px;
     bottom: 24px;
   }
+  .schangar__readout {
+    padding: 16px 14px 18px;
+  }
+  .schangar__meters {
+    column-gap: 10px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .schangar__table::after,
@@ -1704,6 +1957,9 @@ html {
   .schangar__shopsnone,
   .schangar__loading.is-on {
     animation: none;
+  }
+  .schangar__fill {
+    transition: none;
   }
 }
 
