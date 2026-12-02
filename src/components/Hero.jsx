@@ -13,9 +13,9 @@ const SC_VIDEO = `${import.meta.env.BASE_URL}uploads/starcitizen/home/pvp-intro`
 // The backdrop: a space dogfight, wallpaper SC_14 from CIG's Fankit, shown as supplied (no filters; see PhotoLayers'
 // `asIs`).
 export const SC_BACKDROP = `${import.meta.env.BASE_URL}uploads/starcitizen/home/fankit-sc14.webp`;
-// The panel's mark, as the Zenematics logo and the Zenderal emblem are theirs: the Anvil Arrow from above, nose up,
-// rendered from the hangar's model (RSI's holo-viewer mesh, through ship3d.js) on a transparent background.
-export const SC_MARK = { src: `${import.meta.env.BASE_URL}uploads/starcitizen/home/arrow-mark.webp`, ratio: '511 / 760' };
+// The panel's mark, as the Zenematics logo and the Zenderal emblem are theirs: the Anvil Arrow from above, nose up, a
+// flat-shaded vector traced from a top-down render of the hangar's model (RSI's holo-viewer mesh).
+export const SC_MARK = { src: `${import.meta.env.BASE_URL}uploads/starcitizen/home/arrow-mark.svg`, ratio: '516.6 / 760' };
 export const SC_LOGO = `${import.meta.env.BASE_URL}uploads/starcitizen/brand/star-citizen-logo.png`;
 export const SC_BADGE = `${import.meta.env.BASE_URL}uploads/starcitizen/brand/made-by-the-community.png`;
 export const SC_LINKS = [
