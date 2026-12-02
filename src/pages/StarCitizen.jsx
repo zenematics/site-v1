@@ -62,8 +62,40 @@ function useCurrent() {
   return current;
 }
 
+// Arriving on a section's link (the home page's buttons: #meta, #piracy …): the browser looks for the anchor before
+// React has drawn the sections and doesn't look again, so jump there once they're in, and again when the page has
+// loaded (fonts and images can move it) unless the reader has scrolled by then. `#loadout-<id>` and `#piracy-<id>`
+// have no element of their own; the hangar and the piracy report open those.
+function useArrival() {
+  useEffect(() => {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    // Instant: the page's smooth scrolling is for its own nav links, not for arriving.
+    const go = () => el.scrollIntoView({ behavior: 'instant' });
+    go();
+    let moved = false;
+    const stop = () => {
+      moved = true;
+    };
+    const settle = () => {
+      if (!moved) go();
+    };
+    const input = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    input.forEach((e) => addEventListener(e, stop, { passive: true }));
+    let frame = 0;
+    if (document.readyState === 'complete') frame = requestAnimationFrame(settle);
+    else addEventListener('load', settle, { once: true });
+    return () => {
+      input.forEach((e) => removeEventListener(e, stop));
+      removeEventListener('load', settle);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+}
+
 export default function StarCitizen() {
   const current = useCurrent();
+  useArrival();
   return (
     <>
       <Nav>
