@@ -11,8 +11,8 @@ import { PASSES, followAt, passAt, wipeAt } from './flyby.js';
 //
 // The org gives the beats (`items`: title, text and its clip's `video`), the clips (`clips`: video, title, text, in
 // `dir` as <video>.webm/.mp4/.webp), the intro's `eyebrow` and `title` (drawn; `label` is its words for screen
-// readers), and its look: `theme` (scpil--<theme> in starcitizen.css: the colours, and Cross Section's portrait
-// frames) and `numerals` ('roman' for I to IV).
+// readers), and its look: `theme` (scpil--<theme> in starcitizen.css: the colours and type) and `numerals` ('roman'
+// for I to IV).
 
 // When each pillar's text comes in and goes out, as fractions of the run (the passes are PASSES in flyby.js). The
 // second of each pair goes with the next wipe instead.

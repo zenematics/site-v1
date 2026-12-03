@@ -4,7 +4,7 @@
 // positions for the live build) gives every object's x/y in Gm by its in-game name, and each body below names the
 // object it is (`pos`, defaulting to its `name`). From that:
 // - most bodies are drawn at their distance from the star (`r`, on the map's square-root scale) and bearing (`a`, 0° is
-//   the game's +x axis, 90° its +y, drawn up);
+//   the game's +x axis, 90° its +y; the map turns them as the game's starmap does, +y to the right and +x down);
 // - a body within half a Gm of a planet or moon (moons, orbital stations, comm arrays, Pyro V's asteroid bases) is
 //   drawn beside it on its real bearing (`by`, `deg`), spread out on a local scale (`d`, map units), since the real
 //   gaps are too small to see. Moons always hang off their planet.
@@ -112,7 +112,7 @@ const STANTON = {
   name: 'Stanton',
   star: { name: 'Stanton', kind: 'G-type star · UEE space', color: '#f6d77a' },
   tint: '#9fc6e0',
-  net: [-170, -40],
+  net: [-155, -105],
   law: {
     level: 'secure',
     short: 'UEE · CrimeStat',
@@ -177,7 +177,7 @@ const PYRO = {
   name: 'Pyro',
   star: { name: 'Pyro', kind: 'K-type flare star · unclaimed', color: '#ff8a4c' },
   tint: '#c98a6b',
-  net: [150, -110],
+  net: [165, -175],
   law: {
     level: 'lawless',
     short: 'Lawless',
@@ -252,7 +252,7 @@ const NYX = {
   name: 'Nyx',
   star: { name: 'Nyx', kind: 'F-type star · unclaimed', color: '#cfe0ff' },
   tint: '#9fb0c9',
-  net: [40, 190],
+  net: [55, 125],
   law: {
     level: 'loose',
     short: 'People’s Alliance',

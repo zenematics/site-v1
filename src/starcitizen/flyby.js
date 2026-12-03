@@ -41,13 +41,16 @@ export const FLIGHTS = {
     at: pair,
   },
   // Cross Section: a Cutlass running with a Mantis on its tail, smaller so the two fit. The Mantis flies the Cutlass's
-  // own line `lag` behind it, through every jink, its QED field reaching out round it.
+  // own line `lag` behind it, through every jink, its QED field reaching out round it. On the second pass it shoots
+  // one of the Cutlass's nacelles off (`boom`: the pass and when; flyby3d.js draws it), and the Cutlass flies on
+  // wallowing and listing to the side it lost.
   chase: {
     size: 0.6,
     reach: 0.95,
     follow: 1,
     wake: 0.05,
     lag: 0.24,
+    boom: { p: 1, s: 0.44 },
     at: chase,
   },
 };
@@ -114,13 +117,17 @@ function chase(p, i, s, aspect, f) {
   }
   const z0 = 4;
   const z1 = -4;
+  // Once its nacelle is gone the Cutlass lists towards the stump and wallows (the Mantis keeps to the line).
+  const ub = f.boom.s * (1 + f.lag);
+  const hurt = i === 0 ? Math.min(1, Math.max(0, (u - ub) / 0.12)) : 0;
+  const wallow = Math.sin(2 * Math.PI * 2.4 * (u - ub));
   return {
     fx: lerp(clear(z0, aspect, f), -clear(z1, aspect, f), u),
-    fy: -0.07 + 0.19 * u + 0.04 * Math.sin(Math.PI * u) + 0.03 * jink,
+    fy: -0.07 + 0.19 * u + 0.04 * Math.sin(Math.PI * u) + 0.03 * jink * (1 - hurt) + 0.025 * hurt * (u - ub),
     z: lerp(z0, z1, u),
-    yaw: Math.PI + lerp(0.55, -0.15, u),
+    yaw: Math.PI + lerp(0.55, -0.15, u) + hurt * 0.12 * wallow,
     pitch: 0.3,
-    roll: lerp(-0.6, -0.1, u) - 0.4 * jink,
+    roll: lerp(-0.6, -0.1, u) - 0.4 * jink * (1 - hurt) + hurt * (0.45 + 0.3 * wallow),
   };
 }
 

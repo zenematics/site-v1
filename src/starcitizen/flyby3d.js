@@ -47,6 +47,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { fight as makeFight, split, splitLines } from './flybyFight.js';
 import { readHull } from './hull.js';
 import { CAMERA, FLIGHTS, halfH, passAt, shipAt, shipLength } from './flyby.js';
 
@@ -134,6 +135,32 @@ const CREWS = {
       { ship: 'cutlass', core: 0xfff4d8, glow: 0xc9a85a, step: 0.0075 },
       { ship: 'mantis', core: 0xffe4dc, glow: 0xe0262e, field: QED },
     ],
+    // On the boom's pass (FLIGHTS.chase.boom) the Mantis (ship 1) opens up on the Cutlass (ship 0): `bursts` of four
+    // bolts from its two front guns (`muzzles`, metres on its model), `spacing` apart and each `flight` long (in pass
+    // progress); hits landing before `shieldDown` flare on the Cutlass's shield, the rest spark on the hull and then
+    // its port nacelle (the one towards the camera on that pass: every triangle `cut` picks, `engine` its nozzle)
+    // blows and tumbles away (`tumble`: about `axis` at `spin` radians a pass, `keep` of the Cutlass's speed, pushed
+    // by `push` metres a pass). flybyFight.js draws it.
+    fight: {
+      gunner: 1,
+      target: 0,
+      bursts: [0.2, 0.26, 0.32, 0.37],
+      spacing: 0.011,
+      flight: 0.035,
+      shieldDown: 0.33,
+      nacelle: { cut: (x, y, z) => x < -8.3 && z > 2, centre: [-10.6, 2.1, 9.3], root: [-8.1, 2.1, 9.3], engine: 0 },
+      muzzles: [
+        [-5.5, 0.2, -10.5],
+        [5.5, 0.2, -10.5],
+      ],
+      bolt: { core: 0xff8a7a, glow: 0xff1a20 },
+      boltLength: 0.42,
+      boltWidth: 0.03,
+      hitFor: 0.03,
+      shieldColour: 0xffe2b8,
+      fire: { core: 0xfff0d0, glow: 0xff6a2a },
+      tumble: { axis: [0.3, 1, 0.5], spin: 7, keep: 0.72, push: [-30, -8, 10] },
+    },
   },
 };
 
@@ -206,32 +233,35 @@ const FIELD_FRAG = /* glsl */ `
   }
 `;
 
+// A shell of the field's light: a unit sphere, scaled by whoever uses it.
+const SPHERE = new SphereGeometry(1, 64, 40);
+function fieldShell(colour, edge, arcs) {
+  const m = new Mesh(
+    SPHERE,
+    new ShaderMaterial({
+      uniforms: {
+        uColour: { value: new Color(colour) },
+        uT: { value: 0 },
+        uEdge: { value: edge },
+        uArcs: { value: arcs },
+        uStrength: { value: 1 },
+      },
+      vertexShader: FIELD_VERT,
+      fragmentShader: FIELD_FRAG,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+    })
+  );
+  m.renderOrder = 1;
+  return m;
+}
+
 // A Mantis's QED field, in its rig's group (so in the model's metres): the standing field, and shells that pulse out
 // from its skin, `pulses` to a pass each, fading as they go; a light at its middle catches the ship ahead.
 function qedField(f) {
-  const sphere = new SphereGeometry(1, 64, 40);
-  const shell = (edge, arcs) => {
-    const m = new Mesh(
-      sphere,
-      new ShaderMaterial({
-        uniforms: {
-          uColour: { value: new Color(f.colour) },
-          uT: { value: 0 },
-          uEdge: { value: edge },
-          uArcs: { value: arcs },
-          uStrength: { value: 1 },
-        },
-        vertexShader: FIELD_VERT,
-        fragmentShader: FIELD_FRAG,
-        transparent: true,
-        premultipliedAlpha: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-      })
-    );
-    m.renderOrder = 1;
-    return m;
-  };
+  const shell = (edge, arcs) => fieldShell(f.colour, edge, arcs);
   const field = shell(2.4, 1);
   const pulses = [shell(5, 0.35), shell(5, 0.35)];
   const light = new PointLight(f.colour, 0, 0, 2);
@@ -452,14 +482,14 @@ function place(r, q, aspect, scale) {
 }
 
 // A trail's strip: two points across for each sample, u along it and v across.
-function trailMesh(c) {
-  const pos = new Float32Array(SAMPLES * 2 * 3);
-  const uv = new Float32Array(SAMPLES * 2 * 2);
+function trailMesh(c, samples = SAMPLES) {
+  const pos = new Float32Array(samples * 2 * 3);
+  const uv = new Float32Array(samples * 2 * 2);
   const index = [];
-  for (let k = 0; k < SAMPLES; k++) {
-    const u = k / (SAMPLES - 1);
+  for (let k = 0; k < samples; k++) {
+    const u = k / (samples - 1);
     uv.set([u, -1, u, 1], k * 4);
-    if (k < SAMPLES - 1) {
+    if (k < samples - 1) {
       const a = k * 2;
       index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
@@ -550,6 +580,39 @@ export function mount(box, kind = 'arrow') {
   const dir = new Vector3();
   const view = new Vector3();
   const side = new Vector3();
+  let aspect = 1;
+  let scale = 1;
+
+  // A strip through n points of path, each spread across the path's direction facing the camera, `width` either
+  // side, widening as it trails off if `widen`.
+  function fillStrip(pos, path, n, width, widen) {
+    for (let k = 0; k < n; k++) {
+      dir.subVectors(path[Math.max(0, k - 1)], path[Math.min(n - 1, k + 1)]);
+      view.subVectors(camera.position, path[k]);
+      side.crossVectors(dir, view).normalize().multiplyScalar(width * (widen ? 0.45 + (0.9 * k) / (n - 1) : 1));
+      const c = path[k];
+      pos.set([c.x - side.x, c.y - side.y, c.z - side.z, c.x + side.x, c.y + side.y, c.z + side.z], k * 6);
+    }
+  }
+
+  // The chase's fight, if the flight has one.
+  const fight = CREW.fight
+    ? makeFight(CREW.fight, {
+        scene,
+        ships,
+        boom: FLIGHT.boom,
+        lag: FLIGHT.lag,
+        poseAt(i, p, s) {
+          const probe = ships[i].probe;
+          place(probe, shipAt(kind, p, i, s, aspect), aspect, scale);
+          return probe.holder.matrixWorld;
+        },
+        glowTexture,
+        trailMesh,
+        fillStrip,
+        shell: fieldShell,
+      })
+    : null;
 
   function render(t) {
     last = t;
@@ -560,8 +623,8 @@ export function mount(box, kind = 'arrow') {
       drawn = false;
       return;
     }
-    const aspect = width / height;
-    const scale = (shipLength(aspect) * FLIGHT.size) / measured;
+    aspect = width / height;
+    scale = (shipLength(aspect) * FLIGHT.size) / measured;
     ships.forEach((ship, i) => {
       place(ship, shipAt(kind, pass.p, i, pass.s, aspect), aspect, scale);
       ship.group.visible = true;
@@ -577,20 +640,14 @@ export function mount(box, kind = 'arrow') {
         path[0].copy(here);
         f.glow.position.copy(here);
         f.glow.scale.setScalar(size * ship.SHIP.glow);
-        // Each point spread across the trail's direction, facing the camera, widening as it trails off.
-        for (let k = 0; k < SAMPLES; k++) {
-          const a = path[Math.max(0, k - 1)];
-          const b = path[Math.min(SAMPLES - 1, k + 1)];
-          dir.subVectors(a, b);
-          view.subVectors(camera.position, path[k]);
-          side.crossVectors(dir, view).normalize().multiplyScalar(size * ship.SHIP.trail * (0.45 + 0.9 * (k / (SAMPLES - 1))));
-          const c = path[k];
-          f.pos.set([c.x - side.x, c.y - side.y, c.z - side.z, c.x + side.x, c.y + side.y, c.z + side.z], k * 6);
-        }
+        fillStrip(f.pos, path, SAMPLES, size * ship.SHIP.trail, true);
         f.trail.geometry.attributes.position.needsUpdate = true;
+        // An engine shot off stops burning.
+        f.glow.visible = f.trail.visible = !fight || i !== CREW.fight.target || fight.firing(j, pass.p, pass.s);
       });
       ship.field?.update(pass.p, pass.s, size);
     });
+    fight?.update(pass.p, pass.s, ships[CREW.fight.target].length * scale);
     renderer.render(scene, camera);
     drawn = true;
   }
@@ -638,14 +695,30 @@ export function mount(box, kind = 'arrow') {
         const smooth = toCreasedNormals(geometry, CREASE);
         const lines = seams(geometry);
         geometry.dispose();
-        hulls[names[n]] = { smooth, lines, material, length: bounds.max.z - bounds.min.z };
+        hulls[names[n]] = { smooth, lines, material, bounds, length: bounds.max.z - bounds.min.z };
       });
-      for (const ship of ships) {
+      ships.forEach((ship, i) => {
         const h = hulls[ship.name];
-        ship.holder.add(new Mesh(h.smooth, h.material), new LineSegments(h.lines, seamMaterial));
         ship.length = h.length;
         ship.field?.fit(h.length);
-      }
+        // The fight's target in two: the hull, and the nacelle that's shot off (on the ship, and a copy to tumble).
+        if (fight && i === CREW.fight.target) {
+          const { cut } = CREW.fight.nacelle;
+          const [hull, nacelle] = split(h.smooth, cut);
+          const [hullLines, nacelleLines] = splitLines(h.lines, cut);
+          ship.holder.add(new Mesh(hull, h.material), new LineSegments(hullLines, seamMaterial));
+          const piece = () => {
+            const g = new Group();
+            g.add(new Mesh(nacelle, h.material), new LineSegments(nacelleLines, seamMaterial));
+            return g;
+          };
+          const onShip = piece();
+          ship.holder.add(onShip);
+          fight.attach(onShip, piece(), h.bounds);
+          return;
+        }
+        ship.holder.add(new Mesh(h.smooth, h.material), new LineSegments(h.lines, seamMaterial));
+      });
       measured = hulls[CREW.measure].length;
       ready = true;
       render(last);
@@ -662,6 +735,7 @@ export function mount(box, kind = 'arrow') {
         for (const m of [].concat(o.material ?? [])) m.dispose();
       });
       glows.forEach((tex) => tex.dispose());
+      fight?.dispose();
       liveries.forEach((map) => map.dispose());
       scene.environment?.dispose();
       pmrem.dispose();

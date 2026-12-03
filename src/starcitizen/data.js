@@ -1115,18 +1115,18 @@ export const ORGS = {
     },
     // The job, told on a stage as two Mantises fly past (Pillars.jsx), each step with a clip from `reel`.
     steps: [
-      { title: 'Interdict', text: 'The Mantis snares the target out of quantum and dampens its jump.', clip: 'hunt' },
-      { title: 'Disable', text: 'Escorts strip its shields and thrusters before it can run.', clip: 'burn' },
-      { title: 'Board', text: 'Breach the hull, clear the decks, take the bridge.', clip: 'close' },
-      { title: 'Haul', text: 'Move the cargo, sell it on, leave before anyone answers the call.', clip: 'wreck' },
+      { title: 'Interdict', text: 'The Mantis snares the target out of quantum and dampens its jump.', clip: 'interdict' },
+      { title: 'Disable', text: 'Escorts strip its shields and thrusters before it can run.', clip: 'disable' },
+      { title: 'Board', text: 'Breach the hull, clear the decks, take the bridge.', clip: 'board' },
+      { title: 'Haul', text: 'Move the cargo, sell it on, leave before anyone answers the call.', clip: 'haul' },
     ],
-    // Muted portrait loops cut from two of the crew's Shorts, "Just a Bit of Soft Play" and "Hyundai Another Day", past
-    // their title cards and before their end cards (public/uploads/starcitizen/cross-section/<video>.webm/.mp4/.webp).
+    // Muted 16:9 loops (BlightVeil's frames) cut from the "Making of a Mongrel" video, kept clear of the Mongrel Squad logo, its titles and
+    // overlays and its event footage (public/uploads/starcitizen/cross-section/<video>.webm/.mp4/.webp).
     reel: [
-      { video: 'hunt', title: 'Just a Bit of Soft Play', text: 'Closing on the target.' },
-      { video: 'burn', title: 'Hyundai Another Day', text: 'Shields gone, hull burning.' },
-      { video: 'close', title: 'Just a Bit of Soft Play', text: 'Nothing left to run with.' },
-      { video: 'wreck', title: 'Hyundai Another Day', text: 'Crime committed. Another day.' },
+      { video: 'interdict', title: 'The mark', text: 'A Hull C full of cargo, and something underneath.' },
+      { video: 'disable', title: 'Weapons hot', text: 'Shields gone, hull burning.' },
+      { video: 'board', title: 'Airlock', text: 'In before they seal the doors.' },
+      { video: 'haul', title: 'The take', text: 'Hold full. Time to leave.' },
     ],
     values: [
       { title: 'Small crew', text: 'Everyone knows everyone, and everyone has a job.' },

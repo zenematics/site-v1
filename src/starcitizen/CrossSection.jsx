@@ -7,7 +7,7 @@ import Pillars from './Pillars.jsx';
 // (compass-mark.webp, cut from their RSI logo), then their logo reveal video starts and shows through the compass's
 // silhouette as it grows until the dial covers the screen; the video holds on its last frame, the skull's eyes lit,
 // and the heading fades in. Then the job, step by step, on a pinned stage as a Mantis chases a Cutlass past with its
-// QED field up (Pillars.jsx, as BlightVeil's pillars), each step with a clip from the crew's Shorts in a portrait frame; then their Shorts to play
+// QED field up (Pillars.jsx, as BlightVeil's pillars), each step with a clip in a 16:9 frame as BlightVeil's are; then their Shorts to play
 // (YouTube, one at a time) and what the crew is like. Reduced motion shows the finished mark with everything in place.
 
 const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/cross-section/`;
@@ -15,7 +15,8 @@ const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/cross-section/`;
 // height, radius as a fraction of its width. compass-mask.png is its silhouette: the ring and the four points.
 const MARK = { w: 894, ratio: 848 / 894, cx: 0.5022, cy: 0.5, radius: 0.3546 };
 const MASK = `${DIR}compass-mask.png`;
-// The title the chase wipes away, set as the crew's Shorts set theirs: a white line over a big red one, serif caps.
+// The title the chase wipes away, set as the crew's Shorts set theirs: a white line over a big red one, in the
+// site's Futura.
 const STAGE_LABEL = 'Where others see risk, find the opening';
 const STAGE_TITLE = (
   <span className="scpil__cstitle">

@@ -2521,8 +2521,8 @@ html {
   margin: 10px 0;
   font-size: 30px;
 }
-/* Cross Section's stage: smoke black, brass and their red, serif numerals as on their compass, and portrait frames for
-   their Shorts, as tall as the stage leaves room for. */
+/* Cross Section's stage: smoke black, brass and their red, and Roman numerals; its frames are BlightVeil's 16:9. Its
+   type is the site's Futura, as the rest of the page. */
 .scpil--cs {
   --pil-bg: #0a0a0b;
   --pil-haze: rgba(74, 30, 16, 0.42);
@@ -2539,19 +2539,7 @@ html {
   --pil-star2: rgba(255, 160, 140, 0.5);
 }
 .scpil--cs .scpil__num {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-}
-/* The text and its frame kept together in the middle. */
-.scpil--cs .scpil__inner {
-  grid-template-columns: minmax(0, 430px) auto;
-  justify-content: center;
-  gap: clamp(40px, 4.4vw, 80px);
-  max-width: none;
-}
-.scpil--cs .scpil__block.is-flip .scpil__inner {
-  grid-template-columns: auto minmax(0, 430px);
+  letter-spacing: 0.06em;
 }
 .scpil--cs .scpil__pillar .scpil__name {
   font-size: clamp(32px, 3.4vw, 60px);
@@ -2559,46 +2547,30 @@ html {
 .scpil--cs .scpil__pillar .scpil__copy {
   font-size: clamp(17px, 1.45vw, 22px);
 }
-.scpil--cs .scpil__screen {
-  aspect-ratio: 9 / 16;
-  height: min(calc(100svh - 210px), 880px);
-  max-height: none;
-}
-/* "Where others see risk / Find the opening", as the crew's Shorts title theirs. */
+/* "Where others see risk / Find the opening": a white line over a big red one, as the crew's Shorts title theirs. */
 .scpil__cstitle {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.12em;
-  font-family: Georgia, 'Times New Roman', serif;
+  gap: 0.16em;
   line-height: 1;
+  text-align: center;
   text-transform: uppercase;
 }
 .scpil__cstitle span {
-  font-size: clamp(20px, 2.8vw, 42px);
-  letter-spacing: 0.1em;
+  font-size: clamp(18px, 2.5vw, 38px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   color: #f2efe8;
 }
 .scpil__cstitle b {
-  font-size: clamp(50px, 9vw, 148px);
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: clamp(44px, 7.6vw, 128px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--sc-cs-red);
   text-shadow:
     0 4px 0 #4a0a0d,
     0 0 48px rgba(224, 38, 46, 0.35);
-}
-.scpil--cs.scpil--still {
-  max-width: 900px;
-}
-.scpil--cs.scpil--still .scpil__row {
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-}
-.scpil--cs.scpil--still .scpil__row:nth-child(even) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
-}
-.scpil--cs .scpil__still {
-  aspect-ratio: 9 / 16;
 }
 .scbv__body {
   max-width: 1320px;
@@ -2931,24 +2903,6 @@ html {
   }
   .scpil__row:nth-child(even) .scpil__still {
     order: 0;
-  }
-  .scpil--cs .scpil__inner,
-  .scpil--cs .scpil__block.is-flip .scpil__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-  .scpil--cs .scpil__screen {
-    justify-self: center;
-    height: min(50svh, 460px);
-    margin: 0;
-  }
-  .scpil--cs.scpil--still .scpil__row,
-  .scpil--cs.scpil--still .scpil__row:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .scpil--cs .scpil__still {
-    width: min(100%, 260px);
-    margin: 0 auto;
   }
   .scbv__top {
     min-height: 0;
