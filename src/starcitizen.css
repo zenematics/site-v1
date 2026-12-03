@@ -2180,7 +2180,22 @@ html {
    top, __sky), and their wakes wipe between the layers under them: the title, then each pair of pillars. Pillars.jsx
    sets --in/--out on each pillar (0 → 1 as it comes in, then as it goes out) and the letters and words stagger off
    them, each by its --i. */
+/* The stage's colours: BlightVeil's mint and crimson unless an org's theme (scpil--<theme>) sets its own. --pil-hi is
+   the outline and label colour, --pil-accent the bars and shadows, --pil-glow (r, g, b) the light the ships throw. */
 .scpil {
+  --pil-bg: var(--sc-bv-black);
+  --pil-haze: rgba(44, 18, 52, 0.5);
+  --pil-hi: var(--sc-bv-mint);
+  --pil-hi-rgb: 185, 223, 217;
+  --pil-accent: var(--sc-bv-red);
+  --pil-accent-hi: var(--sc-bv-red-hi);
+  --pil-glow: 200, 36, 79;
+  --pil-scan: #ff6a8e;
+  --pil-ink: #f2eff5;
+  --pil-soft: #c9c4cf;
+  --pil-dim: #6d6672;
+  --pil-star: rgba(185, 223, 217, 0.75);
+  --pil-star2: rgba(255, 190, 205, 0.55);
   position: relative;
   height: 640vh;
 }
@@ -2191,8 +2206,8 @@ html {
   height: 100svh;
   overflow: hidden;
   background:
-    radial-gradient(60% 55% at 50% 55%, rgba(44, 18, 52, 0.5), transparent 75%),
-    var(--sc-bv-black);
+    radial-gradient(60% 55% at 50% 55%, var(--pil-haze), transparent 75%),
+    var(--pil-bg);
 }
 /* Stars, drifting against the ships as the run goes on. */
 .scpil__stars {
@@ -2201,11 +2216,11 @@ html {
   background-image:
     radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75), transparent 70%),
     radial-gradient(1px 1px at 37% 64%, rgba(255, 255, 255, 0.5), transparent 70%),
-    radial-gradient(1.5px 1.5px at 58% 32%, rgba(185, 223, 217, 0.75), transparent 70%),
+    radial-gradient(1.5px 1.5px at 58% 32%, var(--pil-star), transparent 70%),
     radial-gradient(1px 1px at 81% 76%, rgba(255, 255, 255, 0.55), transparent 70%),
     radial-gradient(1px 1px at 91% 12%, rgba(255, 255, 255, 0.45), transparent 70%),
     radial-gradient(1px 1px at 24% 88%, rgba(255, 255, 255, 0.5), transparent 70%),
-    radial-gradient(1.5px 1.5px at 69% 51%, rgba(255, 190, 205, 0.55), transparent 70%);
+    radial-gradient(1.5px 1.5px at 69% 51%, var(--pil-star2), transparent 70%);
   background-size: 340px 300px;
   opacity: 0.5;
   transform: translateX(calc(var(--t, 0) * -20%));
@@ -2234,7 +2249,7 @@ html {
   text-align: center;
 }
 .scpil__eyebrow {
-  color: var(--sc-bv-mint);
+  color: var(--pil-hi);
 }
 /* "Become the difficulty setting" in BlightVeil's logo type (BvType.jsx), as wide as a short screen leaves room for. */
 .scpil__title {
@@ -2280,7 +2295,7 @@ html {
   font-weight: 600;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--sc-bv-mint);
+  -webkit-text-stroke: 1.5px var(--pil-hi);
   transform: translateY(calc((1 - var(--in)) * 105% - var(--out) * 105%));
 }
 .scpil__bar {
@@ -2288,7 +2303,7 @@ html {
   width: 72px;
   height: 3px;
   margin: 18px 0 22px;
-  background: var(--sc-bv-red-hi);
+  background: var(--pil-accent-hi);
   transform-origin: left;
   transform: scaleX(calc(var(--in) - var(--out)));
 }
@@ -2301,7 +2316,7 @@ html {
   line-height: 1.06;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #f2eff5;
+  color: var(--pil-ink);
 }
 .scpil__word {
   display: inline-block;
@@ -2314,7 +2329,7 @@ html {
   display: inline-block;
   opacity: calc(var(--a) - var(--b));
   transform: translateY(calc((1 - var(--a)) * 0.6em - var(--b) * 0.45em)) skewX(calc((1 - var(--a)) * -14deg));
-  text-shadow: calc(var(--a) * 3px) calc(var(--a) * 3px) 0 var(--sc-bv-red);
+  text-shadow: calc(var(--a) * 3px) calc(var(--a) * 3px) 0 var(--pil-accent);
 }
 .scpil__copy {
   --st: calc(0.5 / var(--n));
@@ -2323,7 +2338,7 @@ html {
   font-size: clamp(16px, 1.35vw, 20px);
   line-height: 1.6;
   font-weight: 300;
-  color: #c9c4cf;
+  color: var(--pil-soft);
 }
 .scpil__w {
   --a: clamp(0, calc((var(--in) - 0.3) * 2.2 - var(--i) * var(--st)), 1);
@@ -2371,14 +2386,14 @@ html {
   margin: 0;
   font-size: 14px;
   font-weight: 300;
-  color: #c9c4cf;
+  color: var(--pil-soft);
 }
 .scpil__cap b {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--sc-bv-mint);
+  color: var(--pil-hi);
 }
 .scpil__scan {
   position: absolute;
@@ -2388,10 +2403,10 @@ html {
   top: 0;
   height: 2px;
   margin-top: -1px;
-  background: #ff6a8e;
+  background: var(--pil-scan);
   box-shadow:
-    0 0 14px 3px rgba(200, 36, 79, 0.75),
-    0 0 46px 8px rgba(200, 36, 79, 0.3);
+    0 0 14px 3px rgba(var(--pil-glow), 0.75),
+    0 0 46px 8px rgba(var(--pil-glow), 0.3);
   opacity: 0;
 }
 .scpil__lines {
@@ -2410,7 +2425,7 @@ html {
   width: 80vmax;
   height: 50vmax;
   margin: -25vmax 0 0 -40vmax;
-  background: radial-gradient(closest-side, rgba(200, 36, 79, 0.24), rgba(200, 36, 79, 0.07) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(var(--pil-glow), 0.24), rgba(var(--pil-glow), 0.07) 55%, transparent);
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -2449,12 +2464,12 @@ html {
   display: flex;
   gap: 8px;
   padding-top: 10px;
-  border-top: 2px solid rgba(185, 223, 217, 0.16);
+  border-top: 2px solid rgba(var(--pil-hi-rgb), 0.16);
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #6d6672;
+  color: var(--pil-dim);
   transition:
     border-color 0.3s ease,
     color 0.3s ease;
@@ -2464,11 +2479,11 @@ html {
   text-overflow: ellipsis;
 }
 .scpil__tick.is-past {
-  border-top-color: rgba(200, 36, 79, 0.5);
+  border-top-color: rgba(var(--pil-glow), 0.5);
 }
 .scpil__tick.is-on {
-  border-top-color: var(--sc-bv-red-hi);
-  color: var(--sc-bv-mint);
+  border-top-color: var(--pil-accent-hi);
+  color: var(--pil-hi);
 }
 /* Reduced motion: a list, each pillar beside its clip's still. */
 .scpil--still {
@@ -2505,6 +2520,85 @@ html {
 .scpil--still .scpil__name {
   margin: 10px 0;
   font-size: 30px;
+}
+/* Cross Section's stage: smoke black, brass and their red, serif numerals as on their compass, and portrait frames for
+   their Shorts, as tall as the stage leaves room for. */
+.scpil--cs {
+  --pil-bg: #0a0a0b;
+  --pil-haze: rgba(74, 30, 16, 0.42);
+  --pil-hi: var(--sc-cs-brass-hi);
+  --pil-hi-rgb: 227, 207, 142;
+  --pil-accent: var(--sc-cs-red);
+  --pil-accent-hi: #ff4a4f;
+  --pil-glow: 224, 38, 46;
+  --pil-scan: #ff7a62;
+  --pil-ink: #ece9e2;
+  --pil-soft: #cfcbc3;
+  --pil-dim: #6f6a62;
+  --pil-star: rgba(227, 207, 142, 0.7);
+  --pil-star2: rgba(255, 160, 140, 0.5);
+}
+.scpil--cs .scpil__num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+/* The text and its frame kept together in the middle. */
+.scpil--cs .scpil__inner {
+  grid-template-columns: minmax(0, 430px) auto;
+  justify-content: center;
+  gap: clamp(40px, 4.4vw, 80px);
+  max-width: none;
+}
+.scpil--cs .scpil__block.is-flip .scpil__inner {
+  grid-template-columns: auto minmax(0, 430px);
+}
+.scpil--cs .scpil__pillar .scpil__name {
+  font-size: clamp(32px, 3.4vw, 60px);
+}
+.scpil--cs .scpil__pillar .scpil__copy {
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+.scpil--cs .scpil__screen {
+  aspect-ratio: 9 / 16;
+  height: min(calc(100svh - 210px), 880px);
+  max-height: none;
+}
+/* "Where others see risk / Find the opening", as the crew's Shorts title theirs. */
+.scpil__cstitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12em;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.scpil__cstitle span {
+  font-size: clamp(20px, 2.8vw, 42px);
+  letter-spacing: 0.1em;
+  color: #f2efe8;
+}
+.scpil__cstitle b {
+  font-size: clamp(50px, 9vw, 148px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--sc-cs-red);
+  text-shadow:
+    0 4px 0 #4a0a0d,
+    0 0 48px rgba(224, 38, 46, 0.35);
+}
+.scpil--cs.scpil--still {
+  max-width: 900px;
+}
+.scpil--cs.scpil--still .scpil__row {
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+}
+.scpil--cs.scpil--still .scpil__row:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+}
+.scpil--cs .scpil__still {
+  aspect-ratio: 9 / 16;
 }
 .scbv__body {
   max-width: 1320px;
@@ -2838,6 +2932,24 @@ html {
   .scpil__row:nth-child(even) .scpil__still {
     order: 0;
   }
+  .scpil--cs .scpil__inner,
+  .scpil--cs .scpil__block.is-flip .scpil__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .scpil--cs .scpil__screen {
+    justify-self: center;
+    height: min(50svh, 460px);
+    margin: 0;
+  }
+  .scpil--cs.scpil--still .scpil__row,
+  .scpil--cs.scpil--still .scpil__row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scpil--cs .scpil__still {
+    width: min(100%, 260px);
+    margin: 0 auto;
+  }
   .scbv__top {
     min-height: 0;
   }
@@ -3050,74 +3162,23 @@ html {
   text-align: center;
   color: var(--sc-cs-brass);
 }
-/* The job as a line of four stops, a brass rule running through their numerals. */
-.sccs__steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+/* Under the stage: the line to the Mantis loadout. */
+.sccs__mantis {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sccs__steps::before {
-  content: '';
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 31px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184, 161, 92, 0.6) 15%, rgba(184, 161, 92, 0.6) 85%, transparent);
-}
-.sccs__step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.sccs__num {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  border: 1px solid var(--sc-cs-brass);
-  border-radius: 50%;
-  background: #0a0a0b;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-  color: var(--sc-cs-brass-hi);
-  box-shadow: 0 0 0 6px #0a0a0b, 0 0 30px rgba(224, 38, 46, 0.18);
-}
-.sccs__step:hover .sccs__num {
-  border-color: var(--sc-cs-red);
-  box-shadow: 0 0 0 6px #0a0a0b, 0 0 34px rgba(224, 38, 46, 0.45);
-}
-.sccs__steptitle {
-  margin: 20px 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #ece9e2;
-}
-.sccs__steptext {
-  margin: 0;
-  max-width: 260px;
   font-size: 15px;
-  line-height: 1.6;
   font-weight: 300;
+  text-align: center;
   color: #9b968d;
 }
-.sccs__steplink {
-  margin-top: 12px;
+.sccs__mantis a {
+  margin-left: 6px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #e06a6a;
 }
-.sccs__steplink:hover {
+.sccs__mantis a:hover {
   color: #ff9a9a;
 }
 /* The crew's Shorts: tall posters in a row, brass-edged, each swapping for the player when it's played. */
@@ -3335,13 +3396,6 @@ html {
   color: #15120a;
 }
 @media (max-width: 899px) {
-  .sccs__steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 44px;
-  }
-  .sccs__steps::before {
-    display: none;
-  }
   .sccs__values {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3399,9 +3453,6 @@ html {
   }
   .sccs__body {
     padding: 20px 20px 90px;
-  }
-  .sccs__steps {
-    grid-template-columns: minmax(0, 1fr);
   }
   .sccs__value {
     padding: 22px 6px;
@@ -3600,7 +3651,9 @@ html {
   color: #9b968d;
 }
 
+/* The map and the briefing are one height (--board-h) on wide screens; a longer briefing scrolls inside its box. */
 .scpir__board {
+  --board-h: clamp(540px, 74vh, 760px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 390px;
   gap: 32px;
@@ -3609,7 +3662,7 @@ html {
 /* The map's frame: a dark holo table with corner brackets. */
 .scpir__map {
   position: relative;
-  height: clamp(540px, 74vh, 760px);
+  height: var(--board-h);
   border: 1px solid var(--sc-line);
   background:
     radial-gradient(circle at 50% 50%, rgba(159, 198, 224, 0.07), transparent 62%),
@@ -3650,7 +3703,25 @@ html {
 .navmap:not(.is-net) {
   cursor: grab;
 }
+/* The starfield (NavArt.jsx): its own layer behind the map, moved by its transform alone. */
+.navmap__stars {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+.navmap__twinkle {
+  animation: navmap-twinkle var(--t, 4s) ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes navmap-twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .navmap__svg {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -3730,13 +3801,12 @@ html {
 .navmap__glow {
   opacity: 0.85;
 }
-.navmap__planet {
-  fill: var(--tint);
-  stroke: rgba(255, 255, 255, 0.55);
-  stroke-width: 1;
+.navmap__globe {
+  transition: filter 0.2s ease;
 }
-.navmap__moon {
-  fill: #8d887f;
+.navmap__body--planet:hover .navmap__globe,
+.navmap__body.is-hover .navmap__globe {
+  filter: brightness(1.25);
 }
 .navmap__station {
   fill: #07080a;
@@ -4013,7 +4083,7 @@ html {
 }
 .navmap__key--planet {
   border-radius: 50%;
-  background: #9fc6e0;
+  background: radial-gradient(circle at 66% 40%, #e4f0f8, #8fb3cc 34%, #2c3c48 78%);
 }
 .navmap__key--station {
   width: 7px;
@@ -4057,11 +4127,9 @@ html {
 
 /* The briefing beside the map. */
 .scpir__brief {
-  position: sticky;
-  top: 90px;
-  align-self: start;
-  max-height: calc(100vh - 110px);
+  height: var(--board-h);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 26px 26px 28px;
   border: 1px solid var(--sc-line);
   background: #0b0c0f;
@@ -4401,9 +4469,8 @@ html {
     height: min(118vw, 620px);
   }
   .scpir__brief {
-    position: relative;
-    top: 0;
-    max-height: none;
+    height: auto;
+    overflow: visible;
   }
 }
 @media (max-width: 759px) {
@@ -4450,6 +4517,7 @@ html {
   .navmap__lane,
   .navmap__route,
   .navmap__system:not(.is-away),
+  .navmap__twinkle,
   .scpir__brief > * {
     animation: none;
   }

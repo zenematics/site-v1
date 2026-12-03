@@ -15,8 +15,8 @@ const BASE = import.meta.env.BASE_URL;
 const SECTIONS = [
   { id: 'meta', name: 'Meta report', note: META.sections.map((s) => s.name).join(' · ') },
   { id: 'loadouts', name: 'Loadouts', note: `${LOADOUTS.length} PvP fits · crafted parts` },
-  { id: 'piracy', name: 'Piracy report', note: `${PIRACY.spots.length} hot spots · ${SYSTEMS.map((s) => s.name).join(', ')}` },
   { id: 'blightveil', name: ORGS.blightveil.name, note: `${ORGS.blightveil.focus} org` },
+  { id: 'piracy', name: 'Piracy report', note: `${PIRACY.spots.length} hot spots · ${SYSTEMS.map((s) => s.name).join(', ')}` },
   { id: 'cross-section', name: ORGS.crossSection.name, note: `${ORGS.crossSection.focus} org` },
 ];
 
@@ -227,8 +227,8 @@ export default function StarCitizen() {
       <main>
         <Meta meta={META} loadouts={LOADOUTS} />
         <Hangar loadouts={LOADOUTS} meta={META} />
-        <Piracy report={PIRACY} systems={SYSTEMS} lanes={LANES} meta={META} loadouts={LOADOUTS} />
         <Blightveil org={ORGS.blightveil} />
+        <Piracy report={PIRACY} systems={SYSTEMS} lanes={LANES} meta={META} loadouts={LOADOUTS} />
         <CrossSection org={ORGS.crossSection} />
       </main>
 

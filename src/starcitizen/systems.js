@@ -12,6 +12,9 @@
 // `kind` is star, planet, moon, station, base (asteroid bases), comm (comm arrays), belt or jump (`to` is the system
 // it reaches; none when the gate is shut). `cz` marks a contested zone, and `major` names a station at every zoom. `note` is the body's hover card line; `name`
 // is its label. `net` is where a system sits on the jump network map, in map units (±360).
+// Planets and moons are drawn as small lit globes (NavArt.jsx): `tint` is the body's colour, `look` its surface (gas,
+// rock, ice, lush, city, or cratered moon, the default for moons) and `air` gives it an atmosphere's glow. Moons take
+// theirs from MOON.
 import POS from './systems.json';
 
 const deg = (x, y) => ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
@@ -22,8 +25,36 @@ const slug = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+// Moons' colours and looks: [tint, look]; cratered rock unless `ice`.
+const MOON = {
+  Arial: ['#b8674a'],
+  Aberdeen: ['#c9a65e'],
+  Magda: ['#8f877a'],
+  Ita: ['#7f8b7c'],
+  Cellin: ['#9b9a8c'],
+  Daymar: ['#c99560'],
+  Yela: ['#d3dce4', 'ice'],
+  Lyria: ['#c0d4e2', 'ice'],
+  Wala: ['#a2917c'],
+  Calliope: ['#d6e0e8', 'ice'],
+  Clio: ['#c8d8e2', 'ice'],
+  Euterpe: ['#e2e7ec', 'ice'],
+  Ignis: ['#a8583e'],
+  Vatra: ['#9c826c'],
+  Adir: ['#908b82'],
+  Fairo: ['#b38c5c'],
+  Fuego: ['#b4633c'],
+  Vuur: ['#8c7c72'],
+};
+
 // A body's id is its label's slug (CRU-L1 → cru-l1); hot spots in data.js name bodies by it.
-const b = (name, kind, extra = {}) => ({ id: slug(name), name, kind, ...extra });
+const b = (name, kind, extra = {}) => ({
+  id: slug(name),
+  name,
+  kind,
+  ...(kind === 'moon' && MOON[name] ? { tint: MOON[name][0], look: MOON[name][1] } : {}),
+  ...extra,
+});
 
 // Places a system's bodies from systems.json (see the top of the file).
 function place(sysId, list) {
@@ -90,10 +121,10 @@ const STANTON = {
   brief:
     'The UEE’s corporate system: four planets, each with its city and stations, and the busiest trade lanes in the verse. Fat targets, but every hit here earns a CrimeStat.',
   bodies: place('stanton', [
-    b('Hurston', 'planet', { tint: '#c9a46b', note: 'Stanton I · Lorville, Everus Harbor' }),
-    b('Crusader', 'planet', { size: 9, tint: '#d9b98a', note: 'Stanton II · gas giant · Orison, Seraphim Station' }),
-    b('ArcCorp', 'planet', { tint: '#d07a5a', note: 'Stanton III · Area18, Baijini Point' }),
-    b('microTech', 'planet', { tint: '#cfe3f0', note: 'Stanton IV · New Babbage, Port Tressler' }),
+    b('Hurston', 'planet', { tint: '#c9a46b', look: 'rock', air: true, note: 'Stanton I · Lorville, Everus Harbor' }),
+    b('Crusader', 'planet', { size: 9, tint: '#d9b98a', look: 'gas', air: true, note: 'Stanton II · gas giant · Orison, Seraphim Station' }),
+    b('ArcCorp', 'planet', { tint: '#d07a5a', look: 'city', air: true, note: 'Stanton III · Area18, Baijini Point' }),
+    b('microTech', 'planet', { tint: '#cfe3f0', look: 'ice', air: true, note: 'Stanton IV · New Babbage, Port Tressler' }),
     ...['Arial', 'Aberdeen', 'Magda', 'Ita'].map((n) => b(n, 'moon', { note: 'Moon of Hurston' })),
     ...['Cellin', 'Daymar'].map((n) => b(n, 'moon', { note: 'Moon of Crusader' })),
     b('Yela', 'moon', { note: 'Moon of Crusader · GrimHEX in its asteroid ring' }),
@@ -156,11 +187,11 @@ const PYRO = {
     'A dying system under a flare star: six planets, outlaw stations and the contested zones. Everything here is fair game, which cuts both ways.',
   bodies: place('pyro', [
     b('Pyro I', 'planet', { tint: '#b56a4a', note: 'Pyro I' }),
-    b('Monox', 'planet', { tint: '#c9b38a', note: 'Pyro II' }),
-    b('Bloom', 'planet', { tint: '#8fa36b', note: 'Pyro III · Orbituary in orbit' }),
+    b('Monox', 'planet', { tint: '#c9b38a', air: true, note: 'Pyro II' }),
+    b('Bloom', 'planet', { tint: '#8fa36b', look: 'lush', air: true, note: 'Pyro III · Orbituary in orbit' }),
     b('Pyro IV', 'planet', { local: true, size: 5, tint: '#a68b73', note: 'Pyro IV · orbits Pyro V' }),
-    b('Pyro V', 'planet', { size: 9, tint: '#d08a5a', note: 'Gas giant · six moons' }),
-    b('Terminus', 'planet', { tint: '#9a9aa8', note: 'Pyro VI · Ruin Station in orbit' }),
+    b('Pyro V', 'planet', { size: 9, tint: '#d08a5a', look: 'gas', air: true, note: 'Gas giant · six moons' }),
+    b('Terminus', 'planet', { tint: '#9a9aa8', air: true, note: 'Pyro VI · Ruin Station in orbit' }),
     ...['Ignis', 'Vatra', 'Adir', 'Fairo', 'Fuego', 'Vuur'].map((n) => b(n, 'moon', { note: 'Moon of Pyro V' })),
     b('Checkmate', 'station', { cz: true, major: true, note: 'Contested zone · at Monox’s L4' }),
     b('Orbituary', 'station', { cz: true, major: true, note: 'Contested zone · over Bloom' }),

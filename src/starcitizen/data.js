@@ -1113,11 +1113,20 @@ export const ORGS = {
         { youtube: 'EJ471ADtIgw', title: 'Boarding Complete' },
       ],
     },
+    // The job, told on a stage as two Mantises fly past (Pillars.jsx), each step with a clip from `reel`.
     steps: [
-      { title: 'Interdict', text: 'The Mantis snares the target out of quantum and dampens its jump.' },
-      { title: 'Disable', text: 'Escorts strip its shields and thrusters before it can run.' },
-      { title: 'Board', text: 'Breach the hull, clear the decks, take the bridge.' },
-      { title: 'Haul', text: 'Move the cargo, sell it on, leave before anyone answers the call.' },
+      { title: 'Interdict', text: 'The Mantis snares the target out of quantum and dampens its jump.', clip: 'hunt' },
+      { title: 'Disable', text: 'Escorts strip its shields and thrusters before it can run.', clip: 'burn' },
+      { title: 'Board', text: 'Breach the hull, clear the decks, take the bridge.', clip: 'close' },
+      { title: 'Haul', text: 'Move the cargo, sell it on, leave before anyone answers the call.', clip: 'wreck' },
+    ],
+    // Muted portrait loops cut from two of the crew's Shorts, "Just a Bit of Soft Play" and "Hyundai Another Day", past
+    // their title cards and before their end cards (public/uploads/starcitizen/cross-section/<video>.webm/.mp4/.webp).
+    reel: [
+      { video: 'hunt', title: 'Just a Bit of Soft Play', text: 'Closing on the target.' },
+      { video: 'burn', title: 'Hyundai Another Day', text: 'Shields gone, hull burning.' },
+      { video: 'close', title: 'Just a Bit of Soft Play', text: 'Nothing left to run with.' },
+      { video: 'wreck', title: 'Hyundai Another Day', text: 'Crime committed. Another day.' },
     ],
     values: [
       { title: 'Small crew', text: 'Everyone knows everyone, and everyone has a job.' },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import NavMap from './NavMap.jsx';
 import { entryOf } from './data.js';
 
@@ -59,6 +59,11 @@ export default function Piracy({ report, systems, lanes, meta, loadouts }) {
   const spot = spots.find((s) => s.id === spotId);
   const sys = systems.find((s) => s.id === view);
   const numOf = (s) => spots.filter((x) => x.system === s.system).indexOf(s) + 1;
+  // The briefing is the map's height and scrolls inside, so a new one starts from its top.
+  const brief = useRef(null);
+  useEffect(() => {
+    if (brief.current) brief.current.scrollTop = 0;
+  }, [view, spotId]);
 
   const pickSpot = (id) => {
     setSpotId(id);
@@ -146,7 +151,7 @@ export default function Piracy({ report, systems, lanes, meta, loadouts }) {
             />
           </div>
 
-          <aside className="scpir__brief" aria-live="polite">
+          <aside className="scpir__brief" aria-live="polite" ref={brief}>
             {spot ? (
               <article className="scpir__spot" key={spot.id}>
                 <button type="button" className="scpir__back" onClick={() => setSpotId(null)}>

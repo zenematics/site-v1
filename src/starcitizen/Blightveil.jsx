@@ -19,6 +19,9 @@ const MASK = `${DIR}mark-mask.png`;
 // "ENLIST HERE" in the logo's type (bvLetters.js): mint and crimson as BLIGHT and VEIL are, the I crimson and running
 // below the line as the logo's.
 const ENLIST = setType([[['ENL', 'mint'], ['|', 'red'], ['ST ', 'mint'], ['HERE', 'red']]]);
+// The title the Arrows wipe away over the pillars, in the logo's type: mint over crimson over mint, as BLIGHT and VEIL.
+const PILLARS_TITLE = 'Become the difficulty setting';
+const PILLARS_TYPE = setType([[['Become the', 'mint']], [['Difficulty', 'red']], [['Setting', 'mint']]]);
 // Plays while at least half on screen (and not under reduced motion), paused otherwise.
 function useInView(ref, { play = true } = {}) {
   useEffect(() => {
@@ -146,7 +149,16 @@ export default function Blightveil({ org }) {
         </div>
       </div>
 
-      <Pillars org={org} />
+      <Pillars
+        items={org.pillars}
+        clips={org.clips}
+        dir={DIR}
+        eyebrow={`What ${org.name} stand for`}
+        title={<BvType type={PILLARS_TYPE} className="scpil__title" />}
+        label={PILLARS_TITLE}
+        flight="arrow"
+        theme="bv"
+      />
 
       <div className="scbv__body">
         {org.tournament && <Tournament t={org.tournament} />}

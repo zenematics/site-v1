@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { Globe, Starfield } from './NavArt.jsx';
 
 // The piracy report's nav map (Piracy.jsx): the jump network of the three systems, and each system's orbital map with
 // its piracy hot spots. Where everything sits comes from systems.js: a body's distance from the star and its bearing,
 // or a Lagrange point of a planet, or a spot beside a parent. Orbits are drawn on a square-root scale so the inner
-// planets don't crowd the star. Dots and labels stay one size as the map zooms; only the distances between them grow,
-// as on an in-game nav map. Picking a hot spot flies the map to it; picking a jump point travels to that system.
+// planets don't crowd the star. Icons and labels stay one size as the map zooms (planets and moons grow a little, to
+// show their surfaces); only the distances between them grow, as on an in-game nav map. A starfield drifts behind it
+// all (NavArt.jsx). Picking a hot spot flies the map to it; picking a jump point travels to that system.
 
 const RAD = Math.PI / 180;
 const polar = (r, deg) => ({ x: r * Math.cos(deg * RAD), y: -r * Math.sin(deg * RAD) });
@@ -14,6 +16,11 @@ const MARGIN = 64;
 // How far a Lagrange point's L1/L2 sits from its planet, in map units.
 const LAG = 30;
 const MAX_ZOOM = 4;
+
+// A planet's or moon's radius in px at zoom k: its size at k = 1, growing by `by` per step of zoom, so a planet flown
+// to (k 2.6) shows its surface; the gaps to its moons and stations grow faster, so they stay clear.
+const grow = (k, by) => 1 + by * (Math.min(k, MAX_ZOOM) - 1);
+const radiusOf = (b, k) => (b.kind === 'planet' ? (b.size ?? 7) * grow(k, 0.45) : b.kind === 'moon' ? 3.4 * grow(k, 0.35) : 6);
 
 const REDUCED = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -125,12 +132,21 @@ function frame(points) {
   return { x, y, k: clamp(((OUTER + MARGIN) * 0.62) / spread, 1, 2.8) };
 }
 
-function BodyIcon({ b, sys }) {
+// `r` and `light` (the bearing to the star, in degrees) are for planets and moons, drawn as lit globes.
+function BodyIcon({ b, sys, r, light }) {
   switch (b.kind) {
     case 'planet':
-      return <circle r={b.size ?? 7} className="navmap__planet" style={{ '--tint': b.tint ?? sys.tint }} />;
     case 'moon':
-      return <circle r={3.2} className="navmap__moon" />;
+      return (
+        <Globe
+          id={`navmap-${sys.id}-${b.id}`}
+          r={r}
+          tint={b.tint ?? (b.kind === 'planet' ? sys.tint : '#8d887f')}
+          look={b.look ?? (b.kind === 'planet' ? 'rock' : 'moon')}
+          air={b.air}
+          light={light}
+        />
+      );
     case 'station':
       return (
         <rect
@@ -251,10 +267,12 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
       const inSpot = spot && spot.at.includes(b.id);
       const always = b.kind === 'planet' || b.kind === 'jump' || (b.kind === 'belt' && !b.by);
       const zoomed = b.kind === 'comm' ? false : b.kind === 'base' ? cam.k >= 2.4 : near;
-      if (b.kind !== 'belt') taken.push({ x0: m.x - 6, x1: m.x + 6, y0: m.y - 6, y1: m.y + 6 });
+      const r = radiusOf(b, cam.k);
+      if (b.kind !== 'belt') taken.push({ x0: m.x - r, x1: m.x + r, y0: m.y - r, y1: m.y + r });
       return {
         b,
         m,
+        r,
         jumpTo,
         forced: always || hover === b.id,
         // Placed straight after the forced ones: `major` stations and the picked hot spot's places.
@@ -268,7 +286,7 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
     if (!it.wants) continue;
     const fs = it.b.kind === 'planet' ? 12 : 10;
     const w = it.label.length * fs * 0.8;
-    const off = it.b.kind === 'planet' ? 12 : 9;
+    const off = Math.max(9, it.r + 5);
     const box = (side) =>
       side === 'right'
         ? { x0: it.m.x + off, x1: it.m.x + off + w, y0: it.m.y - fs / 2 - 1, y1: it.m.y + fs / 2 + 1 }
@@ -285,6 +303,10 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
   // Drawn minor ones first, so planets sit on top.
   bodies.sort((a, z) => (a.b.kind === 'planet') - (z.b.kind === 'planet'));
 
+  // The bearing from a point on screen to the star, for lighting the globes.
+  const sun = px({ x: 0, y: 0 });
+  const lightAt = (m) => (Math.atan2(sun.y - m.y, sun.x - m.x) * 180) / Math.PI;
+
   const isNet = view === 'net';
   const go = (id) => {
     onSpot(null);
@@ -300,6 +322,7 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
       onPointerUp={onUp}
       onPointerCancel={onUp}
     >
+      <Starfield w={w} h={h} x={cam.x * f} y={cam.y * f} k={cam.k} />
       <svg
         className="navmap__svg"
         viewBox={`${-w / 2} ${-h / 2} ${w} ${h}`}
@@ -308,8 +331,16 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
         role="group"
         aria-label={isNet ? 'Jump network' : `${sys.name} system map`}
       >
-        {/* A glow per star, in its colour. */}
+        {/* A glow per star, in its colour, and the shading on planets and moons: lit on the side turned to +x (each
+            globe turns it to face the star), with a terminator into a dark night side. */}
         <defs>
+          <radialGradient id="navmap-shade" cx="62%" cy="50%" r="78%" fx="70%" fy="46%">
+            <stop offset="0%" stopColor="#fff6e6" stopOpacity="0.3" />
+            <stop offset="28%" stopColor="#fff" stopOpacity="0" />
+            <stop offset="58%" stopColor="#000" stopOpacity="0.3" />
+            <stop offset="76%" stopColor="#000" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#000" stopOpacity="0.92" />
+          </radialGradient>
           {systems.map((s) => (
             <radialGradient key={s.id} id={`navmap-star-${s.id}`} r="50%">
               <stop offset="0%" stopColor="#fff" />
@@ -455,11 +486,11 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
           })()}
 
           {/* Bodies, minor ones first so planets draw on top. */}
-          {bodies.map(({ b, m, label, side, jumpTo }) => {
+          {bodies.map(({ b, m, r, label, side, jumpTo }) => {
             const p = at[b.id];
             const isBelt = b.kind === 'belt';
             const inSpot = spot && spot.at.includes(b.id);
-            const off = b.kind === 'planet' ? 12 : 9;
+            const off = Math.max(9, r + 5);
             return (
               <g
                 key={b.id}
@@ -479,8 +510,8 @@ export default function NavMap({ systems, lanes, spots, view, onView, spotId, on
                     ? { onClick: () => setTarget({ x: p.x, y: p.y, k: Math.max(target.k, 2.6) }) }
                     : {})}
               >
-                <circle r={isBelt ? 10 : 14} className="navmap__hit" />
-                {!isBelt && <BodyIcon b={b} sys={sys} />}
+                <circle r={isBelt ? 10 : Math.max(14, r + 4)} className="navmap__hit" />
+                {!isBelt && <BodyIcon b={b} sys={sys} r={r} light={lightAt(m)} />}
                 {side && (
                   <text
                     x={side === 'left' ? -off : off}

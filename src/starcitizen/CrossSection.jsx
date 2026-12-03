@@ -1,19 +1,28 @@
 import { useRef, useState } from 'react';
 import { useMarkReveal } from './reveal.js';
+import Pillars from './Pillars.jsx';
 
 // Cross Section's piracy recruitment (ORGS.crossSection in data.js), in the colours of their compass-and-skull mark:
 // smoke black, steel, brass and a red glow. The header opens out of the compass (reveal.js): it rests solid on black
 // (compass-mark.webp, cut from their RSI logo), then their logo reveal video starts and shows through the compass's
 // silhouette as it grows until the dial covers the screen; the video holds on its last frame, the skull's eyes lit,
-// and the heading fades in. Then the job, step by
-// step, the crew's own clips (YouTube Shorts, one playing at a time), and what the crew is like. Reduced motion shows
-// the finished mark with everything in place.
+// and the heading fades in. Then the job, step by step, on a pinned stage as a Mantis chases a Cutlass past with its
+// QED field up (Pillars.jsx, as BlightVeil's pillars), each step with a clip from the crew's Shorts in a portrait frame; then their Shorts to play
+// (YouTube, one at a time) and what the crew is like. Reduced motion shows the finished mark with everything in place.
 
 const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/cross-section/`;
 // compass-mark.webp's size, and its dial (the largest solid circle): centre as fractions of the art's width and
 // height, radius as a fraction of its width. compass-mask.png is its silhouette: the ring and the four points.
 const MARK = { w: 894, ratio: 848 / 894, cx: 0.5022, cy: 0.5, radius: 0.3546 };
 const MASK = `${DIR}compass-mask.png`;
+// The title the chase wipes away, set as the crew's Shorts set theirs: a white line over a big red one, serif caps.
+const STAGE_LABEL = 'Where others see risk, find the opening';
+const STAGE_TITLE = (
+  <span className="scpil__cstitle">
+    <span>Where others see risk</span>
+    <b>Find the opening</b>
+  </span>
+);
 
 // The Shorts: posters in a row (a sideways strip on phones); playing one swaps it for the player, and any other that
 // was playing goes back to its poster.
@@ -114,22 +123,22 @@ export default function CrossSection({ org }) {
         </div>
       </div>
 
+      <Pillars
+        items={org.steps}
+        clips={org.reel}
+        dir={DIR}
+        eyebrow="The job"
+        title={STAGE_TITLE}
+        label={STAGE_LABEL}
+        flight="chase"
+        theme="cs"
+        numerals="roman"
+      />
+
       <div className="sccs__body">
-        <h3 className="sccs__subhead">The job</h3>
-        <ol className="sccs__steps">
-          {org.steps.map((s, i) => (
-            <li key={s.title} className="sccs__step">
-              <span className="sccs__num">{['I', 'II', 'III', 'IV'][i] ?? i + 1}</span>
-              <h4 className="sccs__steptitle">{s.title}</h4>
-              <p className="sccs__steptext">{s.text}</p>
-              {i === 0 && (
-                <a href="#loadout-mantis" className="sccs__steplink">
-                  Mantis loadout →
-                </a>
-              )}
-            </li>
-          ))}
-        </ol>
+        <p className="sccs__mantis">
+          Every job starts with the snare. <a href="#loadout-mantis">Mantis loadout →</a>
+        </p>
 
         {org.clips && <Clips clips={org.clips} />}
 

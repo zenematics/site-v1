@@ -1,14 +1,17 @@
-// The two Anvil Arrows that fly over BlightVeil's pillars (Pillars.jsx), drawn into a canvas over the stage. Loaded
-// on demand, so three.js stays out of the main bundle. The model is the hangar's (RSI's holo-viewer mesh, read by
-// hull.js), solid here and lit cold from above with a rim in BlightVeil's crimson from behind. The mesh winds its
-// faces clockwise, so they're turned round before anything is drawn: otherwise the outer skin is culled and what shows
-// is the inside of the far wall and the interior. It has one colour, so the stock livery is painted on in the hull's
-// shader from the home page's Arrow mark (arrow-mark.svg, the same mesh traced from above): seen from above, where the
-// mark is gunmetal the hull is too, where it's red there's red trim, and where it's the canopy's glass the canopy
-// facets are dark glass, with a faint grain over all of it. The seams between the mesh's pieces (hatches, flaps,
-// vents) are drawn as fine dark lines. Each ship has an engine glow and an exhaust trail, the lead's crimson and its
-// wingman's mint, drawn back along where it has just flown (flyby.js), so scrubbing the run backwards rewinds them
-// too. It only draws while a pass is under way and the page asks (render(t)), and clears once when one ends.
+// The ships that fly over an org's stage (Pillars.jsx), drawn into a canvas over it (CREWS, by flight: two Anvil
+// Arrows for BlightVeil; for Cross Section an RSI Mantis chasing a Drake Cutlass Black with its Quantum Enforcement
+// Device's field up). Loaded on demand, so three.js stays out of the main bundle. The models are the hangar's (RSI's
+// holo-viewer meshes, read by hull.js), solid here and lit cold from above with a rim in the org's colour from behind.
+// The meshes wind their faces clockwise, so they're turned round before anything is drawn: otherwise the outer skin
+// is culled and what shows is the inside of the far wall and the interior. A mesh has one colour, so the Arrow's stock
+// livery is painted on in the hull's shader from the home page's Arrow mark (arrow-mark.svg, the same mesh traced from
+// above): seen from above, where the mark is gunmetal the hull is too, where it's red there's red trim, and where it's
+// the canopy's glass the canopy facets are dark glass. Every hull gets a faint grain, and the seams between the mesh's
+// pieces (hatches, flaps, vents) are drawn as fine dark lines. Each engine has a glow and an exhaust trail in its
+// ship's colours, drawn back along where it has just flown (flyby.js), so scrubbing the run backwards rewinds them too.
+// The Mantis's field is a sphere of red light round it (Cross Section's red), brightest at its edge, crawling with
+// filaments, with pulses going out from it over the Cutlass, which it lights from behind; the field moves with the scroll as the
+// ships do. It only draws while a pass is under way and the page asks (render(t)), and clears once when one ends.
 import {
   ACESFilmicToneMapping,
   AdditiveBlending,
@@ -17,6 +20,7 @@ import {
   BufferGeometry,
   CanvasTexture,
   Color,
+  DataTexture,
   DirectionalLight,
   DoubleSide,
   DynamicDrawUsage,
@@ -28,8 +32,10 @@ import {
   Object3D,
   PerspectiveCamera,
   PMREMGenerator,
+  PointLight,
   Scene,
   ShaderMaterial,
+  SphereGeometry,
   Sprite,
   SpriteMaterial,
   SRGBColorSpace,
@@ -42,34 +48,98 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { readHull } from './hull.js';
-import { CAMERA, halfH, passAt, shipAt, shipLength } from './flyby.js';
+import { CAMERA, FLIGHTS, halfH, passAt, shipAt, shipLength } from './flyby.js';
 
-const MODEL = `${import.meta.env.BASE_URL}uploads/starcitizen/ships/arrow.glb`;
-// arrow.glb's nose is along -z; its main engine's nozzle, in metres from the model's middle, is on the centreline at
-// the back of the hull, a little below the middle (the booms and fins run on past it).
-const NOSE = -1;
-const ENGINE = [0, -0.2, 4.75];
+const UPLOADS = `${import.meta.env.BASE_URL}uploads/starcitizen/`;
 const CREASE = (32 * Math.PI) / 180;
-// The livery: the home page's mark is the model from above, nose up, at `scale` px a metre with the model's middle at
-// (cx, cz) on its w × h view. Its colours sort into the hull's: silver (its outline and lit bands), gunmetal (the
-// centre's bands and the recesses), the red trim and the canopy glass (with its glint).
-const LIVERY = `${import.meta.env.BASE_URL}uploads/starcitizen/home/arrow-mark.svg`;
-const MARK = { w: 516.6, h: 760, cx: 258.2, cz: 379.9, scale: 42.29 };
-const PALETTE = [
-  ['silver', 0xece9e2, 0xc4bfb5, 0x8f8a81],
-  ['dark', 0x6e6b66, 0x5a5753, 0x45433f, 0x2f2e2b],
-  ['red', 0xb82e3c],
-  ['glass', 0x1b2027, 0x526a80],
-];
-const PAINT = { silver: 0x767b84, dark: 0x4f545c, red: 0x7c1420, glass: 0x0a0e14, glint: 0x7fa7c9 };
-// The trail: how many points, how far back along the pass each is, and its width as a fraction of the ship's length.
+
+// Each ship: its model (nose along `nose` z), its engines' nozzles in metres from the model's middle, the paint
+// (hull, and for a livery its gunmetal, red trim, glass and the glass's glint), and its engine glow's colours from its
+// white-hot middle out. `glow` and `trail` size the glow and the trail's width as fractions of the ship's length.
+const SHIPS = {
+  // The Arrow's main nozzle is on the centreline at the back of the hull, a little below the middle (the booms and
+  // fins run on past it). Its livery is the home page's mark: the model from above, nose up, at `scale` px a metre
+  // with the model's middle at (cx, cz) on its w × h view. The mark's colours sort into the hull's: silver (its
+  // outline and lit bands), gunmetal (the centre's bands and the recesses), the red trim and the canopy glass.
+  arrow: {
+    model: 'arrow',
+    nose: -1,
+    engines: [[0, -0.2, 4.75]],
+    livery: {
+      src: `${UPLOADS}home/arrow-mark.svg`,
+      mark: { w: 516.6, h: 760, cx: 258.2, cz: 379.9, scale: 42.29 },
+      palette: [
+        ['silver', 0xece9e2, 0xc4bfb5, 0x8f8a81],
+        ['dark', 0x6e6b66, 0x5a5753, 0x45433f, 0x2f2e2b],
+        ['red', 0xb82e3c],
+        ['glass', 0x1b2027, 0x526a80],
+      ],
+    },
+    paint: { hull: 0x767b84, dark: 0x4f545c, red: 0x7c1420, glass: 0x0a0e14, glint: 0x7fa7c9 },
+    flame: ['rgba(255,245,248,1)', 'rgba(255,140,170,0.85)', 'rgba(200,36,79,0.3)', 'rgba(160,24,63,0)'],
+    glow: 0.26,
+    trail: 0.045,
+  },
+  // The Mantis's main engines are the two pods either side of the hull, their nozzles at the back of each. It flies
+  // in a plain dark gunmetal.
+  mantis: {
+    model: 'mantis',
+    nose: -1,
+    engines: [
+      [-6.4, 1.2, 12.6],
+      [6.4, 1.2, 12.6],
+    ],
+    paint: { hull: 0x5d6168 },
+    flame: ['rgba(255,246,238,1)', 'rgba(255,150,120,0.85)', 'rgba(224,38,46,0.3)', 'rgba(170,24,30,0)'],
+    glow: 0.17,
+    trail: 0.032,
+  },
+  // The Cutlass Black's thrust comes from the two big nacelles out on its wings, their nozzles at the back of each,
+  // above the hull's middle. It's black, as its name says, so a little darker than the Mantis.
+  cutlass: {
+    model: 'cutlass-black',
+    nose: -1,
+    engines: [
+      [-10.6, 3.2, 15.4],
+      [10.6, 3.2, 15.4],
+    ],
+    paint: { hull: 0x45484e },
+    flame: ['rgba(255,250,240,1)', 'rgba(255,222,160,0.85)', 'rgba(201,168,90,0.3)', 'rgba(150,110,50,0)'],
+    glow: 0.15,
+    trail: 0.03,
+  },
+};
+
+// Each flight's ships (`ship` in SHIPS) in flyby.js's order, with their trails' colours (`core` and `glow`), how far
+// back along the pass each trail's points are (`step`, STEP if not given) and the Mantis's field (`field`); the org's rim and fill lights; and the ship whose length is the flight's `size` (`measure`),
+// which sets the scale they're all drawn at, so a pair of different ships keep their real sizes.
+const QED = { colour: 0xff3a30, radius: 0.8, pulses: 3 };
+const CREWS = {
+  arrow: {
+    measure: 'arrow',
+    rim: 0xc8244f,
+    fill: 0xb9dfd9,
+    ships: [
+      { ship: 'arrow', core: 0xffe3ea, glow: 0xc8244f },
+      { ship: 'arrow', core: 0xf1fffc, glow: 0x7fc4b9 },
+    ],
+  },
+  // The Cutlass runs with brass trails, short enough to end before the Mantis flying in them; the Mantis burns Cross
+  // Section's red behind it.
+  chase: {
+    measure: 'mantis',
+    rim: 0xe0262e,
+    fill: 0xb8a15c,
+    ships: [
+      { ship: 'cutlass', core: 0xfff4d8, glow: 0xc9a85a, step: 0.0075 },
+      { ship: 'mantis', core: 0xffe4dc, glow: 0xe0262e, field: QED },
+    ],
+  },
+};
+
+// The trail: how many points, and how far back along the pass each is (unless its ship says).
 const SAMPLES = 24;
 const STEP = 0.011;
-const WIDTH = 0.045;
-const TRAILS = [
-  { core: 0xffe3ea, glow: 0xc8244f },
-  { core: 0xf1fffc, glow: 0x7fc4b9 },
-];
 
 const TRAIL_VERT = /* glsl */ `
   attribute vec2 aUV;
@@ -93,16 +163,111 @@ const TRAIL_FRAG = /* glsl */ `
   }
 `;
 
-// A soft white-hot spot fading through crimson, for the engines.
-function glowTexture() {
+const FIELD_VERT = /* glsl */ `
+  varying vec3 vP;
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    vP = position;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vN = normalize(normalMatrix * normal);
+    vV = -mv.xyz;
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+// The field's skin: brightest where it's seen edge on (uEdge sharpens that), with filaments where two drifting noise
+// fields cross their middle value, faint across its face and bright towards its edge. Light only, like the trails.
+const FIELD_FRAG = /* glsl */ `
+  uniform vec3 uColour;
+  uniform float uT;
+  uniform float uEdge;
+  uniform float uArcs;
+  uniform float uStrength;
+  varying vec3 vP;
+  varying vec3 vN;
+  varying vec3 vV;
+  float fieldHash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+  float fieldNoise(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(mix(fieldHash(i), fieldHash(i + vec3(1, 0, 0)), f.x), mix(fieldHash(i + vec3(0, 1, 0)), fieldHash(i + vec3(1, 1, 0)), f.x), f.y),
+      mix(mix(fieldHash(i + vec3(0, 0, 1)), fieldHash(i + vec3(1, 0, 1)), f.x), mix(fieldHash(i + vec3(0, 1, 1)), fieldHash(i + vec3(1, 1, 1)), f.x), f.y),
+      f.z);
+  }
+  void main() {
+    float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), uEdge);
+    float a = fieldNoise(vP * 4.0 + vec3(0.0, uT, 0.0));
+    float b = fieldNoise(vP * 6.5 - vec3(uT * 0.7, 0.0, uT * 0.4));
+    float arcs = pow(1.0 - abs(a - 0.5) * 2.0, 30.0) + 0.6 * pow(1.0 - abs(b - 0.5) * 2.0, 44.0);
+    float light = rim * 0.6 + uArcs * arcs * (0.12 + 0.6 * rim) + 0.018;
+    gl_FragColor = vec4(uColour * light * uStrength, 0.0);
+  }
+`;
+
+// A Mantis's QED field, in its rig's group (so in the model's metres): the standing field, and shells that pulse out
+// from its skin, `pulses` to a pass each, fading as they go; a light at its middle catches the ship ahead.
+function qedField(f) {
+  const sphere = new SphereGeometry(1, 64, 40);
+  const shell = (edge, arcs) => {
+    const m = new Mesh(
+      sphere,
+      new ShaderMaterial({
+        uniforms: {
+          uColour: { value: new Color(f.colour) },
+          uT: { value: 0 },
+          uEdge: { value: edge },
+          uArcs: { value: arcs },
+          uStrength: { value: 1 },
+        },
+        vertexShader: FIELD_VERT,
+        fragmentShader: FIELD_FRAG,
+        transparent: true,
+        premultipliedAlpha: true,
+        depthWrite: false,
+        blending: AdditiveBlending,
+      })
+    );
+    m.renderOrder = 1;
+    return m;
+  };
+  const field = shell(2.4, 1);
+  const pulses = [shell(5, 0.35), shell(5, 0.35)];
+  const light = new PointLight(f.colour, 0, 0, 2);
+  const group = new Group();
+  group.add(field, ...pulses, light);
+  let radius = 1;
+  return {
+    group,
+    // The field's radius, once the ship's length (in metres) is known.
+    fit(length) {
+      radius = f.radius * length;
+    },
+    // Pass p at s; `size` is the ship's drawn length, for the light's reach.
+    update(p, s, size) {
+      const t = p * 3 + s;
+      field.scale.setScalar(radius);
+      field.material.uniforms.uT.value = t * 6;
+      field.material.uniforms.uStrength.value = 0.8 + 0.1 * Math.sin(t * 47);
+      pulses.forEach((m, j) => {
+        const k = (s * f.pulses + j / pulses.length) % 1;
+        m.scale.setScalar(radius * (1 + 1.8 * k));
+        m.material.uniforms.uT.value = t * 6 + j * 7;
+        m.material.uniforms.uStrength.value = 0.6 * (1 - k) ** 2 * Math.min(1, k * 6);
+      });
+      light.intensity = 3 * size * size;
+    },
+  };
+}
+
+// A soft white-hot spot fading out through the ship's flame colours, for the engines.
+function glowTexture(flame) {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d');
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  r.addColorStop(0, 'rgba(255,245,248,1)');
-  r.addColorStop(0.18, 'rgba(255,140,170,0.85)');
-  r.addColorStop(0.45, 'rgba(200,36,79,0.3)');
-  r.addColorStop(1, 'rgba(160,24,63,0)');
+  [0, 0.18, 0.45, 1].forEach((at, i) => r.addColorStop(at, flame[i]));
   g.fillStyle = r;
   g.fillRect(0, 0, 128, 128);
   const tex = new CanvasTexture(c);
@@ -110,14 +275,21 @@ function glowTexture() {
   return tex;
 }
 
-// The mark drawn at twice its size and sorted pixel by pixel into the livery's parts: red trim in the red channel,
-// canopy glass in green, gunmetal in blue (silver is none of them, as is anything outside the mark).
-async function liveryMap() {
+// A livery's mark drawn at twice its size and sorted pixel by pixel into its parts: red trim in the red channel,
+// canopy glass in green, gunmetal in blue (silver is none of them, as is anything outside the mark). A ship without a
+// livery gets one black pixel: no part anywhere.
+async function liveryMap(livery) {
+  if (!livery) {
+    const tex = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+    tex.needsUpdate = true;
+    return tex;
+  }
+  const { mark } = livery;
   const img = new Image();
-  img.src = LIVERY;
+  img.src = livery.src;
   await img.decode();
-  const w = Math.round(MARK.w * 2);
-  const h = Math.round(MARK.h * 2);
+  const w = Math.round(mark.w * 2);
+  const h = Math.round(mark.h * 2);
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -125,7 +297,7 @@ async function liveryMap() {
   g.drawImage(img, 0, 0, w, h);
   const data = g.getImageData(0, 0, w, h);
   const px = data.data;
-  const swatches = PALETTE.flatMap(([part, ...hexes]) => hexes.map((x) => [part, (x >> 16) & 255, (x >> 8) & 255, x & 255]));
+  const swatches = livery.palette.flatMap(([part, ...hexes]) => hexes.map((x) => [part, (x >> 16) & 255, (x >> 8) & 255, x & 255]));
   const channel = { red: 0, glass: 1, dark: 2 };
   for (let i = 0; i < px.length; i += 4) {
     let part = 'silver';
@@ -208,15 +380,17 @@ const LIVERY_COLOUR = /* glsl */ `
 // The livery in the hull's shader: the map is read at the fragment's place on the model seen from above, red only on
 // faces turned up and glass on any not turned down, and each part takes its colour, roughness and metalness from
 // there. A two-scale grain mottles colour and roughness a little so the metal isn't flat.
-function paintHull(material, map) {
+function paintHull(material, map, ship) {
+  const mark = ship.livery?.mark;
+  const paint = ship.paint;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, {
       uLivery: { value: map },
-      uMark: { value: new Vector4(MARK.scale / MARK.w, MARK.cx / MARK.w, MARK.scale / MARK.h, MARK.cz / MARK.h) },
-      uDark: { value: new Color(PAINT.dark) },
-      uRed: { value: new Color(PAINT.red) },
-      uGlass: { value: new Color(PAINT.glass) },
-      uGlint: { value: new Color(PAINT.glint) },
+      uMark: { value: mark ? new Vector4(mark.scale / mark.w, mark.cx / mark.w, mark.scale / mark.h, mark.cz / mark.h) : new Vector4() },
+      uDark: { value: new Color(paint.dark ?? paint.hull) },
+      uRed: { value: new Color(paint.red ?? paint.hull) },
+      uGlass: { value: new Color(paint.glass ?? paint.hull) },
+      uGlint: { value: new Color(paint.glint ?? 0) },
     });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vHull;\nvarying vec3 vHullNormal;')
@@ -248,20 +422,23 @@ function paintHull(material, map) {
 }
 
 // group (place, scale, pitch) > turn (yaw) > bank (roll about the nose) > holder (turns the model nose-right) >
-// engine (the nozzle, for the glow and the trail).
-function rig() {
+// engines (the nozzles, for the glows and the trails).
+function rig(ship) {
   const group = new Group();
   const turn = new Group();
   const bank = new Group();
   const holder = new Group();
-  const engine = new Object3D();
-  holder.rotation.y = NOSE > 0 ? Math.PI / 2 : -Math.PI / 2;
-  engine.position.set(...ENGINE);
-  holder.add(engine);
+  holder.rotation.y = ship.nose > 0 ? Math.PI / 2 : -Math.PI / 2;
+  const engines = ship.engines.map((at) => {
+    const engine = new Object3D();
+    engine.position.set(...at);
+    holder.add(engine);
+    return engine;
+  });
   bank.add(holder);
   turn.add(bank);
   group.add(turn);
-  return { group, turn, bank, holder, engine };
+  return { group, turn, bank, holder, engines };
 }
 
 function place(r, q, aspect, scale) {
@@ -274,7 +451,44 @@ function place(r, q, aspect, scale) {
   r.group.updateMatrixWorld(true);
 }
 
-export function mount(box) {
+// A trail's strip: two points across for each sample, u along it and v across.
+function trailMesh(c) {
+  const pos = new Float32Array(SAMPLES * 2 * 3);
+  const uv = new Float32Array(SAMPLES * 2 * 2);
+  const index = [];
+  for (let k = 0; k < SAMPLES; k++) {
+    const u = k / (SAMPLES - 1);
+    uv.set([u, -1, u, 1], k * 4);
+    if (k < SAMPLES - 1) {
+      const a = k * 2;
+      index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(pos, 3).setUsage(DynamicDrawUsage));
+  geometry.setAttribute('aUV', new BufferAttribute(uv, 2));
+  geometry.setIndex(index);
+  const trail = new Mesh(
+    geometry,
+    new ShaderMaterial({
+      uniforms: { uCore: { value: new Color(c.core) }, uGlow: { value: new Color(c.glow) } },
+      vertexShader: TRAIL_VERT,
+      fragmentShader: TRAIL_FRAG,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+      side: DoubleSide,
+    })
+  );
+  trail.frustumCulled = false;
+  trail.renderOrder = 2;
+  return { trail, pos };
+}
+
+export function mount(box, kind = 'arrow') {
+  const CREW = CREWS[kind];
+  const FLIGHT = FLIGHTS[kind];
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = SRGBColorSpace;
@@ -289,68 +503,50 @@ export function mount(box) {
   scene.environmentIntensity = 0.5;
   const key = new DirectionalLight(0xeef1ff, 2.8);
   key.position.set(1, 3, 3);
-  const rim = new DirectionalLight(0xc8244f, 5);
+  const rim = new DirectionalLight(CREW.rim, 5);
   rim.position.set(-1.5, 1.2, -3);
-  const fill = new DirectionalLight(0xb9dfd9, 0.6);
+  const fill = new DirectionalLight(CREW.fill, 0.6);
   fill.position.set(0, -3, 1);
   scene.add(key, rim, fill, new AmbientLight(0xffffff, 0.12));
 
   const camera = new PerspectiveCamera(CAMERA.fov, 1, 0.1, 200);
   camera.position.set(0, 0, CAMERA.z);
 
-  const glowMap = glowTexture();
-  const ships = TRAILS.map((c) => {
-    const r = rig();
-    const glow = new Sprite(
-      new SpriteMaterial({ map: glowMap, color: new Color(c.glow).lerp(new Color(0xffffff), 0.35), blending: AdditiveBlending, depthWrite: false, transparent: true })
-    );
-    // The trail's strip: two points across for each sample, u along it and v across.
-    const pos = new Float32Array(SAMPLES * 2 * 3);
-    const uv = new Float32Array(SAMPLES * 2 * 2);
-    const index = [];
-    for (let k = 0; k < SAMPLES; k++) {
-      const u = k / (SAMPLES - 1);
-      uv.set([u, -1, u, 1], k * 4);
-      if (k < SAMPLES - 1) {
-        const a = k * 2;
-        index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-      }
-    }
-    const geometry = new BufferGeometry();
-    geometry.setAttribute('position', new BufferAttribute(pos, 3).setUsage(DynamicDrawUsage));
-    geometry.setAttribute('aUV', new BufferAttribute(uv, 2));
-    geometry.setIndex(index);
-    const trail = new Mesh(
-      geometry,
-      new ShaderMaterial({
-        uniforms: { uCore: { value: new Color(c.core) }, uGlow: { value: new Color(c.glow) } },
-        vertexShader: TRAIL_VERT,
-        fragmentShader: TRAIL_FRAG,
-        transparent: true,
-        premultipliedAlpha: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-        side: DoubleSide,
-      })
-    );
-    trail.frustumCulled = false;
-    trail.renderOrder = 2;
-    glow.renderOrder = 3;
-    scene.add(r.group, trail, glow);
+  // A glow texture for each kind of ship.
+  const glows = new Map();
+  const glowOf = (name) => {
+    if (!glows.has(name)) glows.set(name, glowTexture(SHIPS[name].flame));
+    return glows.get(name);
+  };
+  // The flight's ships, each with a glow and a trail per engine, a rig placed at earlier points of the pass to find
+  // where its engines were, and those points.
+  const ships = CREW.ships.map((c) => {
+    const SHIP = SHIPS[c.ship];
+    const r = rig(SHIP);
+    const flares = r.engines.map((engine) => {
+      const glow = new Sprite(
+        new SpriteMaterial({ map: glowOf(c.ship), color: new Color(c.glow).lerp(new Color(0xffffff), 0.35), blending: AdditiveBlending, depthWrite: false, transparent: true })
+      );
+      glow.renderOrder = 3;
+      const { trail, pos } = trailMesh(c);
+      scene.add(trail, glow);
+      return { engine, glow, trail, pos };
+    });
+    const field = c.field ? qedField(c.field) : null;
+    if (field) r.group.add(field.group);
+    scene.add(r.group);
     r.group.visible = false;
-    return { ...r, glow, trail, pos };
+    const paths = SHIP.engines.map(() => Array.from({ length: SAMPLES }, () => new Vector3()));
+    return { ...r, name: c.ship, SHIP, step: c.step ?? STEP, flares, field, probe: rig(SHIP), paths, length: 1 };
   });
-  // Placed at earlier points of the pass to find where the engine was.
-  const probe = rig();
 
   let width = 0;
   let height = 0;
-  let length = 1;
+  let measured = 1;
   let ready = false;
   let drawn = false;
   let last = 0;
   const here = new Vector3();
-  const path = Array.from({ length: SAMPLES }, () => new Vector3());
   const dir = new Vector3();
   const view = new Vector3();
   const side = new Vector3();
@@ -365,33 +561,35 @@ export function mount(box) {
       return;
     }
     const aspect = width / height;
-    const L = shipLength(aspect);
-    const scale = L / length;
+    const scale = (shipLength(aspect) * FLIGHT.size) / measured;
     ships.forEach((ship, i) => {
-      place(ship, shipAt(pass.p, i, pass.s, aspect), aspect, scale);
+      place(ship, shipAt(kind, pass.p, i, pass.s, aspect), aspect, scale);
       ship.group.visible = true;
-      ship.engine.getWorldPosition(here);
-      ship.glow.position.copy(here);
-      ship.glow.scale.setScalar(L * 0.26);
-      // Where the engine was, back along the pass.
-      for (let k = 0; k < SAMPLES; k++) {
-        if (k === 0) path[0].copy(here);
-        else {
-          place(probe, shipAt(pass.p, i, pass.s - k * STEP, aspect), aspect, scale);
-          probe.engine.getWorldPosition(path[k]);
+      const size = ship.length * scale;
+      // Where each engine was, back along the pass.
+      for (let k = 1; k < SAMPLES; k++) {
+        place(ship.probe, shipAt(kind, pass.p, i, pass.s - k * ship.step, aspect), aspect, scale);
+        ship.probe.engines.forEach((e, j) => e.getWorldPosition(ship.paths[j][k]));
+      }
+      ship.flares.forEach((f, j) => {
+        const path = ship.paths[j];
+        f.engine.getWorldPosition(here);
+        path[0].copy(here);
+        f.glow.position.copy(here);
+        f.glow.scale.setScalar(size * ship.SHIP.glow);
+        // Each point spread across the trail's direction, facing the camera, widening as it trails off.
+        for (let k = 0; k < SAMPLES; k++) {
+          const a = path[Math.max(0, k - 1)];
+          const b = path[Math.min(SAMPLES - 1, k + 1)];
+          dir.subVectors(a, b);
+          view.subVectors(camera.position, path[k]);
+          side.crossVectors(dir, view).normalize().multiplyScalar(size * ship.SHIP.trail * (0.45 + 0.9 * (k / (SAMPLES - 1))));
+          const c = path[k];
+          f.pos.set([c.x - side.x, c.y - side.y, c.z - side.z, c.x + side.x, c.y + side.y, c.z + side.z], k * 6);
         }
-      }
-      // Each point spread across the trail's direction, facing the camera, widening as it trails off.
-      for (let k = 0; k < SAMPLES; k++) {
-        const a = path[Math.max(0, k - 1)];
-        const b = path[Math.min(SAMPLES - 1, k + 1)];
-        dir.subVectors(a, b);
-        view.subVectors(camera.position, path[k]);
-        side.crossVectors(dir, view).normalize().multiplyScalar(L * WIDTH * (0.45 + 0.9 * (k / (SAMPLES - 1))));
-        const c = path[k];
-        ship.pos.set([c.x - side.x, c.y - side.y, c.z - side.z, c.x + side.x, c.y + side.y, c.z + side.z], k * 6);
-      }
-      ship.trail.geometry.attributes.position.needsUpdate = true;
+        f.trail.geometry.attributes.position.needsUpdate = true;
+      });
+      ship.field?.update(pass.p, pass.s, size);
     });
     renderer.render(scene, camera);
     drawn = true;
@@ -413,31 +611,46 @@ export function mount(box) {
   resize();
 
   let disposed = false;
-  const hullMaterial = new MeshStandardMaterial({
-    color: PAINT.silver,
-    metalness: 0.7,
-    roughness: 0.36,
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1,
-  });
   const seamMaterial = new LineBasicMaterial({ color: 0x101114, transparent: true, opacity: 0.5 });
-  let livery = null;
-  Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL), liveryMap()]).then(([gltf, map]) => {
-    livery = map;
-    if (disposed) return map.dispose();
-    paintHull(hullMaterial, map);
-    const { geometry, bounds } = readHull(gltf);
-    length = bounds.max.z - bounds.min.z;
-    const index = geometry.index.array;
-    for (let i = 0; i < index.length; i += 3) [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
-    const smooth = toCreasedNormals(geometry, CREASE);
-    const lines = seams(geometry);
-    geometry.dispose();
-    for (const ship of ships) ship.holder.add(new Mesh(smooth, hullMaterial), new LineSegments(lines, seamMaterial));
-    ready = true;
-    render(last);
-  });
+  // Each kind of ship once: its model and livery, then its hull.
+  const names = [...new Set(CREW.ships.map((c) => c.ship))];
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const liveries = [];
+  Promise.all(names.map((name) => Promise.all([loader.loadAsync(`${UPLOADS}ships/${SHIPS[name].model}.glb`), liveryMap(SHIPS[name].livery)]))).then(
+    (loaded) => {
+      liveries.push(...loaded.map(([, map]) => map));
+      if (disposed) return liveries.forEach((map) => map.dispose());
+      const hulls = {};
+      loaded.forEach(([gltf, map], n) => {
+        const SHIP = SHIPS[names[n]];
+        const material = new MeshStandardMaterial({
+          color: SHIP.paint.hull,
+          metalness: 0.7,
+          roughness: 0.36,
+          polygonOffset: true,
+          polygonOffsetFactor: 1,
+          polygonOffsetUnits: 1,
+        });
+        paintHull(material, map, SHIP);
+        const { geometry, bounds } = readHull(gltf);
+        const index = geometry.index.array;
+        for (let i = 0; i < index.length; i += 3) [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
+        const smooth = toCreasedNormals(geometry, CREASE);
+        const lines = seams(geometry);
+        geometry.dispose();
+        hulls[names[n]] = { smooth, lines, material, length: bounds.max.z - bounds.min.z };
+      });
+      for (const ship of ships) {
+        const h = hulls[ship.name];
+        ship.holder.add(new Mesh(h.smooth, h.material), new LineSegments(h.lines, seamMaterial));
+        ship.length = h.length;
+        ship.field?.fit(h.length);
+      }
+      measured = hulls[CREW.measure].length;
+      ready = true;
+      render(last);
+    }
+  );
 
   return {
     render,
@@ -448,8 +661,8 @@ export function mount(box) {
         o.geometry?.dispose();
         for (const m of [].concat(o.material ?? [])) m.dispose();
       });
-      glowMap.dispose();
-      livery?.dispose();
+      glows.forEach((tex) => tex.dispose());
+      liveries.forEach((map) => map.dispose());
       scene.environment?.dispose();
       pmrem.dispose();
       renderer.dispose();

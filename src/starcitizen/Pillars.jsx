@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { PASSES, passAt, shipAt, wipeAt } from './flyby.js';
-import BvType from './BvType.jsx';
-import { setType } from './bvLetters.js';
+import { PASSES, followAt, passAt, wipeAt } from './flyby.js';
 
-// BlightVeil's four pillars (ORGS.blightveil.pillars), told on a pinned stage as the page scrolls. Two Anvil Arrows
-// fly across left to right (flyby3d.js) and the first pair of pillars comes in behind them, wiped in from the lead's
-// wake over the title; each pillar's letters rise in, its words after, and its clip opens in a frame beside it. The
-// second pillar's text replaces the first as its clip scans in over the first's and the frame changes shape. Then the
-// Arrows swing back the other way, nearer, wiping in the second pair mirrored (the footage on the left), which plays
-// out the same way. Everything is driven by the scroll, eased a little so wheel steps glide; under reduced motion the
-// pillars are a plain list with the clips' stills.
-
-const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/blightveil/`;
-// The title the Arrows wipe away, in BlightVeil's logo type: mint over crimson over mint, as BLIGHT and VEIL.
-const TITLE = 'Become the difficulty setting';
-const TITLE_TYPE = setType([[['Become the', 'mint']], [['Difficulty', 'red']], [['Setting', 'mint']]]);
+// An org's four beats (BlightVeil's pillars, Cross Section's job), told on a pinned stage as the page scrolls. Two
+// ships fly across left to right (`flight` in flyby.js and flyby3d.js: two Arrows, or a Mantis chasing a Cutlass) and
+// the first pair comes in behind them, wiped in from their wake over the title; each beat's letters rise in, its words after, and its clip opens in a
+// frame beside it. The second beat's text replaces the first as its clip scans in over the first's and the frame
+// changes shape. Then the ships swing back the other way, nearer, wiping in the second pair mirrored (the footage on
+// the left), which plays out the same way. Everything is driven by the scroll, eased a little so wheel steps glide;
+// under reduced motion the beats are a plain list with the clips' stills.
+//
+// The org gives the beats (`items`: title, text and its clip's `video`), the clips (`clips`: video, title, text, in
+// `dir` as <video>.webm/.mp4/.webp), the intro's `eyebrow` and `title` (drawn; `label` is its words for screen
+// readers), and its look: `theme` (scpil--<theme> in starcitizen.css: the colours, and Cross Section's portrait
+// frames) and `numerals` ('roman' for I to IV).
 
 // When each pillar's text comes in and goes out, as fractions of the run (the passes are PASSES in flyby.js). The
 // second of each pair goes with the next wipe instead.
@@ -98,15 +96,16 @@ function Words({ text }) {
   );
 }
 
-const num = (i) => String(i + 1).padStart(2, '0');
+const ROMAN = ['I', 'II', 'III', 'IV'];
+const numeral = (numerals) => (i) => (numerals === 'roman' ? ROMAN[i] : String(i + 1).padStart(2, '0'));
 
-function Shot({ pillar }) {
+function Shot({ pillar, dir }) {
   const c = pillar.clip;
   return (
     <div className="scpil__shot">
-      <video muted loop playsInline preload="none" poster={`${DIR}${c.video}.webp`}>
-        <source src={`${DIR}${c.video}.webm`} type="video/webm" />
-        <source src={`${DIR}${c.video}.mp4`} type="video/mp4" />
+      <video muted loop playsInline preload="none" poster={`${dir}${c.video}.webp`}>
+        <source src={`${dir}${c.video}.webm`} type="video/webm" />
+        <source src={`${dir}${c.video}.mp4`} type="video/mp4" />
       </video>
       <p className="scpil__cap">
         <b>{c.title}</b>
@@ -116,13 +115,13 @@ function Shot({ pillar }) {
   );
 }
 
-// Reduced motion: the pillars as a list, each beside its clip's still.
-function Still({ pillars }) {
+// Reduced motion: the beats as a list, each beside its clip's still.
+function Still({ pillars, dir, theme, num }) {
   return (
-    <ol className="scpil scpil--still">
+    <ol className={`scpil scpil--${theme} scpil--still`}>
       {pillars.map((p, i) => (
         <li key={p.title} className="scpil__row">
-          <img src={`${DIR}${p.clip.video}.webp`} alt="" loading="lazy" className="scpil__still" />
+          <img src={`${dir}${p.clip.video}.webp`} alt="" loading="lazy" className="scpil__still" />
           <div>
             <span className="scpil__num">{num(i)}</span>
             <h3 className="scpil__name">{p.title}</h3>
@@ -134,12 +133,13 @@ function Still({ pillars }) {
   );
 }
 
-export default function Pillars({ org }) {
+export default function Pillars({ items, clips: list, dir, eyebrow, title, label, flight = 'arrow', theme = 'bv', numerals }) {
   const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const root = useRef(null);
-  const clips = Object.fromEntries(org.clips.map((c) => [c.video, c]));
-  const pillars = org.pillars.map((p) => ({ ...p, clip: clips[p.clip] }));
+  const clips = Object.fromEntries(list.map((c) => [c.video, c]));
+  const pillars = items.map((p) => ({ ...p, clip: clips[p.clip] }));
   const pairs = [pillars.slice(0, 2), pillars.slice(2, 4)];
+  const num = numeral(numerals);
 
   useEffect(() => {
     if (still) return;
@@ -171,10 +171,10 @@ export default function Pillars({ org }) {
       let show = [true, false, false];
       const masks = ['', '', ''];
       if (pass) {
-        const x = wipeAt(pass.p, pass.s, aspect);
+        const x = wipeAt(flight, pass.p, pass.s, aspect);
         const [from, to] = pass.p === 0 ? [0, 1] : [1, 2];
         show = [0, 1, 2].map((k) => k === from || k === to);
-        // The new layer shows in the lead's wake: behind it, whichever way it's flying.
+        // The new layer shows in the ships' wake: behind them, whichever way they're flying.
         masks[to] = pass.dir > 0 ? left(x) : right(x);
         masks[from] = pass.dir > 0 ? right(x) : left(x);
       } else if (t >= PASSES[1].to) show = [false, false, true];
@@ -186,7 +186,7 @@ export default function Pillars({ org }) {
 
       // The light the ships throw over the stage as they pass.
       if (pass) {
-        const q = shipAt(pass.p, 0, pass.s, aspect);
+        const q = followAt(flight, pass.p, pass.s, aspect);
         flare.style.opacity = (Math.sin(Math.PI * pass.s) * 0.9).toFixed(3);
         flare.style.transform = `translate(${((0.5 + q.fx) * W).toFixed(1)}px, ${((0.5 + q.fy) * H).toFixed(1)}px)`;
       } else flare.style.opacity = '0';
@@ -279,7 +279,7 @@ export default function Pillars({ org }) {
         import('./flyby3d.js').then((m) => {
           if (cancelled) return;
           try {
-            ships = m.mount(sky);
+            ships = m.mount(sky, flight);
             ships.render(shown);
           } catch {
             // No WebGL: the pillars still wipe in, without the ships.
@@ -299,14 +299,14 @@ export default function Pillars({ org }) {
       ships?.dispose();
       videos.forEach((v) => v.pause());
     };
-  }, [still]);
+  }, [still, flight]);
 
-  if (still) return <Still pillars={pillars} />;
+  if (still) return <Still pillars={pillars} dir={dir} theme={theme} num={num} />;
 
   return (
-    <div ref={root} className="scpil">
-      {/* For screen readers, the title and the pillars as a list; the stage is all show. */}
-      <p className="sr-only">{TITLE}</p>
+    <div ref={root} className={`scpil scpil--${theme}`}>
+      {/* For screen readers, the title and the beats as a list; the stage is all show. */}
+      <p className="sr-only">{label}</p>
       <ol className="sr-only">
         {pillars.map((p) => (
           <li key={p.title}>
@@ -318,8 +318,8 @@ export default function Pillars({ org }) {
       <div className="scpil__stage" aria-hidden="true">
         <div className="scpil__stars" />
         <div className="scpil__intro">
-          <span className="eyebrow scpil__eyebrow">What {org.name} stand for</span>
-          <BvType type={TITLE_TYPE} className="scpil__title" />
+          <span className="eyebrow scpil__eyebrow">{eyebrow}</span>
+          {title}
         </div>
         {pairs.map((pair, k) => (
           <div key={k} className={`scpil__block${k ? ' is-flip' : ''}`}>
@@ -338,7 +338,7 @@ export default function Pillars({ org }) {
               </div>
               <div className="scpil__screen">
                 {pair.map((p) => (
-                  <Shot key={p.title} pillar={p} />
+                  <Shot key={p.title} pillar={p} dir={dir} />
                 ))}
                 <span className="scpil__scan" />
                 <span className="scpil__lines" />
