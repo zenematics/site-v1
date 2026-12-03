@@ -1049,24 +1049,34 @@ export const ORGS = {
     discord: 'https://discord.gg/blightveil',
     rsi: 'https://robertsspaceindustries.com/orgs/BVL',
     reel: 'BlightVeil vs Hyperion',
+    // Shown one at a time as two Arrows fly past (Pillars.jsx), each with a clip from `clips` (its `video`).
     pillars: [
       {
         title: 'Meta, not roleplay',
         text: 'Efficient strategies, optimal tactics, effective play. Every fight is a problem to solve.',
+        clip: 'dogfight',
       },
       {
         title: 'Always improving',
         text: 'Sharper flying and tighter calls, and new plans the moment a patch moves the meta.',
+        clip: 'fleet',
       },
       {
         title: 'Respect in the ranks',
         text: 'Camaraderie first. Every member is treated with respect, whatever their rank.',
+        clip: 'loop',
       },
-      { title: 'The honourable villain', text: 'Other orgs will view your tactics with disdain. Wear it.' },
+      {
+        title: 'The honourable villain',
+        text: 'Other orgs will view your tactics with disdain. Wear it.',
+        clip: 'boarding',
+      },
     ],
+    // Muted loops cut from the "vs Hyperion" video (public/uploads/starcitizen/blightveil/<video>.webm/.mp4/.webp).
     clips: [
       { video: 'dogfight', title: 'Dogfights', text: 'Merge, track, kill.' },
       { video: 'fleet', title: 'Fleet fights', text: 'Called targets, focused fire.' },
+      { video: 'loop', title: 'Wing work', text: 'Fly as one, cover each other.' },
       { video: 'boarding', title: 'Boarding', text: 'Breach, clear, take the ship.' },
     ],
     // On the tournament stage: a YouTube stream, embedded from `start` (seconds) and only loaded when it's played.
@@ -1078,12 +1088,6 @@ export const ORGS = {
       youtube: 'Ax_yNxI4ZUI',
       start: 345,
     },
-    asks: [
-      'Pull your own weight',
-      'Work as part of a group',
-      'Adapt when the meta shifts',
-      'Keep to the code of conduct',
-    ],
   },
   crossSection: {
     name: 'Cross Section',

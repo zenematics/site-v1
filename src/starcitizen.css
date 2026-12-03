@@ -157,7 +157,7 @@ html {
   border-left: 0;
   border-top: 0;
 }
-/* Centred: the eyebrow, the logo, the line under it and the trademark notice; the routes run the full width. */
+/* Centred: the logo, the line under it and the trademark notice; the routes run the full width. */
 .schero__inner {
   position: relative;
   width: 100%;
@@ -169,12 +169,6 @@ html {
   align-items: center;
   gap: 22px;
   text-align: center;
-}
-.schero__eyebrow {
-  color: var(--sc-amber);
-}
-.schero__eyebrow:hover {
-  color: #f2b66e;
 }
 /* The Star Citizen logo (CIG's fankit image, never recoloured or given effects; only its entrance moves). */
 .schero__title {
@@ -2095,6 +2089,36 @@ html {
   color: #c9c4cf;
   text-wrap: pretty;
 }
+/* On wider screens the header grows: the logo up to 960px, held to what leaves the rest room on a short screen,
+   and the line, text and buttons with it. */
+@media (min-width: 760px) {
+  .scbv__inner {
+    max-width: 1480px;
+    gap: 24px;
+  }
+  .scbv__eyebrow {
+    font-size: 14px;
+  }
+  .scbv__sid {
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+  .scbv__logo {
+    width: min(960px, 58vw, calc((100svh - 470px) * 2.32));
+  }
+  .scbv__motto {
+    font-size: clamp(22px, 2.3vw, 34px);
+  }
+  .scbv__lead {
+    max-width: 720px;
+    font-size: clamp(18px, 1.45vw, 23px);
+  }
+  .scbv__inner .scbv__btn {
+    --cut: 14px;
+    padding: 19px 34px;
+    font-size: 14px;
+  }
+}
 .scbv__actions {
   display: flex;
   flex-wrap: wrap;
@@ -2152,155 +2176,421 @@ html {
   border-bottom: 6px solid transparent;
 }
 
+/* BlightVeil's pillars (Pillars.jsx): a stage pinned over a run of the page. Two Arrows fly across it (a canvas on
+   top, __sky), and their wakes wipe between the layers under them: the title, then each pair of pillars. Pillars.jsx
+   sets --in/--out on each pillar (0 → 1 as it comes in, then as it goes out) and the letters and words stagger off
+   them, each by its --i. */
+.scpil {
+  position: relative;
+  height: 640vh;
+}
+.scpil__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 50% 55%, rgba(44, 18, 52, 0.5), transparent 75%),
+    var(--sc-bv-black);
+}
+/* Stars, drifting against the ships as the run goes on. */
+.scpil__stars {
+  position: absolute;
+  inset: 0 -30% 0 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(1px 1px at 37% 64%, rgba(255, 255, 255, 0.5), transparent 70%),
+    radial-gradient(1.5px 1.5px at 58% 32%, rgba(185, 223, 217, 0.75), transparent 70%),
+    radial-gradient(1px 1px at 81% 76%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(1px 1px at 91% 12%, rgba(255, 255, 255, 0.45), transparent 70%),
+    radial-gradient(1px 1px at 24% 88%, rgba(255, 255, 255, 0.5), transparent 70%),
+    radial-gradient(1.5px 1.5px at 69% 51%, rgba(255, 190, 205, 0.55), transparent 70%);
+  background-size: 340px 300px;
+  opacity: 0.5;
+  transform: translateX(calc(var(--t, 0) * -20%));
+}
+.scpil__stars::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: 170px 190px;
+  opacity: 0.55;
+  transform: translateX(calc(var(--t, 0) * 12%));
+}
+.scpil__intro,
+.scpil__block {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scpil__intro {
+  flex-direction: column;
+  gap: 22px;
+  padding: 0 20px;
+  text-align: center;
+}
+.scpil__eyebrow {
+  color: var(--sc-bv-mint);
+}
+/* "Become the difficulty setting" in BlightVeil's logo type (BvType.jsx), as wide as a short screen leaves room for. */
+.scpil__title {
+  display: block;
+  width: min(1180px, 88vw, calc((100svh - 230px) * 2.5));
+  height: auto;
+  overflow: visible;
+}
+/* The footage takes two thirds of the row. */
+.scpil__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 56px;
+  width: 100%;
+  max-width: 1640px;
+  padding: 96px 72px 112px;
+}
+.scpil__block.is-flip .scpil__inner {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.scpil__block.is-flip .scpil__screen {
+  order: -1;
+}
+.scpil__texts {
+  display: grid;
+}
+.scpil__pillar {
+  --in: 0;
+  --out: 0;
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+/* The number rolls up into its slot, and on up out of it. */
+.scpil__numwrap {
+  display: block;
+  overflow: hidden;
+  line-height: 0.95;
+}
+.scpil__num {
+  display: inline-block;
+  font-size: clamp(72px, 8vw, 132px);
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--sc-bv-mint);
+  transform: translateY(calc((1 - var(--in)) * 105% - var(--out) * 105%));
+}
+.scpil__bar {
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 18px 0 22px;
+  background: var(--sc-bv-red-hi);
+  transform-origin: left;
+  transform: scaleX(calc(var(--in) - var(--out)));
+}
+.scpil__name {
+  --st: calc(0.6 / var(--n));
+  display: block;
+  margin: 0 0 18px;
+  font-size: clamp(28px, 2.9vw, 50px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f2eff5;
+}
+.scpil__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+/* Each letter rises in, upright from a slant, its crimson shadow sliding out under it; and lifts away. */
+.scpil__ch {
+  --a: clamp(0, calc(var(--in) * 1.6 - var(--i) * var(--st)), 1);
+  --b: clamp(0, calc(var(--out) * 1.6 - var(--i) * var(--st)), 1);
+  display: inline-block;
+  opacity: calc(var(--a) - var(--b));
+  transform: translateY(calc((1 - var(--a)) * 0.6em - var(--b) * 0.45em)) skewX(calc((1 - var(--a)) * -14deg));
+  text-shadow: calc(var(--a) * 3px) calc(var(--a) * 3px) 0 var(--sc-bv-red);
+}
+.scpil__copy {
+  --st: calc(0.5 / var(--n));
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.6;
+  font-weight: 300;
+  color: #c9c4cf;
+}
+.scpil__w {
+  --a: clamp(0, calc((var(--in) - 0.3) * 2.2 - var(--i) * var(--st)), 1);
+  --b: clamp(0, calc(var(--out) * 2 - var(--i) * var(--st) * 0.5), 1);
+  display: inline-block;
+  opacity: calc(var(--a) - var(--b));
+  transform: translateY(calc((1 - var(--a)) * 0.6em - var(--b) * 0.3em));
+}
+/* The footage: a frame that opens from a line and moves its cut corner as the clips change. */
+.scpil__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  /* Never taller than the stage leaves room for. */
+  max-height: calc(100svh - 230px);
+  background: #0b0a0d;
+  clip-path: polygon(0 50%, 0 50%, 100% 50%, 100% 50%);
+  will-change: clip-path, transform;
+}
+.scpil__shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scpil__shot video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scpil__shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(14, 13, 16, 0.85), transparent 45%);
+  pointer-events: none;
+}
+.scpil__cap {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  color: #c9c4cf;
+}
+.scpil__cap b {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sc-bv-mint);
+}
+.scpil__scan {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: #ff6a8e;
+  box-shadow:
+    0 0 14px 3px rgba(200, 36, 79, 0.75),
+    0 0 46px 8px rgba(200, 36, 79, 0.3);
+  opacity: 0;
+}
+.scpil__lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+/* The light the ships throw as they pass. */
+.scpil__flare {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 80vmax;
+  height: 50vmax;
+  margin: -25vmax 0 0 -40vmax;
+  background: radial-gradient(closest-side, rgba(200, 36, 79, 0.24), rgba(200, 36, 79, 0.07) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.scpil__sky {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+.scpil__sky > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Which pillar is up, along the bottom. */
+.scpil__ticks {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 30px;
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: repeat(4, 190px);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.scpil__stage.has-ticks .scpil__ticks {
+  opacity: 1;
+}
+.scpil__tick {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 2px solid rgba(185, 223, 217, 0.16);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #6d6672;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+.scpil__tick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scpil__tick.is-past {
+  border-top-color: rgba(200, 36, 79, 0.5);
+}
+.scpil__tick.is-on {
+  border-top-color: var(--sc-bv-red-hi);
+  color: var(--sc-bv-mint);
+}
+/* Reduced motion: a list, each pillar beside its clip's still. */
+.scpil--still {
+  display: grid;
+  gap: 40px;
+  height: auto;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px 72px 0;
+  list-style: none;
+}
+.scpil__row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 48px;
+}
+.scpil__row:nth-child(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.scpil__row:nth-child(even) .scpil__still {
+  order: 1;
+}
+.scpil__still {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+.scpil--still .scpil__num {
+  font-size: 64px;
+  transform: none;
+}
+.scpil--still .scpil__name {
+  margin: 10px 0;
+  font-size: 30px;
+}
 .scbv__body {
   max-width: 1320px;
   margin: 0 auto;
   padding: 40px 72px 120px;
 }
-.scbv__pillars {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.scbv__pillar {
-  --cut: 18px;
-  position: relative;
-  padding: 26px 24px 28px;
-  background: linear-gradient(160deg, rgba(160, 24, 63, 0.09), transparent 45%), var(--sc-bv-panel);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
-}
-.scbv__pillar::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 40px;
-  height: 3px;
-  background: var(--sc-bv-red-hi);
-}
-.scbv__num {
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--sc-bv-mint);
-}
-.scbv__pillartitle {
-  margin: 16px 0 8px;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #f2eff5;
-}
-.scbv__pillartext {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  font-weight: 300;
-  color: #a9a3b0;
-}
-.scbv__clips {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 56px 0 0;
-}
-.scbv__clip {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  aspect-ratio: 7 / 3.4;
-  background: #0b0a0d;
-}
-.scbv__video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-.scbv__clip:hover .scbv__video {
-  transform: scale(1.04);
-}
-.scbv__clip::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(14, 13, 16, 0.92), transparent 55%);
-  pointer-events: none;
-}
-.scbv__cap {
-  position: absolute;
-  z-index: 1;
-  left: 18px;
-  right: 18px;
-  bottom: 14px;
+/* The call to enlist: no panel, just the mark beside "ENLIST HERE" in the logo's lettering, and the Discord button
+   under it, the brightest thing on the page. */
+.scbv__join {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 14px;
-  font-weight: 300;
-  color: #c9c4cf;
-}
-.scbv__cap b {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--sc-bv-mint);
-}
-.scbv__join {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
   align-items: center;
-  gap: 56px;
-  margin-top: 72px;
-  padding: 44px 48px;
-  border: 1px solid rgba(185, 223, 217, 0.18);
-  background:
-    radial-gradient(50% 110% at 0% 50%, rgba(160, 24, 63, 0.12), transparent 70%),
-    var(--sc-bv-panel);
+  gap: 18px;
+  margin-top: 112px;
+  text-align: center;
+}
+.scbv__lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 36px);
+  width: min(100%, 860px);
+  margin-bottom: 22px;
 }
 .scbv__mark {
-  width: 100%;
+  flex: none;
+  width: clamp(84px, 9vw, 118px);
   height: auto;
 }
 .scbv__jointitle {
-  margin: 0 0 14px;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sc-bv-mint);
-  text-shadow: 2px 2px 0 var(--sc-bv-red);
+  flex: 1;
+  margin: 0;
 }
-.scbv__asks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 32px;
-  margin: 0 0 26px;
-  padding: 0;
-  list-style: none;
+.scbv__enlist {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
-.scbv__asks li {
+/* The glow sits on a wrapper: the button's own clip-path would cut a shadow off. */
+.scbv__cta {
+  display: inline-flex;
+  filter: drop-shadow(0 0 22px rgba(185, 223, 217, 0.28));
+  transition: filter 0.25s ease;
+}
+.scbv__cta:hover {
+  filter: drop-shadow(0 0 30px rgba(185, 223, 217, 0.5));
+}
+.scbv__btn--big {
+  --cut: 18px;
+  gap: 18px;
+  padding: 24px 46px 24px 52px;
+  font-size: 17px;
+  letter-spacing: 0.26em;
+}
+.scbv__arrow {
   position: relative;
-  padding-left: 22px;
-  font-size: 16px;
-  font-weight: 300;
-  color: #d9d4de;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease;
 }
-.scbv__asks li::before {
+.scbv__arrow::after {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.45em;
+  right: 0;
+  top: 50%;
   width: 9px;
   height: 9px;
-  background: var(--sc-bv-red-hi);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+.scbv__btn--big:hover .scbv__arrow {
+  transform: translateX(5px);
+}
+.scbv__apply {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f8996;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.scbv__apply:hover {
+  color: var(--sc-bv-mint);
 }
 
 /* The tournament stream: what it is on the left, the player (a thumbnail until it's played) on the right. */
@@ -2478,15 +2768,76 @@ html {
   background: #000;
 }
 @media (max-width: 1099px) {
-  .scbv__pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .scpil__inner {
+    gap: 40px;
+    padding: 96px 40px 112px;
+  }
+  .scpil__ticks {
+    grid-template-columns: repeat(4, 150px);
   }
   .scbv__tourney {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 }
+@media (max-width: 899px) {
+  .scpil__ticks {
+    grid-template-columns: repeat(4, 64px);
+  }
+  .scpil__tick span {
+    display: none;
+  }
+}
 @media (max-width: 759px) {
+  .scpil__inner,
+  .scpil__block.is-flip .scpil__inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 26px;
+    padding: 80px 20px 96px;
+  }
+  /* Edge to edge on phones. */
+  .scpil__screen {
+    order: -1;
+    margin: 0 -20px;
+  }
+  .scpil__num {
+    font-size: 60px;
+  }
+  .scpil__bar {
+    margin: 12px 0 14px;
+  }
+  .scpil__name {
+    margin-bottom: 12px;
+    font-size: 28px;
+  }
+  .scpil__copy {
+    font-size: 16px;
+  }
+  .scpil__cap {
+    left: 14px;
+    bottom: 10px;
+    font-size: 12px;
+  }
+  .scpil__cap b {
+    font-size: 11px;
+  }
+  .scpil__ticks {
+    bottom: 24px;
+    gap: 10px;
+    grid-template-columns: repeat(4, 48px);
+  }
+  .scpil--still {
+    padding: 20px 20px 0;
+  }
+  .scpil__row,
+  .scpil__row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .scpil__row:nth-child(even) .scpil__still {
+    order: 0;
+  }
   .scbv__top {
     min-height: 0;
   }
@@ -2512,18 +2863,21 @@ html {
   .scbv__body {
     padding: 20px 20px 80px;
   }
-  .scbv__pillars,
-  .scbv__clips,
-  .scbv__asks {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .scbv__join {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 28px 20px;
+    margin-top: 72px;
+  }
+  .scbv__lockup {
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 14px;
   }
   .scbv__mark {
-    width: 110px;
+    width: 76px;
+  }
+  .scbv__btn--big {
+    padding: 20px 30px 20px 34px;
+    font-size: 15px;
+    letter-spacing: 0.2em;
   }
   .scbv__btn {
     padding: 13px 18px;

@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMarkReveal } from './reveal.js';
+import Pillars from './Pillars.jsx';
+import BvType from './BvType.jsx';
+import { setType } from './bvLetters.js';
 
 // BlightVeil's PvP recruitment (ORGS.blightveil in data.js): the logo's crimson and mint on near-black. Footage is
-// from their "vs Hyperion" video, cut before its outro (which has the old logo): a muted loop behind the header, three
-// clips that play while on screen, and the whole reel with sound in a dialog. Their tournament run is a YouTube
-// stream, embedded only when played.
+// from their "vs Hyperion" video, cut before its outro (which has the old logo): a muted loop behind the header, a
+// clip for each of their pillars (told as two Arrows fly past, Pillars.jsx), and the whole reel with sound in a
+// dialog. Their tournament run is a YouTube stream, embedded only when played.
 //
 // The header opens out of the crimson mark (reveal.js), the footage showing through it as it grows from the sun.
 
@@ -13,6 +16,9 @@ const DIR = `${import.meta.env.BASE_URL}uploads/starcitizen/blightveil/`;
 // height, radius as a fraction of its width. mark-mask.png is the mark with its holes filled.
 const MARK = { w: 600, ratio: 858 / 600, cx: 0.5, cy: 0.2238, radius: 0.1536 };
 const MASK = `${DIR}mark-mask.png`;
+// "ENLIST HERE" in the logo's type (bvLetters.js): mint and crimson as BLIGHT and VEIL are, the I crimson and running
+// below the line as the logo's.
+const ENLIST = setType([[['ENL', 'mint'], ['|', 'red'], ['ST ', 'mint'], ['HERE', 'red']]]);
 // Plays while at least half on screen (and not under reduced motion), paused otherwise.
 function useInView(ref, { play = true } = {}) {
   useEffect(() => {
@@ -140,49 +146,28 @@ export default function Blightveil({ org }) {
         </div>
       </div>
 
+      <Pillars org={org} />
+
       <div className="scbv__body">
-        <ol className="scbv__pillars">
-          {org.pillars.map((p, i) => (
-            <li key={p.title} className="scbv__pillar">
-              <span className="scbv__num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="scbv__pillartitle">{p.title}</h3>
-              <p className="scbv__pillartext">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="scbv__clips">
-          {org.clips.map((c) => (
-            <figure key={c.video} className="scbv__clip">
-              <Loop name={c.video} className="scbv__video" />
-              <figcaption className="scbv__cap">
-                <b>{c.title}</b>
-                {c.text}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
         {org.tournament && <Tournament t={org.tournament} />}
 
         <div className="scbv__join">
-          <img src={`${DIR}mark.webp`} alt="" className="scbv__mark" width="600" height="858" />
-          <div>
-            <h3 className="scbv__jointitle">What we ask</h3>
-            <ul className="scbv__asks">
-              {org.asks.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-            <div className="scbv__actions">
-              <a href={org.discord} target="_blank" rel="noopener noreferrer" className="scbv__btn scbv__btn--mint">
-                Join the Discord
-              </a>
-              <a href={org.rsi} target="_blank" rel="noopener noreferrer" className="scbv__btn scbv__btn--ghost">
-                Apply on RSI ↗
-              </a>
-            </div>
+          <div className="scbv__lockup">
+            <img src={`${DIR}mark.webp`} alt="" className="scbv__mark" width="600" height="858" />
+            <h3 className="scbv__jointitle">
+              <span className="sr-only">Enlist here</span>
+              <BvType type={ENLIST} className="scbv__enlist" />
+            </h3>
           </div>
+          <span className="scbv__cta">
+            <a href={org.discord} target="_blank" rel="noopener noreferrer" className="scbv__btn scbv__btn--mint scbv__btn--big">
+              Join the Discord
+              <span className="scbv__arrow" aria-hidden="true" />
+            </a>
+          </span>
+          <a href={org.rsi} target="_blank" rel="noopener noreferrer" className="scbv__apply">
+            or apply on RSI ↗
+          </a>
         </div>
       </div>
 

@@ -172,9 +172,6 @@ export default function StarCitizen() {
           <span />
         </div>
         <div className="schero__inner">
-          <a href={BASE} className="eyebrow schero__eyebrow">
-            Zenematics · Build guides
-          </a>
           {/* The official logo from CIG's fankit (brand/), shown exactly as supplied: its guidelines rule out recolouring,
               outlines, shadows and effects, so only its entrance moves. Amber brackets lock on, the logo is uncovered
               from its emblem outwards with a scan line just ahead of each edge, and the brackets settle back. */}
