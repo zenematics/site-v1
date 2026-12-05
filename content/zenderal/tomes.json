@@ -1,7 +1,7 @@
 {
 "generated": "2026-12-05",
 "profile": "Ultra",
-"preview": "Preview of the next list update (zenderal-patches PRs #8-#10, not yet released)",
+"preview": "Preview of the next list update (zenderal-patches PR #10, not yet released)",
 "vendors": [
 {"name": "Shrouded Mage", "place": "Barracks", "town": "Undercity", "lucky": false},
 {"name": "Shrouded Mage", "place": "Duneville", "town": "Duneville", "lucky": false},
