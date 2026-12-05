@@ -13,7 +13,8 @@ const STATUS = {
   talent: { label: 'Prophecy talent', note: 'No tome: a Prophecy talent grants the spell.' },
   none: { label: 'Not obtainable', note: 'The tome exists, but nothing in the list hands it out.' },
 };
-const STATUS_ORDER = Object.keys(STATUS);
+// Unobtainable tomes (nothing in the list hands them out) are not shown anywhere on the page.
+const STATUS_ORDER = Object.keys(STATUS).filter((s) => s !== 'none');
 const levelRank = (lv) => (lv ? SPELL_TIERS.indexOf(lv) : SPELL_TIERS.length);
 const where = (v) => (v.place === v.town ? v.town : `${v.place}, ${v.town}`);
 
@@ -363,7 +364,9 @@ export default function Magic({ sub }) {
   const browser = useRef(null);
 
   useEffect(() => {
-    loadTomes().then((d) => setData({ ...d, vendors: d.vendors.map((v, id) => ({ ...v, id })) }));
+    loadTomes().then((d) =>
+      setData({ ...d, tomes: d.tomes.filter((t) => t.st !== 'none'), vendors: d.vendors.map((v, id) => ({ ...v, id })) }),
+    );
   }, []);
 
   const towns = useMemo(() => (data ? [...new Set(data.vendors.map((v) => v.town))] : []), [data]);
