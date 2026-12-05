@@ -111,6 +111,8 @@ MERCHANTS = {
 UNPLACED_VENDOR_CHESTS = {'_SFL_Merchant_Sunwright': '_SFL_SunwrightVendorFaction'}
 # Merchants whose chests only stock tomes through a general loot roll, not a spell list.
 LUCKY = {'_00E_Merchant_FlusshaimKurroContainer', '_00E_Merchant_Heartland_Traveller_02'}
+# What opens a merchant's locked list (a none-chance global at 100), shown with the tomes it holds back.
+UNLOCKS = {'_SFL_Merchant_Sunwright': 'after his quest'}
 
 # Spells a Prophecy talent grants or uses (zenderal-patches src/Prophecy/tools/01-build-trees.py: SHADOW_GRANTS,
 # DRUID_GRANTS, the Sorcery and Rage trees). Prophecy keeps their tomes out of every list.
@@ -335,6 +337,8 @@ def scan():
                     items.append(fk(struct.unpack_from('<I', v)[0]))
                 elif t == b'LVLO' and ty == 'LVLI':
                     items.append(fk(struct.unpack_from('<I', v, 4)[0]))
+                elif t == b'LVLG' and ty == 'LVLI':
+                    r['chanceGlobal'] = fk(struct.unpack('<I', v)[0])
                 elif t == b'LNAM' and ty == 'FLST':
                     items.append(fk(struct.unpack_from('<I', v)[0]))
                 elif t == b'SPIT' and ty == 'SPEL' and len(v) >= 36:
@@ -434,8 +438,15 @@ def main():
     def visible(cell):
         return not any(h in cell for h in HIDDEN_CELLS)
 
-    def walk(book):
-        """Vendor chests, other containers/NPCs reached (random loot), through leveled lists."""
+    def locked(lvli):
+        """A list whose none-chance comes from a global at 100 or more never stocks until a script lowers it
+        (The Sunfire's Light's Master tomes: 100 until Sunwright's quest is done)."""
+        g = (recs['LVLI'].get(lvli) or {}).get('chanceGlobal')
+        return bool(g) and ((recs['GLOB'].get(g) or {}).get('value') or 0) >= 100
+
+    def walk(book, open_only=False):
+        """Vendor chests, other containers/NPCs reached (random loot), through leveled lists.
+        open_only: never through a locked list."""
         vendors, loot, seen, stack = set(), False, set(), list(parents.get(book, ()))
         while stack:
             ty, k = stack.pop()
@@ -443,6 +454,8 @@ def main():
                 continue
             seen.add((ty, k))
             if ty == 'LVLI':
+                if open_only and locked(k):
+                    continue
                 stack += list(parents.get(k, ()))
             elif ty == 'CONT':
                 if k in vendor_chests:
@@ -491,6 +504,7 @@ def main():
         cost = rec['manualCost'] if rec.get('manualCost') is not None else s['cost'].get('baseCost')
         level = 'Mystical' if (mystical or '(Mystical)' in name) else tier
         vendors, loot = walk(bk)
+        later = vendors - walk(bk, open_only=True)[0]       # stocked only once a locked list opens
         places = {label(c) + ' (loose)' for c in loose.get(bk, []) if visible(c)}
         for ty, p in parents.get(bk, ()):
             if ty == 'CONT' and p not in vendor_chests and 0 < len(placed_conts.get(p, [])) <= 3:
@@ -501,7 +515,8 @@ def main():
         status = ('sold' if vendors else 'placed' if places else 'loot' if loot else 'talent' if talent else 'none')
         used_chests.update(vendors)
         rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': school,
-                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'at': sorted(places),
+                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later),
+                     'at': sorted(places),
                      'loot': loot, 'tal': list(talent) if talent else None,
                      'retired': bool(re.search('unused', s['editorId'], re.I))})
 
@@ -513,6 +528,8 @@ def main():
         if not m:
             merged[r['spell']] = r
             continue
+        open_ = (set(m['v']) - set(m['q'])) | (set(r['v']) - set(r['q']))
+        m['q'] = sorted((set(m['q']) | set(r['q'])) - open_)
         m['v'] = sorted(set(m['v']) | set(r['v']))
         m['at'] = sorted(set(m['at']) | set(r['at']))
         m['loot'] = m['loot'] or r['loot']
@@ -535,10 +552,14 @@ def main():
             cells = [label(cl) for x in npcs for cl in npc_cells.get(x, [])]
             place, town = (cells[0] if cells else ''), 'Elsewhere'
             print(f'note: merchant chest {ed} not in MERCHANTS, shown as {who} / {place}')
-        vendors.append({'name': who, 'place': place, 'town': town, 'lucky': ed in LUCKY})
+        v = {'name': who, 'place': place, 'town': town, 'lucky': ed in LUCKY}
+        if any(c in r['q'] for r in rows):
+            v['later'] = UNLOCKS.get(ed, 'once unlocked')
+        vendors.append(v)
     index = {c: i for i, c in enumerate(order)}
     for r in rows:
         r['v'] = sorted(index[c] for c in r['v'])
+        r['q'] = sorted(index[c] for c in r['q'])
     rows.sort(key=lambda r: (r['p'], r['s'], r['n']))
     out = {'generated': datetime.date.today().isoformat(), 'profile': os.path.basename(PROFILE),
            'vendors': vendors, 'tomes': rows}

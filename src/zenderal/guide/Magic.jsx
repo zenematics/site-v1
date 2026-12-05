@@ -22,11 +22,16 @@ function Level({ lv }) {
 }
 
 // "Sister Envy, Shrouded Mage (Duneville)" or "6 merchants, among them …", then fixed spots, loot and talents.
+// A merchant who only stocks the tome once a locked list opens (t.q) says when: "Magister Adrian Sunwright (after his quest)".
+const vendorName = (v) => (v.name === 'Shrouded Mage' || v.name === 'Traveler' ? `${v.name} (${v.place})` : v.name);
 function whereLine(t, vendors) {
   const parts = [];
+  const later = new Set(t.q || []);
   if (t.v.length) {
-    const names = t.v.map((i) => vendors[i]).map((v) => (v.name === 'Shrouded Mage' || v.name === 'Traveler' ? `${v.name} (${v.place})` : v.name));
-    parts.push(names.length > 3 ? `${names.length} merchants, among them ${names.slice(0, 2).join(', ')}` : names.join(', '));
+    const open = t.v.filter((i) => !later.has(i)).map((i) => vendorName(vendors[i]));
+    const locked = t.v.filter((i) => later.has(i)).map((i) => `${vendorName(vendors[i])} (${vendors[i].later})`);
+    if (open.length) parts.push(open.length > 3 ? `${open.length} merchants, among them ${open.slice(0, 2).join(', ')}` : open.join(', '));
+    if (locked.length) parts.push(locked.join(', '));
   }
   if (t.at.length) parts.push(t.at.length > 3 ? `${t.at.length} fixed spots, e.g. ${t.at.slice(0, 2).join(', ')}` : t.at.join(', '));
   if (t.loot && !t.v.length) parts.push('random loot');
@@ -242,6 +247,9 @@ function DisciplinePage({ data, d }) {
 function MerchantCard({ v, tomes, onShow }) {
   const sold = tomes.filter((t) => t.v.includes(v.id));
   const only = sold.filter((t) => t.v.length === 1).length;
+  const held = sold.filter((t) => (t.q || []).includes(v.id));
+  const later = held.length;
+  const heldTier = held.every((t) => t.lv === held[0]?.lv) && held.length ? `${held[0].lv} ` : '';
   const bySource = Object.entries(sold.reduce((acc, t) => ({ ...acc, [t.p]: (acc[t.p] || 0) + 1 }), {})).sort(
     (a, b) => b[1] - a[1],
   );
@@ -252,6 +260,11 @@ function MerchantCard({ v, tomes, onShow }) {
         <span className="g-card__meta">{where(v)}</span>
       </div>
       {v.lucky && <span className="g-tag g-vendor__random">Tomes only by a lucky roll</span>}
+      {later > 0 && (
+        <span className="g-tag g-vendor__random">
+          {later} {heldTier}tomes only {v.later}
+        </span>
+      )}
       <ul className="g-stock__list">
         {bySource.map(([src, n]) => (
           <li key={src} className="g-stock g-stock__row">
