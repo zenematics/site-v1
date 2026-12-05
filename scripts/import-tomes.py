@@ -28,17 +28,43 @@ import zlib
 
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
-PATCHES = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', '..', 'zenderal-patches'))
+
+
+def parse_args(argv):
+    """Positional: [zenderal-patches] [profile]. Preview options, for a zenderal-patches branch not yet deployed:
+      --override <built.esp>   use this file instead of the installed plugin of the same name (repeatable)
+      --load-before <A> <B>    load plugin A just before plugin B (a load-order change the branch needs)
+      --preview <text>         shown on the page instead of the installed-list note"""
+    pos, over, before, note, i = [], [], [], '', 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--override':
+            over.append(os.path.abspath(argv[i + 1]))
+            i += 2
+        elif a == '--load-before':
+            before.append((argv[i + 1], argv[i + 2]))
+            i += 3
+        elif a == '--preview':
+            note = argv[i + 1]
+            i += 2
+        else:
+            pos.append(a)
+            i += 1
+    return pos, over, before, note
+
+
+ARGS, OVERRIDES, LOAD_BEFORE, PREVIEW = parse_args(sys.argv[1:])
+PATCHES = os.path.abspath(ARGS[0] if ARGS else os.path.join(HERE, '..', '..', '..', 'zenderal-patches'))
 TOOLS = json.load(open(os.path.join(PATCHES, '.claude', 'config', 'tools.json'), encoding='utf-8-sig'))
 ROOT = TOOLS['modlistRoot']
-PROFILE = os.path.join(ROOT, 'profiles', sys.argv[2] if len(sys.argv) > 2 else TOOLS.get('modlistProfile', 'Ultra'))
+PROFILE = os.path.join(ROOT, 'profiles', ARGS[1] if len(ARGS) > 1 else TOOLS.get('modlistProfile', 'Ultra'))
 MODS = os.path.join(ROOT, 'mods')
 DATA = TOOLS.get('gameDataDir') or os.path.join(ROOT, 'Stock game', 'Data')
 SPELLS = os.path.join(PATCHES, 'arch-docs', 'magic', 'data', 'spells.json')
 KATA_SCRIPT = os.path.join(PATCHES, 'src', 'KataFixes', 'Scripts', 'source', 'kata_enderal_spellpackageaddtollists.psc')
 OUT = os.path.join(HERE, '..', 'content', 'zenderal', 'tomes.json')
 BASE = ('Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm')
-GROUPS = {b'BOOK', b'LVLI', b'CONT', b'FLST', b'FACT', b'NPC_', b'CELL', b'WRLD', b'SPEL'}
+GROUPS = {b'BOOK', b'LVLI', b'CONT', b'FLST', b'FACT', b'NPC_', b'CELL', b'WRLD', b'SPEL', b'MGEF'}
 MYSTICAL_SCRIPT = '_00E_FS_MysticalSpellBookSC'
 
 # The plugin that first defines a spell -> the source shown on the site.
@@ -105,6 +131,15 @@ RAGE = {'Heavenfall', 'Shadow Carve', 'Dark Deluge', 'Shadowbringer', 'Bloodlett
 # Storage cells, not places a player goes: SureAI's test cell, the Phasmalist inventory cell, the showcase dungeon.
 HIDDEN_CELLS = ('[Testen]', '[PhasmalistContainerCell]', 'PresentationDungeon')
 TIERS = ('Novice', 'Apprentice', 'Adept', 'Expert', 'Master')
+# A magic effect's skill (actor value index in its DATA) -> the discipline Enderal shows.
+SKILL_SCHOOL = {18: 'Mentalism', 19: 'Entropy', 20: 'Elementalism', 21: 'Psionics', 22: 'Light Magic'}
+# Skyrim.esm's half-cost perks -> (discipline, tier): a spell's perk gives its level.
+HALF_COST = {}
+for _school, _ids in (('Mentalism', '0F2CA6 0C44B7 0C44B8 0C44B9 0C44BA'), ('Entropy', '0F2CA7 0C44BB 0C44BC 0C44BD 0C44BE'),
+                      ('Elementalism', '0F2CA8 0C44BF 0C44C0 0C44C1 0C44C2'), ('Psionics', '0F2CA9 0C44C3 0C44C4 0C44C5 0C44C6'),
+                      ('Light Magic', '0F2CAA 0C44C7 0C44C8 0C44C9 0C44CA')):
+    for _tier, _id in zip(TIERS, _ids.split()):
+        HALF_COST[_id + ':Skyrim.esm'] = (_school, _tier)
 
 
 # ------------------------------------------------------------------------------------------------ plugin reading
@@ -122,6 +157,14 @@ def plugin_paths():
         l = l.strip()
         if l.startswith('*') and l[1:] not in order:
             order.append(l[1:])
+    for a, b in LOAD_BEFORE:
+        assert a in order and b in order, (a, b)
+        order.remove(a)
+        order.insert(order.index(b), a)
+    for f in OVERRIDES:
+        name = os.path.basename(f)
+        assert name.lower() in loc, f'--override {name}: not an installed plugin'
+        loc[name.lower()] = f
     missing = [p for p in order if p.lower() not in loc]
     if missing:
         print('warning: enabled plugins not found:', missing)
@@ -281,6 +324,12 @@ def scan():
                     items.append(fk(struct.unpack_from('<I', v, 4)[0]))
                 elif t == b'LNAM' and ty == 'FLST':
                     items.append(fk(struct.unpack_from('<I', v)[0]))
+                elif t == b'SPIT' and ty == 'SPEL' and len(v) >= 36:
+                    cost, sflags = struct.unpack_from('<II', v, 0)
+                    r['manualCost'] = cost if sflags & 1 else None
+                    r['halfCost'] = fk(struct.unpack_from('<I', v, 32)[0])
+                elif t == b'DATA' and ty == 'MGEF' and len(v) >= 16:
+                    r['skill'] = struct.unpack_from('<i', v, 12)[0]
                 elif t == b'DATA' and ty == 'BOOK' and len(v) >= 16:
                     r['teaches'] = fk(struct.unpack_from('<I', v, 4)[0]) if v[0] & 4 else None
                 elif t == b'VMAD' and ty == 'BOOK':
@@ -385,8 +434,18 @@ def main():
         s = spells[sp]
         name = ((recs['SPEL'].get(sp) or {}).get('name') or s.get('name') or '').lstrip('>')
         source = SOURCES.get(sp.split(':', 1)[1], sp.split(':', 1)[1].rsplit('.', 1)[0])
-        tier = re.search(r'(%s)' % '|'.join(TIERS), (s.get('halfCostPerk') or {}).get('editorId') or '')
-        level = 'Mystical' if (mystical or '(Mystical)' in name) else (tier.group(1) if tier else '')
+        rec = recs['SPEL'].get(sp) or {}
+        tier = HALF_COST.get(rec.get('halfCost'), (None, None))[1]           # the winning record, as it plays
+        # The school the game shows is the costliest effect's skill: that effect's winning record.
+        effs = [e for e in s.get('effects', []) if e.get('baseEffect')]
+        top = max(effs, key=lambda e: e.get('effectCost') or 0)['baseEffect']['formKey'] if effs else None
+        school = SKILL_SCHOOL.get((recs['MGEF'].get(top) or {}).get('skill'))
+        if not tier:
+            m = re.search(r'(%s)' % '|'.join(TIERS), (s.get('halfCostPerk') or {}).get('editorId') or '')
+            tier = m.group(1) if m else ''
+        school = school or (s.get('school') or {}).get('displayName', '')
+        cost = rec['manualCost'] if rec.get('manualCost') is not None else s['cost'].get('baseCost')
+        level = 'Mystical' if (mystical or '(Mystical)' in name) else tier
         vendors, loot = walk(bk)
         places = {label(c) + ' (loose)' for c in loose.get(bk, []) if visible(c)}
         for ty, p in parents.get(bk, ()):
@@ -397,8 +456,8 @@ def main():
             talent = ('Rage', name.replace('Class Action - ', ''))
         status = ('sold' if vendors else 'placed' if places else 'loot' if loot else 'talent' if talent else 'none')
         used_chests.update(vendors)
-        rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': (s.get('school') or {}).get('displayName', ''),
-                     'c': s['cost'].get('baseCost'), 'st': status, 'v': sorted(vendors), 'at': sorted(places),
+        rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': school,
+                     'c': cost, 'st': status, 'v': sorted(vendors), 'at': sorted(places),
                      'loot': loot, 'tal': list(talent) if talent else None,
                      'retired': bool(re.search('unused', s['editorId'], re.I))})
 
@@ -439,9 +498,13 @@ def main():
     rows.sort(key=lambda r: (r['p'], r['s'], r['n']))
     out = {'generated': datetime.date.today().isoformat(), 'profile': os.path.basename(PROFILE),
            'vendors': vendors, 'tomes': rows}
+    if PREVIEW:
+        print('preview:', PREVIEW, '| overrides:', [os.path.basename(f) for f in OVERRIDES], '| load-before:', LOAD_BEFORE)
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write('{\n')
         f.write(f'"generated": {json.dumps(out["generated"])},\n"profile": {json.dumps(out["profile"])},\n')
+        if PREVIEW:
+            f.write(f'"preview": {json.dumps(PREVIEW, ensure_ascii=False)},\n')
         f.write('"vendors": [\n' + ',\n'.join(json.dumps(v, ensure_ascii=False) for v in vendors) + '\n],\n')
         f.write('"tomes": [\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows) + '\n]\n}\n')
     print(f'{len(rows)} tomes ({sum(1 for r in rows if r["lv"] == "Mystical")} Mystical), {len(vendors)} merchants -> {os.path.normpath(OUT)}')

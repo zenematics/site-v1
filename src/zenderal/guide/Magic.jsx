@@ -330,8 +330,10 @@ export default function Magic() {
           </div>
         )}
         <p className="g-note">
-          Read from the list's installed plugins ({data.profile} profile, {data.generated}). A merchant here can stock the
-          tome; a fixed spot is a tome lying in that place or in a chest there.
+          {data.preview
+            ? `${data.preview} (${data.generated}).`
+            : `Read from the list's installed plugins (${data.profile} profile, ${data.generated}).`}{' '}
+          A merchant here can stock the tome; a fixed spot is a tome lying in that place or in a chest there.
         </p>
       </section>
     </div>
