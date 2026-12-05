@@ -4579,6 +4579,144 @@ html {
   gap: 12px;
   font-size: 13px;
 }
+/* Magic: a merchant card's stock by source, then its total and the jump to its tomes. */
+.g-stock__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #c9c5bd;
+}
+.g-vendor__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+}
+.g-tomes-browser {
+  scroll-margin-top: 100px;
+}
+.g-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.spells__select {
+  width: 100%;
+  padding: 11px 12px;
+  background: #0d0e11;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 300;
+  color: #ece9e2;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.spells__select:hover,
+.spells__select:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.g-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  font-size: 14px;
+  color: #ece9e2;
+  cursor: pointer;
+}
+.g-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #c9ab76;
+}
+.g-check.is-off {
+  color: #6f6a62;
+  cursor: default;
+}
+.g-tomes td:nth-child(n + 2) {
+  padding-top: 14px;
+}
+.g-tomes th {
+  padding: 10px 16px 10px 0;
+  white-space: nowrap;
+}
+/* Spell levels: neutral for the low tiers, cold blue for Adept, muted gold from Expert, solid for the top two. */
+.g-lv {
+  display: inline-block;
+  min-width: 86px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.g-lv--novice {
+  color: #9b968d;
+}
+.g-lv--apprentice {
+  color: #ece9e2;
+}
+.g-lv--adept {
+  color: #7fa7c9;
+}
+.g-lv--expert {
+  color: #c9ab76;
+}
+.g-lv.g-lv--master {
+  color: #07080a;
+  background: #c9ab76;
+  border-color: #c9ab76;
+}
+.g-lv.g-lv--mystical {
+  color: #07080a;
+  background: #7fa7c9;
+  border-color: #7fa7c9;
+}
+/* The level chips carry a swatch of the same colour before the name. */
+.g-lv-dot::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border: 1px solid currentColor;
+  vertical-align: 1px;
+}
+.g-lv-dot.g-lv--master::before {
+  background: #c9ab76;
+  border-color: #c9ab76;
+}
+.g-lv-dot.g-lv--mystical::before {
+  background: #7fa7c9;
+  border-color: #7fa7c9;
+}
+.chip.is-on .g-lv-dot {
+  color: #07080a;
+}
+.g-status {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #9b968d;
+}
+.g-status--sold {
+  color: #ece9e2;
+}
+.g-status--placed {
+  color: #c9ab76;
+}
+.g-status--talent {
+  color: #7fa7c9;
+}
+.g-status--none {
+  color: #6f6a62;
+}
 .g-set__bonuses {
   margin: 0;
   padding: 0;

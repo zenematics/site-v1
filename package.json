@@ -10,7 +10,8 @@
     "import:spells": "node scripts/import-spells.mjs",
     "import:perks": "node scripts/import-perks.mjs",
     "import:prophecy": "node scripts/import-prophecy.mjs",
-    "gen:guide": "node scripts/gen-guide-pages.mjs"
+    "gen:guide": "node scripts/gen-guide-pages.mjs",
+    "import:tomes": "py -3 scripts/import-tomes.py"
   },
   "dependencies": {
     "react": "^19.0.0",

@@ -204,7 +204,8 @@ export const AMMO = [
 ];
 
 // ---------------------------------------------------------------- Magic
-export const SPELL_TIERS = ['Novice', 'Apprentice', 'Adept', 'Expert', 'Master'];
+// Spell levels in game order. Mystical tomes are Forgotten Stories' top tier, taught by a script.
+export const SPELL_TIERS = ['Novice', 'Apprentice', 'Adept', 'Expert', 'Master', 'Mystical'];
 
 // The spell packs, as the Source field of spells.json names them.
 export const SPELL_SOURCES = [
@@ -214,88 +215,6 @@ export const SPELL_SOURCES = [
   { id: 'Triumvirate', label: 'Triumvirate', blurb: '75 spells across five mage archetypes: Cleric, Druid, Shadow, Shaman and Warlock.' },
   { id: 'KataPUMB Spell Pack', label: 'KataPUMB', blurb: 'Ranked spell lines (Rank I to IV) for every school.' },
   { id: 'xxOpenSpells', label: 'Open Spells', blurb: 'A handful of utility spells.' },
-];
-
-// Who sells which tomes. Apocalypse and Triumvirate stock comes from their Enderal patches'
-// `<Merchant>_CustomMerchandise` hook lists and is always in stock. `random` shops also draw
-// Enderal and EGO tomes from the trader leveled lists (the six spell merchants in
-// zenderal-patches' porting-from-skyrim.md), re-rolled every two in-game days.
-// A stock line matches spells.json by `source`, plus `tiers`, `schools` and `archetype` when given.
-const LOW = ['Novice', 'Apprentice', 'Adept'];
-const HIGH = ['Expert', 'Master'];
-export const VENDORS = [
-  {
-    name: 'Gabrielle Emberlord', place: 'Emberlord and Fireflash', town: 'Ark', random: true,
-    stock: [{ source: 'Apocalypse', tiers: ['Master'] }, { source: 'KataPUMB Spell Pack' }, { source: 'xxOpenSpells' }],
-  },
-  { name: 'Milbert Foxhand', place: 'Ark', town: 'Ark', random: true, stock: [{ source: 'Apocalypse', tiers: ['Novice'] }] },
-  {
-    name: 'Ora Stonehand', place: 'Ark', town: 'Ark', random: true,
-    stock: [{ source: 'Apocalypse', tiers: ['Adept'], schools: ['Psionics', 'Light Magic'] }],
-  },
-  {
-    name: 'Librarian Marius', place: 'Ark', town: 'Ark',
-    stock: [
-      { source: 'Triumvirate', archetype: 'Cleric' },
-      { source: 'Triumvirate', archetype: 'Shadow' },
-      { source: 'Triumvirate', archetype: 'Druid', tiers: HIGH },
-      { source: 'Triumvirate', archetype: 'Shaman', tiers: HIGH },
-    ],
-  },
-  { name: 'Court Blacksmith', place: 'Ark', town: 'Ark', stock: [{ source: 'Triumvirate', archetype: 'Cleric' }] },
-  {
-    name: 'Barnabas', place: 'Undercity', town: 'Undercity', random: true,
-    stock: [{ source: 'Apocalypse', tiers: ['Adept'], schools: ['Mentalism', 'Entropy', 'Elementalism'] }],
-  },
-  {
-    name: 'Shrouded Mage', place: 'Undercity', town: 'Undercity',
-    stock: [
-      { source: 'Triumvirate', archetype: 'Shadow' },
-      { source: 'Triumvirate', archetype: 'Warlock' },
-      { source: 'Triumvirate', archetype: 'Druid', tiers: HIGH },
-      { source: 'Triumvirate', archetype: 'Shaman', tiers: HIGH },
-    ],
-  },
-  { name: 'Fence', place: 'Undercity', town: 'Undercity', stock: [{ source: 'Triumvirate', archetype: 'Shadow' }] },
-  { name: 'Waif at the Bash Hole', place: 'Undercity', town: 'Undercity', stock: [{ source: 'Triumvirate', archetype: 'Warlock' }] },
-  {
-    name: 'Tarhutie Leklerk', place: 'Riverville', town: 'Riverville',
-    stock: [{ source: 'Apocalypse', tiers: ['Apprentice'] }, { source: 'xxOpenSpells' }],
-  },
-  {
-    name: 'Vexin', place: 'Riverville', town: 'Riverville',
-    stock: [
-      { source: 'Triumvirate', archetype: 'Cleric', tiers: LOW },
-      { source: 'Triumvirate', archetype: 'Druid', tiers: LOW },
-    ],
-  },
-  {
-    name: 'Torius Flameling', place: 'Sun Temple', town: 'Sun Temple', random: true,
-    stock: [{ source: 'Apocalypse', tiers: ['Expert'] }, { source: 'xxOpenSpells' }],
-  },
-  { name: 'Maxus Tabbakus', place: 'Duneville', town: 'Duneville', random: true, stock: [] },
-  {
-    name: 'Shrouded Mage', place: 'Duneville', town: 'Duneville',
-    stock: [
-      { source: 'Triumvirate', archetype: 'Druid', tiers: LOW },
-      { source: 'Triumvirate', archetype: 'Shaman', tiers: LOW },
-    ],
-  },
-  { name: 'Akatyr Scheenhair', place: 'Duneville', town: 'Duneville', stock: [{ source: 'Triumvirate', archetype: 'Shaman', tiers: LOW }] },
-  {
-    name: 'Shrouded Mage', place: 'Frostcliff Tavern', town: 'Frostcliff Tavern',
-    stock: [
-      { source: 'Triumvirate', archetype: 'Druid', tiers: LOW },
-      { source: 'Triumvirate', archetype: 'Shaman', tiers: LOW },
-    ],
-  },
-  {
-    name: 'Sister Envy', place: 'Rhalata', town: 'Rhalata',
-    stock: [
-      { source: 'Triumvirate', archetype: 'Shadow', tiers: LOW },
-      { source: 'Triumvirate', archetype: 'Warlock', tiers: LOW },
-    ],
-  },
 ];
 
 // ---------------------------------------------------------------- Armor sets
