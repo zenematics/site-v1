@@ -110,8 +110,9 @@ MERCHANTS = {
 }
 # Vendor factions whose chest the plugin never places (it is linked at runtime): chest EditorID -> faction EditorID.
 UNPLACED_VENDOR_CHESTS = {'_SFL_Merchant_Sunwright': '_SFL_SunwrightVendorFaction'}
-# Merchants whose chests only stock tomes through a general loot roll, not a spell list.
-LUCKY = {'_00E_Merchant_FlusshaimKurroContainer', '_00E_Merchant_Heartland_Traveller_02'}
+# Merchants whose chests only stock tomes through a general loot roll, not a spell list (Kurro left it once his hook
+# Kurro_CustomMerchandise sold tomes: Apocalypse's, then Zenderal's ZP_Kurro_Tomes).
+LUCKY = {'_00E_Merchant_Heartland_Traveller_02'}
 # What opens a merchant's locked list (a none-chance global at 100), shown with the tomes it holds back.
 UNLOCKS = {'_SFL_Merchant_Sunwright': 'after his quest'}
 
