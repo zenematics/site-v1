@@ -34,7 +34,9 @@ function whereLine(t, vendors) {
     if (locked.length) parts.push(locked.join(', '));
   }
   if (t.at.length) parts.push(t.at.length > 3 ? `${t.at.length} fixed spots, e.g. ${t.at.slice(0, 2).join(', ')}` : t.at.join(', '));
-  if (t.loot && !t.v.length) parts.push('random loot');
+  const en = t.en || [];
+  if (en.length) parts.push(en.length > 3 ? `carried by ${en.length} enemies, e.g. ${en.slice(0, 2).join(', ')}` : `carried by ${en.join(', ')}`);
+  if (t.loot && !t.v.length && !en.length) parts.push('random loot');
   if (t.tal) parts.push(`Prophecy: ${t.tal[0]} tree, ${t.tal[1]}`);
   if (t.retired) parts.push('retired by EGO');
   return parts.join(' · ');

@@ -19,6 +19,7 @@ Inputs:
 """
 import collections
 import datetime
+import glob
 import json
 import os
 import re
@@ -401,6 +402,13 @@ def main():
                 parents[kata[int(m.group(2))]].add(('LVLI', lists[int(m.group(1))] + ':Skyrim.esm'))
     else:
         print('warning: Kata Fixes script not found, Kata Magic Package tomes count as unsold')
+    # Zenderal's SPID configs (zenderal-patches' src/*/spid/*_DISTR.ini, read from the checkout like the Kata script):
+    # an Item= line giving a tome to one NPC by FormID (the Myths and Legends creatures' Master tomes).
+    for ini in glob.glob(os.path.join(PATCHES, 'src', '*', 'spid', '*_DISTR.ini')):
+        for m in re.finditer(r'^Item = 0x([0-9A-Fa-f]+)~([^|]+)\|[^|]*\|0x([0-9A-Fa-f]+)~([^|]+)\|', open(ini, encoding='utf-8').read(), re.M):
+            item, npc = f'{int(m.group(1), 16):06X}:{m.group(2)}', f'{int(m.group(3), 16):06X}:{m.group(4)}'
+            if item in recs['BOOK'] and npc in recs['NPC_']:
+                parents[item].add(('NPC_', npc))
 
     placed_conts = collections.defaultdict(list)
     loose = collections.defaultdict(list)
@@ -504,6 +512,9 @@ def main():
         cost = rec['manualCost'] if rec.get('manualCost') is not None else s['cost'].get('baseCost')
         level = 'Mystical' if (mystical or '(Mystical)' in name) else tier
         vendors, loot = walk(bk)
+        # Named enemies whose own record (or a Zenderal SPID line) holds the tome: shown as "carried by".
+        carriers = sorted({recs['NPC_'][k].get('name') or recs['NPC_'][k].get('edid') or k for ty, k in parents.get(bk, ())
+                           if ty == 'NPC_' and not (recs['NPC_'][k].get('edid') or '').startswith('_CDW_')})
         later = vendors - walk(bk, open_only=True)[0]       # stocked only once a locked list opens
         places = {label(c) + ' (loose)' for c in loose.get(bk, []) if visible(c)}
         for ty, p in parents.get(bk, ()):
@@ -515,7 +526,7 @@ def main():
         status = ('sold' if vendors else 'placed' if places else 'loot' if loot else 'talent' if talent else 'none')
         used_chests.update(vendors)
         rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': school,
-                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later),
+                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later), 'en': carriers,
                      'at': sorted(places),
                      'loot': loot, 'tal': list(talent) if talent else None,
                      'retired': bool(re.search('unused', s['editorId'], re.I))})
@@ -533,6 +544,7 @@ def main():
         m['v'] = sorted(set(m['v']) | set(r['v']))
         m['at'] = sorted(set(m['at']) | set(r['at']))
         m['loot'] = m['loot'] or r['loot']
+        m['en'] = sorted(set(m['en']) | set(r['en']))
         m['st'] = min(m['st'], r['st'], key=rank.index)
     rows = list(merged.values())
     for r in rows:
