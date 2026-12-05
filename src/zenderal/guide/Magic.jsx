@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SPELL_TIERS } from './data.js';
+import { MAGIC_DISCIPLINES } from './sections.js';
 
 // Every spell tome in the list and where it comes from, generated from the installed list by
 // `npm run import:tomes` (scripts/import-tomes.py). Loaded on demand so the other sections don't pay for it.
@@ -32,6 +33,192 @@ function whereLine(t, vendors) {
   if (t.tal) parts.push(`Prophecy: ${t.tal[0]} tree, ${t.tal[1]}`);
   if (t.retired) parts.push('retired by EGO');
   return parts.join(' · ');
+}
+
+const DISC_URL = (id) => `${import.meta.env.BASE_URL}zenderal/guide/magic/${id}/`;
+const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+
+// "Summon Lost One (Rank III): Mage" -> line "Summon Lost One", rank 3, "Mage". Shatterveil's tiered names
+// ("Adept Twin Effigies") join their base spell's line in groupLines.
+// EGO's tuned Spell Package summons sit in the Summon Spirit line as Ranks I, II and VII (zenderal-patches
+// Magic Patches tools/18).
+const LINE_ALIAS = {
+  'Summon Ghostly Horse': { line: 'Summon Spirit', rank: 1, label: 'I', variant: 'Ghostly Horse' },
+  'Summon Ghostly Spider': { line: 'Summon Spirit', rank: 2, label: 'II', variant: 'Ghostly Spider' },
+  'Summon Ghostly Vatyr': { line: 'Summon Spirit', rank: 7, label: 'VII', variant: 'Ghostly Vatyr' },
+};
+function parseName(n) {
+  if (LINE_ALIAS[n]) return LINE_ALIAS[n];
+  const m = n.match(/^(.*?) \(Rank ([IVX]+)\)(?:\s*[:\-–]\s*(.+))?$/);
+  return m ? { line: m[1], rank: ROMAN[m[2]] ?? 0, label: m[2], variant: m[3] || '' } : { line: n, rank: 0, label: '', variant: '' };
+}
+
+// One entry per spell line: its ranks across every pack that ships one, best way to get it first.
+function groupLines(tomes, school) {
+  const own = tomes.filter((t) => t.s === school);
+  const names = new Set(own.map((t) => parseName(t.n).line));
+  const lines = new Map();
+  for (const t of own) {
+    let p = parseName(t.n);
+    const tier = !p.label && t.n.match(/^(Apprentice|Adept|Expert|Master) (.+)$/);
+    if (tier && names.has(tier[2])) p = { line: tier[2], rank: SPELL_TIERS.indexOf(tier[1]) + 1, label: tier[1], variant: '' };
+    // A discipline page lists what a player can pick up: sold, in a fixed spot or random loot. Prophecy talents and
+    // tomes nothing hands out stay off it.
+    const live = ['sold', 'placed', 'loot'].includes(t.st) && !t.retired;
+    if (!lines.has(p.line)) lines.set(p.line, { line: p.line, ranks: [] });
+    lines.get(p.line).ranks.push({ ...t, ...p, live });
+  }
+  return [...lines.values()].filter((l) => l.ranks.some((r) => r.live)).map((l) => {
+    l.ranks.sort((a, b) => a.rank - b.rank || levelRank(a.lv) - levelRank(b.lv) || a.p.localeCompare(b.p));
+    l.ranks = l.ranks.filter((r) => r.live);
+    l.low = Math.min(...l.ranks.map((r) => levelRank(r.lv)));
+    l.sources = [...new Set(l.ranks.map((r) => r.p))];
+    return l;
+  });
+}
+
+function DisciplineCards({ tomes }) {
+  return (
+    <div className="g-disc-grid">
+      {MAGIC_DISCIPLINES.map((d) => {
+        const lines = groupLines(tomes, d.school);
+        return (
+          <a key={d.id} href={DISC_URL(d.id)} className="zcard g-disc">
+            <span className="zcard__page">{d.standing}</span>
+            <h3 className="zcard__title">{d.title}</h3>
+            <p className="zcard__text">{d.desc}</p>
+            <span className="g-count">
+              {lines.length} spells, {lines.reduce((n, l) => n + l.ranks.length, 0)} tomes
+            </span>
+            <span className="zcard__go" aria-hidden="true">→</span>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function SpellLine({ l, vendors }) {
+  const ranks = l.ranks;
+  const levels = [...new Set(ranks.map((r) => r.lv).filter(Boolean))];
+  const sources = [...new Set(ranks.map((r) => r.p))];
+  return (
+    <article className="g-line">
+      <div className="g-line__head">
+        <h3 className="g-line__title">{l.line}</h3>
+        <span className="g-card__meta">
+          {ranks.length > 1 ? `${ranks.length} ranks · ` : ''}
+          {levels.length > 1 ? `${levels[0]} to ${levels[levels.length - 1]}` : levels[0] || ''}
+          {' · '}
+          {sources.join(', ')}
+        </span>
+      </div>
+      <ol className="g-ranks">
+        {ranks.map((r, i) => {
+          const line = whereLine(r, vendors);
+          return (
+            <li key={`${r.n}/${r.p}/${i}`} className="g-rank">
+              <span className="g-rank__num">{r.label || '–'}</span>
+              <Level lv={r.lv} />
+              <span className="g-rank__name">
+                {r.variant || (ranks.length > 1 ? r.n : '')}
+                <span className="spells__desc">
+                  {r.p}
+                  {line ? ` · ${line}` : ''}
+                </span>
+              </span>
+              <span className="spells__num g-rank__mana">{r.c ?? ''}</span>
+              <span className={`g-status g-status--${r.st}`}>{STATUS[r.st].label}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </article>
+  );
+}
+
+function DisciplinePage({ data, d }) {
+  const [q, setQ] = useState('');
+  const [source, setSource] = useState('');
+  const [status, setStatus] = useState('');
+  const lines = useMemo(() => groupLines(data.tomes, d.school), [data, d]);
+  const sources = useMemo(() => [...new Set(lines.flatMap((l) => l.sources))].sort(), [lines]);
+  const query = q.trim().toLowerCase();
+  const shown = lines
+    .filter(
+      (l) =>
+        (!query || l.line.toLowerCase().includes(query) || l.ranks.some((r) => r.n.toLowerCase().includes(query))) &&
+        (!source || l.sources.includes(source)) &&
+        (!status || l.ranks.some((r) => r.st === status)),
+    )
+    .sort((a, b) => a.low - b.low || a.line.localeCompare(b.line));
+  const others = MAGIC_DISCIPLINES.filter((x) => x.id !== d.id);
+  return (
+    <div className="g-stack">
+      <div className="md">
+        <p>
+          Every {d.title} spell you can learn from a tome in Zenderal, one entry per spell: a spell with ranks lists
+          them together, lowest rank first, with the level, Mana cost and where each rank&apos;s tome comes from. The
+          same spell can have ranks from more than one pack. Spells only a Prophecy talent grants are in the{' '}
+          <a href={`${import.meta.env.BASE_URL}zenderal/guide/prophecy/`}>Prophecy guide</a>.
+        </p>
+        <p className="g-disc-nav">
+          {others.map((x) => (
+            <a key={x.id} href={DISC_URL(x.id)}>
+              {x.title}
+            </a>
+          ))}
+          <a href={`${import.meta.env.BASE_URL}zenderal/guide/magic/#all-tomes`}>All tomes →</a>
+        </p>
+      </div>
+      <label className="spells__filter" htmlFor="disc-search">
+        <span className="spells__filter-name">Find a spell</span>
+        <input
+          id="disc-search"
+          type="search"
+          className="spells__search"
+          placeholder="Spell name"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+      </label>
+      <Chips
+        label="How to get it"
+        options={['sold', 'placed', 'loot']}
+        value={status}
+        onChange={setStatus}
+        render={(o) => STATUS[o].label}
+      />
+      <div className="g-filters">
+        <Select id="disc-source" label="Source" value={source} onChange={setSource}>
+          <option value="">All sources</option>
+          {sources.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <p className="g-count" role="status">
+        {shown.length} {shown.length === 1 ? 'spell' : 'spells'}, {shown.reduce((n, l) => n + l.ranks.length, 0)} tomes
+      </p>
+      {shown.length === 0 ? (
+        <p className="spells__empty">No spell matches these filters.</p>
+      ) : (
+        <div className="g-lines">
+          {shown.map((l) => (
+            <SpellLine key={l.line} l={l} vendors={data.vendors} />
+          ))}
+        </div>
+      )}
+      <p className="g-note">
+        {data.preview
+          ? `${data.preview} (${data.generated}).`
+          : `Read from the list's installed plugins (${data.profile} profile, ${data.generated}).`}{' '}
+        A spell&apos;s discipline is that of its strongest effect.
+      </p>
+    </div>
+  );
 }
 
 function MerchantCard({ v, tomes, onShow }) {
@@ -103,7 +290,7 @@ function Chips({ label, options, value, onChange, render = (o) => o, count }) {
   );
 }
 
-export default function Magic() {
+export default function Magic({ sub }) {
   const [data, setData] = useState(null);
   const [town, setTown] = useState('');
   const [q, setQ] = useState('');
@@ -165,6 +352,8 @@ export default function Magic() {
   }
 
   if (!data) return <p className="spells__empty">Loading tomes…</p>;
+  const disc = MAGIC_DISCIPLINES.find((x) => x.id === sub);
+  if (disc) return <DisciplinePage data={data} d={disc} />;
 
   const total = data.tomes.length;
   const count = (key) => (val) => data.tomes.filter((t) => t[key] === val).length;
@@ -200,6 +389,11 @@ export default function Magic() {
           </li>
         </ul>
       </div>
+
+      <section className="g-stack">
+        <h3 className="doc-h3">Disciplines</h3>
+        <DisciplineCards tomes={data.tomes} />
+      </section>
 
       <section className="g-stack">
         <h3 className="doc-h3">Merchants</h3>

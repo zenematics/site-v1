@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import Nav from '../components/Nav.jsx';
 import ZenHero from '../zenderal/ZenHero.jsx';
-import { SECTIONS, SECTION_GROUPS, SECTION_ALIASES } from '../zenderal/guide/sections.js';
+import { MAGIC_DISCIPLINES, SECTIONS, SECTION_GROUPS, SECTION_ALIASES } from '../zenderal/guide/sections.js';
 
 const GUIDE_URL = `${import.meta.env.BASE_URL}zenderal/guide/`;
 const DOCS_URL = `${import.meta.env.BASE_URL}zenderal/docs/`;
@@ -59,12 +59,14 @@ function Overview() {
   );
 }
 
-function Section({ id }) {
+function Section({ id, sub }) {
   const i = SECTIONS.findIndex((s) => s.id === id);
   const cur = SECTIONS[i];
   const prev = SECTIONS[i - 1];
   const next = SECTIONS[i + 1];
   const Body = BODY[id];
+  // A sub-page (a magic discipline) keeps its section's crumb and pager, under its own title.
+  const page = sub && id === 'magic' ? MAGIC_DISCIPLINES.find((d) => d.id === sub) : null;
 
   return (
     <section className="docs docs--single">
@@ -72,15 +74,25 @@ function Section({ id }) {
         <div className="doc__head">
           <span className="docs__label">
             <a href={GUIDE_URL} className="doc__crumb">Guide</a> · {cur.group}
+            {page && (
+              <>
+                {' · '}
+                <a href={pageUrl(id)} className="doc__crumb">{cur.title}</a>
+              </>
+            )}
           </span>
           <h2 className="doc__title">
-            {cur.title}
-            {cur.subtitle && <span className="doc__subtitle">{cur.subtitle}</span>}
+            {page ? page.title : cur.title}
+            {page ? (
+              <span className="doc__subtitle">Spells</span>
+            ) : (
+              cur.subtitle && <span className="doc__subtitle">{cur.subtitle}</span>
+            )}
           </h2>
         </div>
 
         <Suspense fallback={null}>
-          <Body />
+          <Body sub={page?.id} />
         </Suspense>
 
         <div className="pager">
@@ -100,8 +112,9 @@ function Section({ id }) {
 }
 
 // `section`: the guide page this is (an id from SECTIONS), or none for the overview.
-export default function ZenderalGuide({ section }) {
+export default function ZenderalGuide({ section, sub }) {
   const cur = SECTIONS.find((s) => s.id === section);
+  const page = sub && section === 'magic' ? MAGIC_DISCIPLINES.find((d) => d.id === sub) : null;
   return (
     <div className="zen-page">
       {/* Section pages keep the Guides link, back to the overview. */}
@@ -110,7 +123,9 @@ export default function ZenderalGuide({ section }) {
       <ZenHero
         eyebrow={cur ? 'Gameplay Guide' : 'Gameplay Guides'}
         desc={
-          cur
+          page
+            ? page.desc
+            : cur
             ? cur.desc
             : 'Races, affinities, perk trees, combat, firearms, magic, gear and controls: how Zenderal plays, with the numbers from the list\'s own records.'
         }
@@ -120,7 +135,7 @@ export default function ZenderalGuide({ section }) {
         bgVideo={cur?.video}
       />
 
-      {cur ? <Section id={cur.id} /> : <Overview />}
+      {cur ? <Section id={cur.id} sub={page?.id} /> : <Overview />}
 
     </div>
   );

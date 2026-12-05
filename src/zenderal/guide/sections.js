@@ -25,3 +25,19 @@ export const SECTIONS = [
 export const SECTION_ALIASES = { race: 'races', armor: 'armor-sets', keys: 'keybindings', spells: 'magic' };
 
 export const SECTION_GROUPS = ['Character', 'Combat', 'Gear', 'Controls'];
+
+// The five disciplines of magic: one page each under the Magic section, /zenderal/guide/magic/<id>/
+// (written by `npm run gen:guide`). `school` is the tome data's discipline name; the text follows Enderal's
+// own Disciplines of Magic books (zenderal-patches arch-docs/enderal/magic-schools.md).
+export const MAGIC_DISCIPLINES = [
+  { id: 'elementalism', school: 'Elementalism', title: 'Elementalism', standing: 'Legal',
+    desc: 'Fire, frost, lightning and earth, drawn from the surroundings rather than the mage. The most widespread discipline and the most offensive.' },
+  { id: 'light-magic', school: 'Light Magic', title: 'Light Magic', standing: 'Thaumaturgy',
+    desc: 'Healing, wards and holy light against the undead. The most prestigious art, and the one that raises Arcane Fever the most.' },
+  { id: 'mentalism', school: 'Mentalism', title: 'Mentalism', standing: 'Thaumaturgy',
+    desc: 'Hardened air, telekinesis and impulse: barriers, pushes, pulls and movement. Hard to master, since every effect must be held.' },
+  { id: 'entropy', school: 'Entropy', title: 'Entropy', standing: 'Sinistra, forbidden',
+    desc: 'Life and death: Lost Ones raised from the dead, conjured creatures and necromancy. A capital offence, and it draws on the caster’s own life.' },
+  { id: 'psionics', school: 'Psionics', title: 'Psionics', standing: 'Sinistra, forbidden',
+    desc: 'Other minds: fear, calm, illusions and copies that the victim cannot tell from the real thing.' },
+];
