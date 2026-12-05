@@ -5500,8 +5500,9 @@ html {
   gap: 8px 22px;
 }
 .g-lines {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  align-items: start;
   gap: 14px;
 }
 .g-line {
@@ -5532,7 +5533,7 @@ html {
 }
 .g-rank {
   display: grid;
-  grid-template-columns: 2.4em 96px minmax(0, 1fr) 5.5em 8.5em;
+  grid-template-columns: 2em 96px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 12px;
   padding: 8px 0;
@@ -5552,24 +5553,30 @@ html {
   gap: 2px;
   color: #ece9e2;
 }
+.g-rank__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  white-space: nowrap;
+}
 .g-rank__mana {
   text-align: right;
 }
 @media (max-width: 640px) {
   .g-rank {
-    grid-template-columns: 2.4em auto 1fr;
+    grid-template-columns: 2em auto 1fr;
     row-gap: 4px;
   }
-  .g-rank__mana {
-    text-align: left;
+  .g-rank__side {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 12px;
   }
   .g-rank__name {
     grid-column: 1 / -1;
     order: 5;
-  }
-  .g-rank .g-status {
-    grid-column: 1 / -1;
-    order: 6;
   }
 }
 

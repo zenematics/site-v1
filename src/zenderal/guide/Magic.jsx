@@ -140,11 +140,13 @@ function SpellLine({ l, vendors }) {
                   {line ? ` · ${line}` : ''}
                 </span>
               </span>
-              <span className="spells__num g-rank__mana">
-                {r.c ?? ''}
-                {r.c != null && <span className="g-rank__unit"> Mana</span>}
+              <span className="g-rank__side">
+                <span className="spells__num g-rank__mana">
+                  {r.c ?? ''}
+                  {r.c != null && <span className="g-rank__unit"> Mana</span>}
+                </span>
+                <span className={`g-status g-status--${r.st}`}>{STATUS[r.st].label}</span>
               </span>
-              <span className={`g-status g-status--${r.st}`}>{STATUS[r.st].label}</span>
             </li>
           );
         })}
