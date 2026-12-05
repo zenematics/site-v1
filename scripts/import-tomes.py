@@ -338,6 +338,11 @@ def scan():
                     items.append(fk(struct.unpack_from('<I', v)[0]))
                 elif t == b'LVLO' and ty == 'LVLI':
                     items.append(fk(struct.unpack_from('<I', v, 4)[0]))
+                    r.setdefault('levels', []).append(struct.unpack_from('<H', v, 0)[0])
+                elif t == b'LVLF' and ty == 'LVLI':
+                    r['useAll'] = bool(v[0] & 0x04)
+                elif t == b'LVLD' and ty == 'LVLI':
+                    r['chanceNone'] = v[0]
                 elif t == b'LVLG' and ty == 'LVLI':
                     r['chanceGlobal'] = fk(struct.unpack('<I', v)[0])
                 elif t == b'LNAM' and ty == 'FLST':
@@ -452,6 +457,48 @@ def main():
         g = (recs['LVLI'].get(lvli) or {}).get('chanceGlobal')
         return bool(g) and ((recs['GLOB'].get(g) or {}).get('value') or 0) >= 100
 
+    def certain(lvli):
+        """A list that stocks every entry it may (UseAll), with no chance of nothing (a locked list counts: once its
+        global is lowered it stocks everything). Any other list rolls: a tome through it is only a chance."""
+        r = recs['LVLI'].get(lvli) or {}
+        g = r.get('chanceGlobal')
+        gv = ((recs['GLOB'].get(g) or {}).get('value') or 0) if g else 0
+        return bool(r.get('useAll')) and not r.get('chanceNone') and (gv == 0 or locked(lvli))
+
+    def entry_level(lvli, child):
+        r = recs['LVLI'].get(lvli) or {}
+        lv = [l for it, l in zip(r.get('items', []), r.get('levels', [])) if it == child]
+        return min(lv) if lv else 1
+
+    sure_memo = {}
+
+    def sure_up(node, path=()):
+        """{vendor chest: lowest player level} reached from a certain list through certain lists only."""
+        if node in sure_memo:
+            return sure_memo[node]
+        out = {}
+        for ty, k in parents.get(node, ()):
+            if ty == 'CONT' and k in vendor_chests:
+                out[k] = 1
+            elif ty == 'LVLI' and k not in path and certain(k):
+                lv = entry_level(k, node)
+                for chest, l in sure_up(k, path + (node,)).items():
+                    out[chest] = min(out.get(chest, 999), max(l, lv))
+        sure_memo[node] = out
+        return out
+
+    def always(book):
+        """{vendor chest: player level from which the tome is always in stock}."""
+        out = {}
+        for ty, k in parents.get(book, ()):
+            if ty == 'CONT' and k in vendor_chests:
+                out[k] = 1
+            elif ty == 'LVLI' and certain(k):
+                lv = entry_level(k, book)
+                for chest, l in sure_up(k).items():
+                    out[chest] = min(out.get(chest, 999), max(l, lv))
+        return out
+
     def walk(book, open_only=False):
         """Vendor chests, other containers/NPCs reached (random loot), through leveled lists.
         open_only: never through a locked list."""
@@ -516,6 +563,7 @@ def main():
         carriers = sorted({recs['NPC_'][k].get('name') or recs['NPC_'][k].get('edid') or k for ty, k in parents.get(bk, ())
                            if ty == 'NPC_' and not (recs['NPC_'][k].get('edid') or '').startswith('_CDW_')})
         later = vendors - walk(bk, open_only=True)[0]       # stocked only once a locked list opens
+        sure = {c: l for c, l in always(bk).items() if c in vendors}   # always in stock (from that level), else a roll
         places = {label(c) + ' (loose)' for c in loose.get(bk, []) if visible(c)}
         for ty, p in parents.get(bk, ()):
             if ty == 'CONT' and p not in vendor_chests and 0 < len(placed_conts.get(p, [])) <= 3:
@@ -526,7 +574,7 @@ def main():
         status = ('sold' if vendors else 'placed' if places else 'loot' if loot else 'talent' if talent else 'none')
         used_chests.update(vendors)
         rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': school,
-                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later), 'en': carriers,
+                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later), 'va': sure, 'en': carriers,
                      'at': sorted(places),
                      'loot': loot, 'tal': list(talent) if talent else None,
                      'retired': bool(re.search('unused', s['editorId'], re.I))})
@@ -541,6 +589,7 @@ def main():
             continue
         open_ = (set(m['v']) - set(m['q'])) | (set(r['v']) - set(r['q']))
         m['q'] = sorted((set(m['q']) | set(r['q'])) - open_)
+        m['va'] = {c: min(l, m['va'].get(c, 999)) for c, l in r['va'].items()} | {c: l for c, l in m['va'].items() if c not in r['va']}
         m['v'] = sorted(set(m['v']) | set(r['v']))
         m['at'] = sorted(set(m['at']) | set(r['at']))
         m['loot'] = m['loot'] or r['loot']
@@ -572,6 +621,7 @@ def main():
     for r in rows:
         r['v'] = sorted(index[c] for c in r['v'])
         r['q'] = sorted(index[c] for c in r['q'])
+        r['va'] = sorted([index[c], l] for c, l in r['va'].items())   # [merchant, from level]: always stocked
     rows.sort(key=lambda r: (r['p'], r['s'], r['n']))
     out = {'generated': datetime.date.today().isoformat(), 'profile': os.path.basename(PROFILE),
            'vendors': vendors, 'tomes': rows}

@@ -28,10 +28,16 @@ function whereLine(t, vendors) {
   const parts = [];
   const later = new Set(t.q || []);
   if (t.v.length) {
-    const open = t.v.filter((i) => !later.has(i)).map((i) => vendorName(vendors[i]));
-    const locked = t.v.filter((i) => later.has(i)).map((i) => `${vendorName(vendors[i])} (${vendors[i].later})`);
-    if (open.length) parts.push(open.length > 3 ? `${open.length} merchants, among them ${open.slice(0, 2).join(', ')}` : open.join(', '));
-    if (locked.length) parts.push(locked.join(', '));
+    // Always in stock (t.va: [merchant, from level]) vs only by a restock roll (a shared leveled list).
+    const sure = new Map((t.va || []).map(([i, l]) => [i, l]));
+    const lvl = (i) => (sure.get(i) > 1 ? `, from level ${sure.get(i)}` : '');
+    const locked = t.v.filter((i) => later.has(i)).map((i) => `${vendorName(vendors[i])} (${vendors[i].later}${lvl(i)})`);
+    const always = t.v.filter((i) => !later.has(i) && sure.has(i)).map((i) => `${vendorName(vendors[i])}${sure.get(i) > 1 ? ` (from level ${sure.get(i)})` : ''}`);
+    const chance = t.v.filter((i) => !later.has(i) && !sure.has(i)).map((i) => vendorName(vendors[i]));
+    const list = (names) => (names.length > 3 ? `${names.length} merchants, among them ${names.slice(0, 2).join(', ')}` : names.join(', '));
+    if (always.length) parts.push(`always: ${list(always)}`);
+    if (locked.length) parts.push(`always: ${locked.join(', ')}`);
+    if (chance.length) parts.push(`by chance: ${list(chance)}`);
   }
   if (t.at.length) parts.push(t.at.length > 3 ? `${t.at.length} fixed spots, e.g. ${t.at.slice(0, 2).join(', ')}` : t.at.join(', '));
   const en = t.en || [];
@@ -40,6 +46,14 @@ function whereLine(t, vendors) {
   if (t.tal) parts.push(`Prophecy: ${t.tal[0]} tree, ${t.tal[1]}`);
   if (t.retired) parts.push('retired by EGO');
   return parts.join(' · ');
+}
+
+// For the browser's stock filter: 'always' if the merchant (or, with none picked, any merchant) always stocks it,
+// 'chance' if it is sold but only through rolled lists; '' if no merchant sells it.
+function stockKind(t, m) {
+  const sure = new Set((t.va || []).map(([i]) => i));
+  if (m !== null) return t.v.includes(m) ? (sure.has(m) ? 'always' : 'chance') : '';
+  return sure.size ? 'always' : t.v.length ? 'chance' : '';
 }
 
 const DISC_URL = (id) => `${import.meta.env.BASE_URL}zenderal/guide/magic/${id}/`;
@@ -249,6 +263,7 @@ function DisciplinePage({ data, d }) {
 function MerchantCard({ v, tomes, onShow }) {
   const sold = tomes.filter((t) => t.v.includes(v.id));
   const only = sold.filter((t) => t.v.length === 1).length;
+  const sure = sold.filter((t) => (t.va || []).some(([i]) => i === v.id)).length;
   const held = sold.filter((t) => (t.q || []).includes(v.id));
   const later = held.length;
   const heldTier = held.every((t) => t.lv === held[0]?.lv) && held.length ? `${held[0].lv} ` : '';
@@ -267,6 +282,16 @@ function MerchantCard({ v, tomes, onShow }) {
           {later} {heldTier}tomes only {v.later}
         </span>
       )}
+      <ul className="g-stock__list g-stock__list--kind">
+        <li className="g-stock g-stock__row">
+          <span>Always in stock</span>
+          <span className="g-count">{sure}</span>
+        </li>
+        <li className="g-stock g-stock__row">
+          <span>By chance (shared lists, rolled each restock)</span>
+          <span className="g-count">{sold.length - sure}</span>
+        </li>
+      </ul>
       <ul className="g-stock__list">
         {bySource.map(([src, n]) => (
           <li key={src} className="g-stock g-stock__row">
@@ -333,6 +358,7 @@ export default function Magic({ sub }) {
   const [school, setSchool] = useState('');
   const [merchant, setMerchant] = useState('');
   const [only, setOnly] = useState(false);
+  const [stock, setStock] = useState('');
   const [place, setPlace] = useState('');
   const browser = useRef(null);
 
@@ -363,14 +389,16 @@ export default function Magic({ sub }) {
           (!source || t.p === source) &&
           (!school || t.s === school) &&
           (m === null || (t.v.includes(m) && (!only || t.v.length === 1))) &&
+          (!stock || stockKind(t, m) === stock) &&
           (!place || t.at.includes(place)),
       )
       .sort((a, b) => levelRank(a.lv) - levelRank(b.lv) || a.n.localeCompare(b.n));
-  }, [data, query, level, status, source, school, m, only, place]);
+  }, [data, query, level, status, source, school, m, only, stock, place]);
 
   const showMerchant = (id) => {
     setMerchant(String(id));
     setOnly(false);
+    setStock('');
     setQ('');
     setLevel('');
     setStatus('');
@@ -413,8 +441,10 @@ export default function Magic({ sub }) {
         </p>
         <ul>
           <li>
-            Merchants restock every few in-game days. Higher-level tomes only appear once you have reached their level,
-            and some stock is a random pick from a list, so a tome may not be on the shelf every visit.
+            Merchants restock every few in-game days. A tome marked <strong>always</strong> is on that merchant&apos;s
+            shelf at every restock once you reach its level (the school masters keep a full list of their school).
+            One marked <strong>by chance</strong> comes from a list several merchants share, which rolls a handful of
+            tomes each restock, so it may not be there on a given visit.
           </li>
           <li>
             Spells a <strong>Prophecy talent</strong> grants have no tome you can buy or find: you learn them from the
@@ -497,6 +527,11 @@ export default function Magic({ sub }) {
                 {v.name} ({where(v)})
               </option>
             ))}
+          </Select>
+          <Select id="tome-stock" label="In stock" value={stock} onChange={setStock}>
+            <option value="">Always or by chance</option>
+            <option value="always">Always{m !== null ? ' (this merchant)' : ''}</option>
+            <option value="chance">Only by chance{m !== null ? ' (this merchant)' : ''}</option>
           </Select>
           <Select id="tome-place" label="Found at" value={place} onChange={setPlace}>
             <option value="">Anywhere</option>
