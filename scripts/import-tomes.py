@@ -86,7 +86,7 @@ MERCHANTS = {
     '_00E_Merchant_CCMarius': ('Librarian Marius', 'Library', 'Ark'),
     '_00E_Merchant_CCGaboff': ('Gabor Gaboff', "Gaboff's Premium Wares", 'Ark'),
     '_00E_Merchant_CCBlacksmithArkGuard': ('Court Blacksmith', 'Barracks', 'Ark'),
-    '_SFL_Merchant_Sunwright': ('Magister Adrian Sunwright', "The Sunfire's Light", 'Ark'),
+    '_SFL_Merchant_Sunwright': ('Magister Adrian Sunwright', "The Sunfire's Light", 'Sun Temple'),
     '_00E_Merchant_UC_Barnabas': ('Barnabas', 'Barnabas the Mechanic', 'Undercity'),
     '_00E_Merchant_FS_Wildmage_UndercityBarracks1': ('Shrouded Mage', 'Barracks', 'Undercity'),
     '_00E_Merchant_UCHehler02': ('Fence', 'The False Dog', 'Undercity'),
