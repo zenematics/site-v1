@@ -5532,7 +5532,7 @@ html {
 }
 .g-rank {
   display: grid;
-  grid-template-columns: 2.4em 96px minmax(0, 1fr) 3.5em 8.5em;
+  grid-template-columns: 2.4em 96px minmax(0, 1fr) 5.5em 8.5em;
   align-items: baseline;
   gap: 12px;
   padding: 8px 0;
@@ -5571,4 +5571,78 @@ html {
     grid-column: 1 / -1;
     order: 6;
   }
+}
+
+/* A discipline page's spell is a dropdown: name and description, then its ranks. */
+.g-line {
+  padding: 0;
+}
+.g-line__sum {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 48px 16px 20px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.g-line__sum::-webkit-details-marker {
+  display: none;
+}
+.g-line__sum::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid #c9ab76;
+  border-bottom: 1px solid #c9ab76;
+  rotate: 45deg;
+  transition: rotate 0.2s ease;
+}
+.g-line[open] > .g-line__sum::after {
+  rotate: 225deg;
+  top: 28px;
+}
+.g-line__sum:hover .g-line__title,
+.g-line__sum:focus-visible .g-line__title {
+  color: #c9ab76;
+}
+.g-line__sum:focus-visible {
+  outline: 1px solid #c9ab76;
+  outline-offset: -1px;
+}
+.g-line .g-line__head {
+  margin-bottom: 0;
+}
+.g-line__desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #b3afa7;
+  text-wrap: pretty;
+}
+.g-line__more {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+.g-line[open] .g-line__more {
+  display: none;
+}
+.g-line .g-ranks {
+  padding: 0 20px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.g-rank__desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #b3afa7;
+}
+.g-rank__unit {
+  font-size: 11px;
+  color: #6f6a62;
 }

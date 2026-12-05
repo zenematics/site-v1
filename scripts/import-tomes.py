@@ -64,7 +64,7 @@ SPELLS = os.path.join(PATCHES, 'arch-docs', 'magic', 'data', 'spells.json')
 KATA_SCRIPT = os.path.join(PATCHES, 'src', 'KataFixes', 'Scripts', 'source', 'kata_enderal_spellpackageaddtollists.psc')
 OUT = os.path.join(HERE, '..', 'content', 'zenderal', 'tomes.json')
 BASE = ('Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm')
-GROUPS = {b'BOOK', b'LVLI', b'CONT', b'FLST', b'FACT', b'NPC_', b'CELL', b'WRLD', b'SPEL', b'MGEF'}
+GROUPS = {b'BOOK', b'LVLI', b'CONT', b'FLST', b'FACT', b'NPC_', b'CELL', b'WRLD', b'SPEL', b'MGEF', b'GLOB'}
 MYSTICAL_SCRIPT = '_00E_FS_MysticalSpellBookSC'
 
 # The plugin that first defines a spell -> the source shown on the site.
@@ -171,8 +171,10 @@ def plugin_paths():
     return [(p, loc[p.lower()]) for p in order if p.lower() in loc]
 
 
-def load_strings(name):
-    p = os.path.join(DATA, 'Strings', os.path.splitext(name)[0].lower() + '_english.strings')
+def load_strings(name, kind='strings'):
+    """A localized plugin's string table: .strings (names) is zero-terminated, .dlstrings (descriptions) is
+    length-prefixed."""
+    p = os.path.join(DATA, 'Strings', os.path.splitext(name)[0].lower() + '_english.' + kind)
     if not os.path.exists(p):
         return {}
     d = open(p, 'rb').read()
@@ -180,7 +182,11 @@ def load_strings(name):
     base, s = 8 + n * 8, {}
     for i in range(n):
         sid, off = struct.unpack_from('<II', d, 8 + i * 8)
-        s[sid] = d[base + off:d.index(b'\x00', base + off)].decode('cp1252', 'replace')
+        if kind == 'strings':
+            s[sid] = d[base + off:d.index(b'\x00', base + off)].decode('cp1252', 'replace')
+        else:
+            ln = struct.unpack_from('<I', d, base + off)[0]
+            s[sid] = d[base + off + 4:base + off + 4 + ln].rstrip(b'\x00').decode('cp1252', 'replace')
     return s
 
 
@@ -263,6 +269,7 @@ def scan():
         hdr, flags = struct.unpack_from('<II', data, 4)
         masters = [zs(v) for t, v in subrecords(data[24:24 + hdr]) if t == b'MAST']
         strings = load_strings(name) if flags & 0x80 else {}
+        dlstrings = load_strings(name, 'dlstrings') if flags & 0x80 else {}
         nm, light = len(masters), flags & 0x200
 
         def fk(fid):
@@ -273,6 +280,12 @@ def scan():
 
         def text(v):
             return strings.get(struct.unpack('<I', v)[0], '') if (strings and len(v) == 4) else zs(v)
+
+        def dltext(v):
+            if not (flags & 0x80 and len(v) == 4):
+                return zs(v)
+            sid = struct.unpack('<I', v)[0]
+            return dlstrings.get(sid) or strings.get(sid, '')
         pos, cell, wrld = 24 + hdr, '', ''
         while pos < len(data):
             typ, size = data[pos:pos + 4], struct.unpack_from('<I', data, pos + 4)[0]
@@ -330,6 +343,17 @@ def scan():
                     r['halfCost'] = fk(struct.unpack_from('<I', v, 32)[0])
                 elif t == b'DATA' and ty == 'MGEF' and len(v) >= 16:
                     r['skill'] = struct.unpack_from('<i', v, 12)[0]
+                    r['hidden'] = bool(struct.unpack_from('<I', v, 0)[0] & 0x8000)     # HideInUI
+                elif t == b'DNAM' and ty == 'MGEF':
+                    r['desc'] = dltext(v)
+                elif t == b'DESC' and ty == 'SPEL':
+                    r['desc'] = dltext(v)
+                elif t == b'EFID' and ty == 'SPEL':
+                    r.setdefault('effects', []).append([fk(struct.unpack('<I', v)[0]), 0.0, 0, 0])
+                elif t == b'EFIT' and ty == 'SPEL' and r.get('effects') and len(v) >= 12:
+                    r['effects'][-1][1:] = list(struct.unpack_from('<fII', v, 0))
+                elif t == b'FLTV' and ty == 'GLOB' and len(v) >= 4:
+                    r['value'] = struct.unpack_from('<f', v, 0)[0]
                 elif t == b'DATA' and ty == 'BOOK' and len(v) >= 16:
                     r['teaches'] = fk(struct.unpack_from('<I', v, 4)[0]) if v[0] & 4 else None
                 elif t == b'VMAD' and ty == 'BOOK':
@@ -429,6 +453,26 @@ def main():
                 loot = True
         return vendors, loot
 
+    globals_ = {g.get('edid'): g.get('value') for g in recs['GLOB'].values() if g.get('edid')}
+
+    def num(x):
+        return f'{x:g}' if abs(x - round(x)) > 1e-6 and x < 10 else str(round(x))
+
+    def describe(sp):
+        """The text the spell menu shows: each shown effect's description with this spell's magnitude, duration
+        and area filled in (<mag>, <dur>, <area>), globals looked up, other <...> tokens unwrapped."""
+        out = []
+        for mg, mag, area, dur in (recs['SPEL'].get(sp) or {}).get('effects', []):
+            m = recs['MGEF'].get(mg) or {}
+            d = (m.get('desc') or '').strip()
+            if m.get('hidden') or not d or d in out:
+                continue
+            d = d.replace('<mag>', num(mag)).replace('<dur>', str(dur)).replace('<area>', str(area))
+            d = re.sub(r'<Global=([^>]+)>', lambda g: num(globals_[g.group(1)]) if globals_.get(g.group(1)) is not None else '', d)
+            out.append(re.sub(r'<([^<>]*)>', r'\1', d))
+        # A few spells keep their text on the spell itself (Mark, Return, some Mystical spells).
+        return ' '.join(out) or ((recs['SPEL'].get(sp) or {}).get('desc') or '').strip()
+
     rows, used_chests = [], collections.Counter()
     for bk, (sp, mystical) in books.items():
         s = spells[sp]
@@ -457,7 +501,7 @@ def main():
         status = ('sold' if vendors else 'placed' if places else 'loot' if loot else 'talent' if talent else 'none')
         used_chests.update(vendors)
         rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': school,
-                     'c': cost, 'st': status, 'v': sorted(vendors), 'at': sorted(places),
+                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'at': sorted(places),
                      'loot': loot, 'tal': list(talent) if talent else None,
                      'retired': bool(re.search('unused', s['editorId'], re.I))})
 

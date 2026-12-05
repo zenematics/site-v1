@@ -98,21 +98,33 @@ function DisciplineCards({ tomes }) {
   );
 }
 
+// One spell: collapsed, its name and what it does (the lowest rank's text, as the spell menu shows it); opened, every
+// rank with its level, Mana cost, where its tome comes from and its own numbers.
 function SpellLine({ l, vendors }) {
   const ranks = l.ranks;
   const levels = [...new Set(ranks.map((r) => r.lv).filter(Boolean))];
   const sources = [...new Set(ranks.map((r) => r.p))];
+  const costs = ranks.map((r) => r.c).filter((c) => c != null);
+  const mana = costs.length ? (Math.min(...costs) === Math.max(...costs) ? `${costs[0]}` : `${Math.min(...costs)}–${Math.max(...costs)}`) : '';
+  const lead = ranks[0].d;
   return (
-    <article className="g-line">
-      <div className="g-line__head">
-        <h3 className="g-line__title">{l.line}</h3>
-        <span className="g-card__meta">
-          {ranks.length > 1 ? `${ranks.length} ranks · ` : ''}
-          {levels.length > 1 ? `${levels[0]} to ${levels[levels.length - 1]}` : levels[0] || ''}
-          {' · '}
-          {sources.join(', ')}
+    <details className="g-line">
+      <summary className="g-line__sum">
+        <span className="g-line__head">
+          <span className="g-line__title">{l.line}</span>
+          <span className="g-card__meta">
+            {ranks.length > 1 ? `${ranks.length} ranks · ` : ''}
+            {levels.length > 1 ? `${levels[0]} to ${levels[levels.length - 1]}` : levels[0] || ''}
+            {mana ? ` · ${mana} Mana` : ''}
+            {' · '}
+            {sources.join(', ')}
+          </span>
         </span>
-      </div>
+        {lead && <span className="g-line__desc">{lead}</span>}
+        <span className="g-line__more" aria-hidden="true">
+          {ranks.length > 1 ? 'Ranks, Mana and where to find them' : 'Mana and where to find it'}
+        </span>
+      </summary>
       <ol className="g-ranks">
         {ranks.map((r, i) => {
           const line = whereLine(r, vendors);
@@ -121,19 +133,23 @@ function SpellLine({ l, vendors }) {
               <span className="g-rank__num">{r.label || '–'}</span>
               <Level lv={r.lv} />
               <span className="g-rank__name">
-                {r.variant || (ranks.length > 1 ? r.n : '')}
+                {r.variant || r.n}
+                {r.d && r.d !== lead && <span className="g-rank__desc">{r.d}</span>}
                 <span className="spells__desc">
                   {r.p}
                   {line ? ` · ${line}` : ''}
                 </span>
               </span>
-              <span className="spells__num g-rank__mana">{r.c ?? ''}</span>
+              <span className="spells__num g-rank__mana">
+                {r.c ?? ''}
+                {r.c != null && <span className="g-rank__unit"> Mana</span>}
+              </span>
               <span className={`g-status g-status--${r.st}`}>{STATUS[r.st].label}</span>
             </li>
           );
         })}
       </ol>
-    </article>
+    </details>
   );
 }
 
