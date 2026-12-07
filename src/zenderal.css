@@ -4464,6 +4464,7 @@ html {
   color: #d27a6a;
 }
 .g-set__art {
+  position: relative;
   display: flex;
   justify-content: center;
   margin: -4px 0 4px;
@@ -4602,6 +4603,13 @@ html {
 }
 .g-set__rank {
   color: #6f6a62;
+}
+.g-set__variants {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
 }
 .g-set__note {
   margin: 0;

@@ -37,19 +37,42 @@ function Where({ piece, text }) {
   );
 }
 
+// Sets with heavy and light pieces (`alt`, the light ones marked `light`) switch between them: the render
+// (`<slug>-light.webp` for the light one), the type and the piece list.
 function SetCard({ set }) {
   const [shown, setShown] = useState(false);
+  const [light, setLight] = useState(false);
+  const pieces = set.alt ? set.pieces.filter((p) => !!p.light === light) : set.pieces;
   return (
     <div className="g-card g-set">
       <div className="g-set__art">
-        <img src={`${ART}${slug(set.name)}.webp`} alt={`The ${set.name} set, worn`} loading="lazy" />
+        <img
+          src={`${ART}${slug(set.name)}${light ? '-light' : ''}.webp`}
+          alt={`The ${set.name} set${set.alt ? (light ? ', light version' : ', heavy version') : ''}, worn`}
+          loading="lazy"
+        />
+        {set.alt && (
+          <div className="g-set__variants" role="group" aria-label="Armor weight">
+            {[false, true].map((l) => (
+              <button
+                key={String(l)}
+                type="button"
+                className={`chip${light === l ? ' is-on' : ''}`}
+                aria-pressed={light === l}
+                onClick={() => setLight(l)}
+              >
+                {l ? set.alt : set.type}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="g-card__head">
         <h3 className="g-card__title">{set.name}</h3>
         <span className="g-card__meta">
-          {set.alt ? `${set.type} or ${set.alt.toLowerCase()}` : set.type} ·{' '}
+          {light ? set.alt : set.type} ·{' '}
           {set.zenderal ? (set.tree ? `${set.tree} set` : 'Zenderal set') : `level ${set.level}+`} ·{' '}
-          {set.alt ? set.pieces.length / 2 : set.pieces.length} pieces
+          {pieces.length} pieces
         </span>
       </div>
       {set.note && <p className="g-set__note">{set.note}</p>}
@@ -69,7 +92,7 @@ function SetCard({ set }) {
         <span className="g-label">Pieces</span>
         {shown && set.secret && <p className="g-set__note">{set.secret}</p>}
         <ul className="g-set__list">
-          {set.pieces.map((p) => (
+          {pieces.map((p) => (
             <li key={p.name}>
               <span className="spells__name">{p.name}</span>
               {shown && (

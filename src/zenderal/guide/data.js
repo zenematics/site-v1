@@ -469,7 +469,7 @@ export const ARMOR_SETS = [
   // the Set of the First and the Pathless Hand from the Necromancers and Pathless Hand quests.
   {
     name: 'Lightborn Penitent', type: 'Heavy', alt: 'Light', tree: 'Faith', zenderal: true,
-    note: 'Heavy plate (shown) or a light gambeson; both count toward the set.',
+    note: 'Comes as heavy plate or a light gambeson. Pieces of either count toward the set, so they can be mixed.',
     bonuses: ['Magic resistance +10%.', 'Light Magic +15%.', 'Smite strikes twice as often, and Consecrate Dead heals 50% more.'],
     extras: ['Cloak', 'the Knight of the Path Shield lies beside them'],
     pieces: [
@@ -477,10 +477,10 @@ export const ARMOR_SETS = [
       { name: 'Plate Cuirass of the Lightborn Penitent', where: ['Monastery Westgard'] },
       { name: 'Gauntlets of the Lightborn Penitent', where: ['Monastery Westgard'] },
       { name: 'Sabatons of the Lightborn Penitent', where: ['Monastery Westgard'] },
-      { name: 'Helm of the Lightborn Penitent', where: ['Monastery Westgard'] },
-      { name: 'Gambeson of the Lightborn Penitent', where: ['Monastery Westgard'] },
-      { name: 'Gloves of the Lightborn Penitent', where: ['Monastery Westgard'] },
-      { name: 'Boots of the Lightborn Penitent', where: ['Monastery Westgard'] },
+      { name: 'Helm of the Lightborn Penitent', light: true, where: ['Monastery Westgard'] },
+      { name: 'Gambeson of the Lightborn Penitent', light: true, where: ['Monastery Westgard'] },
+      { name: 'Gloves of the Lightborn Penitent', light: true, where: ['Monastery Westgard'] },
+      { name: 'Boots of the Lightborn Penitent', light: true, where: ['Monastery Westgard'] },
     ],
   },
   {
@@ -496,7 +496,7 @@ export const ARMOR_SETS = [
   },
   {
     name: 'Bloodsworn', type: 'Heavy', alt: 'Light', tree: 'Rage', zenderal: true,
-    note: 'Heavy boar-hunter armor (shown) or light fur and leather; both count toward the set.',
+    note: 'Comes as heavy boar-hunter armor or light fur and leather. Pieces of either count toward the set, so they can be mixed.',
     bonuses: ['Health +30.', 'Melee attacks deal 15% more damage below half Health.', 'Rage builds 20% faster.'],
     extras: ['Fur Cloak'],
     pieces: [
@@ -504,10 +504,10 @@ export const ARMOR_SETS = [
       { name: 'Cuirass of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
       { name: 'Gauntlets of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
       { name: 'Greaves of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
-      { name: 'Ram Helm of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
-      { name: 'Coat of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
-      { name: 'Bracers of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
-      { name: 'Boots of the Bloodsworn', where: ["Castle Ad'Balor, Depths"] },
+      { name: 'Ram Helm of the Bloodsworn', light: true, where: ["Castle Ad'Balor, Depths"] },
+      { name: 'Coat of the Bloodsworn', light: true, where: ["Castle Ad'Balor, Depths"] },
+      { name: 'Bracers of the Bloodsworn', light: true, where: ["Castle Ad'Balor, Depths"] },
+      { name: 'Boots of the Bloodsworn', light: true, where: ["Castle Ad'Balor, Depths"] },
     ],
   },
   {
