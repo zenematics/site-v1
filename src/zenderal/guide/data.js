@@ -917,7 +917,7 @@ export const TOGETHER = {
   ],
 };
 
-// ---------------------------------------------------------------- Zenderal Uniques
+// ---------------------------------------------------------------- Mythic Unique Weapons
 // The unique weapons Zenderal adds (zenderal-patches' arch-docs/patches/<Name>.md and the installed plugins). `model`
 // is a GLB under public/uploads/ (the weapon's world NIF exported with Blender + PyNifly: no blood decals, scabbard
 // or effect-shader glows; relentless.glb is the overview's sword). `pt` is the exterior door the place leads out

@@ -1,4 +1,4 @@
-// The Zenderal Uniques page's weapon stand: one three.js view that shows whichever weapon is picked (GLBs under
+// The Mythic Unique Weapons page's weapon stand: one three.js view that shows whichever weapon is picked (GLBs under
 // public/uploads/, see UNIQUES in data.js), loaded on demand by Uniques.jsx so three.js stays out of the main bundle.
 // A model is laid with its longest side across the view and its broad side to the camera, whatever axes its NIF
 // used, then turns slowly; dragging turns it by hand (and it waits a moment before turning on its own again).
