@@ -567,5 +567,485 @@ export const ARMOR_MAP = {
     0.3659
    ]
   ]
+ },
+ "Plate Helm of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Plate Cuirass of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Gauntlets of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Sabatons of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Helm of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Gambeson of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Gloves of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Boots of the Lightborn Penitent": {
+  "Monastery Westgard": [
+   [
+    0.4217,
+    0.4397
+   ]
+  ]
+ },
+ "Helm of the Banner-Bearer": {
+  "Old Borderwatch": [
+   [
+    0.451,
+    0.5316
+   ]
+  ]
+ },
+ "Harness of the Banner-Bearer": {
+  "Old Borderwatch": [
+   [
+    0.451,
+    0.5316
+   ]
+  ]
+ },
+ "Gauntlets of the Banner-Bearer": {
+  "Old Borderwatch": [
+   [
+    0.451,
+    0.5316
+   ]
+  ]
+ },
+ "Sabatons of the Banner-Bearer": {
+  "Old Borderwatch": [
+   [
+    0.451,
+    0.5316
+   ]
+  ]
+ },
+ "Horned Helm of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Cuirass of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Gauntlets of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Greaves of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Ram Helm of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Coat of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Bracers of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Boots of the Bloodsworn": {
+  "Castle Ad'Balor, Depths": [
+   [
+    0.4687,
+    0.4991
+   ]
+  ]
+ },
+ "Hat of the Powder Duelist": {
+  "Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Coat of the Powder Duelist": {
+  "Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Gloves of the Powder Duelist": {
+  "Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Boots of the Powder Duelist": {
+  "Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Hood of the Starseer Ranger": {
+  "Old Soltyris, Firmament": [
+   [
+    0.7758,
+    0.6089
+   ]
+  ]
+ },
+ "Tunic of the Starseer Ranger": {
+  "Old Soltyris, Firmament": [
+   [
+    0.7758,
+    0.6089
+   ]
+  ]
+ },
+ "Gauntlet of the Starseer Ranger": {
+  "Old Soltyris, Firmament": [
+   [
+    0.7758,
+    0.6089
+   ]
+  ]
+ },
+ "Boots of the Starseer Ranger": {
+  "Old Soltyris, Firmament": [
+   [
+    0.7758,
+    0.6089
+   ]
+  ]
+ },
+ "Antlered Helm of the Grovewarden": {
+  "Shimmering Grove": [
+   [
+    0.2786,
+    0.5818
+   ]
+  ]
+ },
+ "Bark Cuirass of the Grovewarden": {
+  "Shimmering Grove": [
+   [
+    0.2786,
+    0.5818
+   ]
+  ]
+ },
+ "Gloves of the Grovewarden": {
+  "Shimmering Grove": [
+   [
+    0.2786,
+    0.5818
+   ]
+  ]
+ },
+ "Boots of the Grovewarden": {
+  "Shimmering Grove": [
+   [
+    0.2786,
+    0.5818
+   ]
+  ]
+ },
+ "Hood of the Veilwalker": {
+  "Shadow Echo Mine": [
+   [
+    0.4926,
+    0.4815
+   ]
+  ]
+ },
+ "Leathers of the Veilwalker": {
+  "Shadow Echo Mine": [
+   [
+    0.4926,
+    0.4815
+   ]
+  ]
+ },
+ "Gloves of the Veilwalker": {
+  "Shadow Echo Mine": [
+   [
+    0.4926,
+    0.4815
+   ]
+  ]
+ },
+ "Boots of the Veilwalker": {
+  "Shadow Echo Mine": [
+   [
+    0.4926,
+    0.4815
+   ]
+  ]
+ },
+ "Tunic of the Dust Pit Brawler": {
+  "Undercity, Dust Pit": [
+   [
+    0.5498,
+    0.5592
+   ]
+  ]
+ },
+ "Wraps of the Dust Pit Brawler": {
+  "Undercity, Dust Pit": [
+   [
+    0.5498,
+    0.5592
+   ]
+  ]
+ },
+ "Boots of the Dust Pit Brawler": {
+  "Undercity, Dust Pit": [
+   [
+    0.5498,
+    0.5592
+   ]
+  ]
+ },
+ "Hooded Scarf of the Eclipse": {
+  "Fogwatch, Laboratory": [
+   [
+    0.3869,
+    0.5868
+   ]
+  ]
+ },
+ "Garb of the Eclipse": {
+  "Fogwatch, Laboratory": [
+   [
+    0.3869,
+    0.5868
+   ]
+  ]
+ },
+ "Gloves of the Eclipse": {
+  "Fogwatch, Laboratory": [
+   [
+    0.3869,
+    0.5868
+   ]
+  ]
+ },
+ "Boots of the Eclipse": {
+  "Fogwatch, Laboratory": [
+   [
+    0.3869,
+    0.5868
+   ]
+  ]
+ },
+ "Visor of the Starling Tinker": {
+  "Agnod, Machine Rooms": [
+   [
+    0.2546,
+    0.3109
+   ]
+  ]
+ },
+ "Rig of the Starling Tinker": {
+  "Agnod, Machine Rooms": [
+   [
+    0.2546,
+    0.3109
+   ]
+  ]
+ },
+ "Gauntlets of the Starling Tinker": {
+  "Agnod, Machine Rooms": [
+   [
+    0.2546,
+    0.3109
+   ]
+  ]
+ },
+ "Boots of the Starling Tinker": {
+  "Agnod, Machine Rooms": [
+   [
+    0.2546,
+    0.3109
+   ]
+  ]
+ },
+ "Crowned Hood of the Deathbinder": {
+  "Gravepaths, Depths": [
+   [
+    0.6397,
+    0.3841
+   ]
+  ]
+ },
+ "Robes of the Deathbinder": {
+  "Gravepaths, Depths": [
+   [
+    0.6397,
+    0.3841
+   ]
+  ]
+ },
+ "Gloves of the Deathbinder": {
+  "Gravepaths, Depths": [
+   [
+    0.6397,
+    0.3841
+   ]
+  ]
+ },
+ "Boots of the Deathbinder": {
+  "Gravepaths, Depths": [
+   [
+    0.6397,
+    0.3841
+   ]
+  ]
+ },
+ "Helm of the Vanguard": {
+  "Castle Dal'Galar, Smithy": [
+   [
+    0.3964,
+    0.3738
+   ]
+  ]
+ },
+ "Fluted Plate of the Vanguard": {
+  "Castle Dal'Galar, Smithy": [
+   [
+    0.3964,
+    0.3738
+   ]
+  ]
+ },
+ "Gauntlets of the Vanguard": {
+  "Castle Dal'Galar, Smithy": [
+   [
+    0.3964,
+    0.3738
+   ]
+  ]
+ },
+ "Sabatons of the Vanguard": {
+  "Castle Dal'Galar, Smithy": [
+   [
+    0.3964,
+    0.3738
+   ]
+  ]
+ },
+ "Pathless Hand Hood": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Armor": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Gloves": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Boots": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Gear": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
  }
 };

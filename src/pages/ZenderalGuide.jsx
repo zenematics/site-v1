@@ -21,6 +21,7 @@ const BODY = {
   firearms: lazy(() => import('../zenderal/guide/Firearms.jsx')),
   magic: lazy(() => import('../zenderal/guide/Magic.jsx')),
   'armor-sets': lazy(() => import('../zenderal/guide/ArmorSets.jsx')),
+  uniques: lazy(() => import('../zenderal/guide/Uniques.jsx')),
   keybindings: lazy(() => import('../zenderal/guide/Keybinds.jsx')),
   controller: lazy(() => import('../zenderal/guide/Controller.jsx')),
   together: lazy(() => import('../zenderal/guide/Together.jsx')),

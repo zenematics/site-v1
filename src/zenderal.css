@@ -4603,6 +4603,21 @@ html {
 .g-set__rank {
   color: #6f6a62;
 }
+.g-set__note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9b968d;
+}
+.g-set__extras {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9b968d;
+}
+.g-set__extras .g-label {
+  margin-right: 6px;
+}
 .g-set__pieces {
   display: flex;
   flex-direction: column;
@@ -6391,6 +6406,28 @@ html {
 .tg-copy__btn.is-done {
   background: rgba(201, 171, 118, 0.12);
 }
+.tg-copy--plain {
+  padding: 10px 14px;
+}
+.tg-copy--plain .tg-copy__text {
+  user-select: text;
+}
+.tg-copy--pick {
+  border-color: rgba(201, 171, 118, 0.35);
+}
+.tg-copy__caret {
+  color: #c9ab76;
+}
+.tg-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .tg-picks {
+    grid-template-columns: 1fr;
+  }
+}
 .tg-copy__icon {
   width: 15px;
   height: 15px;
@@ -6628,5 +6665,320 @@ html {
   }
   .tg-notes__tabs {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Zenderal Uniques (guide) */
+.uq {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.uq__picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.uq__pick {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c9c5bd;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.uq__pick:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ece9e2;
+}
+.uq__pick.is-on {
+  border-color: rgba(201, 171, 118, 0.7);
+  background: rgba(201, 171, 118, 0.08);
+  color: #ece9e2;
+}
+.uq__pick:focus-visible {
+  outline: 2px solid #c9ab76;
+  outline-offset: 2px;
+}
+.uq__step {
+  position: absolute;
+  z-index: 2; /* above the canvas, which fades (and so stacks) as a weapon loads */
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 14, 17, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #c9c5bd;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.uq__step:hover,
+.uq__step:focus-visible {
+  border-color: rgba(201, 171, 118, 0.7);
+  color: #ece9e2;
+  background: rgba(13, 14, 17, 0.85);
+}
+.uq__step svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.uq__step--prev {
+  left: 12px;
+}
+.uq__step--next {
+  right: 12px;
+}
+.uq__pickname {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.uq__picktype {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9b968d;
+}
+.uq__pick.is-on .uq__picktype {
+  color: #c9ab76;
+}
+.uq__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.uq__view {
+  position: sticky;
+  top: 96px;
+  height: min(70vh, 620px);
+  min-height: 360px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 48%, rgba(201, 171, 118, 0.1), transparent 70%),
+    radial-gradient(ellipse at 50% 100%, rgba(127, 167, 201, 0.06), transparent 60%),
+    #0b0c0f;
+  overflow: hidden;
+}
+.uq__view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.uq__view.is-shown canvas {
+  opacity: 1;
+}
+.uq__wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+.uq__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6f6a62;
+  pointer-events: none;
+}
+.uq__info {
+  gap: 16px;
+}
+.uq__stats {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.uq__stats div {
+  min-width: 72px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+.uq__stats dt {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9b968d;
+}
+.uq__stats dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  color: #ece9e2;
+}
+.uq__lines {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.uq__lines li::marker {
+  color: #c9ab76;
+}
+.uq__pair,
+.uq__credits {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9b968d;
+}
+.uq__pair .g-label {
+  display: block;
+  margin-bottom: 4px;
+}
+.uq__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.uq__find {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.uq__spot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.uq__spot p {
+  margin: 0;
+}
+.uq__where {
+  font-weight: 500;
+  color: #c9ab76;
+}
+.uq__map {
+  position: relative;
+  aspect-ratio: 1;
+  margin-top: 4px;
+  border: 1px solid rgba(201, 171, 118, 0.35);
+  background-color: #d9c6a4;
+  background-repeat: no-repeat;
+  transition:
+    background-size 0.35s,
+    background-position 0.35s;
+}
+.uq__map i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #b3261e;
+  box-shadow:
+    0 0 0 2px #f4ead6,
+    0 0 10px 3px rgba(120, 10, 10, 0.55);
+  transition:
+    left 0.35s,
+    top 0.35s;
+}
+.uq__map i::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgba(179, 38, 30, 0.8);
+  border-radius: 50%;
+  animation: uq-ping 1.8s ease-out infinite;
+}
+@keyframes uq-ping {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uq__map i::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+.uq__maprow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #6f6a62;
+}
+.uq__mapzoom {
+  padding: 4px 10px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #c9c5bd;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.uq__mapzoom:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+@media (max-width: 900px) {
+  .uq__picker {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .uq__step {
+    top: auto;
+    bottom: 8px;
+    margin-top: 0;
+    width: 40px;
+    height: 40px;
+  }
+  .uq__step--prev {
+    left: 8px;
+  }
+  .uq__step--next {
+    right: 8px;
+  }
+  .uq__stage {
+    grid-template-columns: 1fr;
+  }
+  .uq__view {
+    position: relative;
+    top: 0;
+    height: 56vw;
+    min-height: 260px;
   }
 }

@@ -31,6 +31,17 @@ function Copy({ text, label }) {
   );
 }
 
+// A name to look for, not to type: MO2's dropdowns, a folder path. `pick` draws it as a dropdown.
+function Name({ text, label, pick }) {
+  return (
+    <div className={`tg-copy tg-copy--plain${pick ? ' tg-copy--pick' : ''}`}>
+      {label && <span className="tg-copy__label">{label}</span>}
+      <code className="tg-copy__text">{text}</code>
+      {pick && <span className="tg-copy__caret" aria-hidden="true">▾</span>}
+    </div>
+  );
+}
+
 function Button({ href, icon, children, primary }) {
   const external = /^https?:/.test(href);
   return (
@@ -114,8 +125,10 @@ const LAUNCH = {
   body: (
     <>
       <p>In Mod Organizer 2, pick the co-op profile at the top left, then the co-op executable at the top right, and Run.</p>
-      <Copy text={T.profile} label="Profile" />
-      <Copy text={T.exe} label="Executable" />
+      <div className="tg-picks">
+        <Name text={T.profile} label="Profile, top left" pick />
+        <Name text={T.exe} label="Executable, top right" pick />
+      </div>
       <p>
         Load a save, or start a new game and play until you <strong>wake up at Jespar's camp</strong>. Never connect
         during the prologue.
@@ -151,7 +164,7 @@ const HOST = [
     body: (
       <>
         <p>In your Zenderal folder, run the server. Keep its window open while you play.</p>
-        <Copy text={T.server} label="In your Zenderal folder" />
+        <Name text={T.server} label="In your Zenderal folder" />
         <p>
           The first time, Windows Firewall asks about it: tick <strong>both Private and Public</strong> and allow it.
           Radmin's network counts as public, so friends can't reach you without that.
@@ -404,8 +417,8 @@ const FIXES = [
   {
     q: 'The game crashes after connecting',
     a: [
-      'In the co-op profile, tick "Zenderal - Engine Fixes Memory Off (testing)" in the left pane and try again.',
-      'Still crashing? Send your crash log and the server\'s logs folder (next to SkyrimTogetherServer.exe) in the Discord.',
+      'Co-op is in testing, and crashes and freezes while an area loads are known. Save often, and make sure everyone is on the latest Zenderal: each update brings co-op fixes.',
+      'Send your crash log and the server\'s logs folder (next to SkyrimTogetherServer.exe) in the Discord, and say where you were and what was happening.',
     ],
   },
 ];

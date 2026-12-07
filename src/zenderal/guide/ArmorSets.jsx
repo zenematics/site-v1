@@ -3,6 +3,9 @@ import { ARMOR_SETS } from './data.js';
 import { ARMOR_MAP } from './armormap.js';
 
 const TYPES = ['Heavy', 'Light', 'Mage'];
+const ORIGINS = ['Enderal', 'Zenderal'];
+const originOf = (s) => (s.zenderal ? 'Zenderal' : 'Enderal');
+const hasType = (s, t) => s.type === t || s.alt === t;
 
 // Each set rendered as worn (Blender with PyNifly, from the meshes and textures that win in the installed list,
 // arms lowered from the bind pose); one file per set, named after it.
@@ -44,9 +47,12 @@ function SetCard({ set }) {
       <div className="g-card__head">
         <h3 className="g-card__title">{set.name}</h3>
         <span className="g-card__meta">
-          {set.type} · level {set.level}+ · {set.pieces.length} pieces
+          {set.alt ? `${set.type} or ${set.alt.toLowerCase()}` : set.type} ·{' '}
+          {set.zenderal ? (set.tree ? `${set.tree} set` : 'Zenderal set') : `level ${set.level}+`} ·{' '}
+          {set.alt ? set.pieces.length / 2 : set.pieces.length} pieces
         </span>
       </div>
+      {set.note && <p className="g-set__note">{set.note}</p>}
 
       <ol className="g-set__bonuses">
         {set.bonuses.map((b, k) => (
@@ -61,6 +67,7 @@ function SetCard({ set }) {
 
       <div className="g-set__pieces">
         <span className="g-label">Pieces</span>
+        {shown && set.secret && <p className="g-set__note">{set.secret}</p>}
         <ul className="g-set__list">
           {set.pieces.map((p) => (
             <li key={p.name}>
@@ -78,8 +85,13 @@ function SetCard({ set }) {
             </li>
           ))}
         </ul>
+        {set.extras?.length > 0 && (
+          <p className="g-set__extras">
+            <span className="g-label">Also in the set, not counted</span> {set.extras.join(' · ')}
+          </p>
+        )}
         <button type="button" className="g-reveal" aria-expanded={shown} onClick={() => setShown(!shown)}>
-          {shown ? 'Hide locations' : set.crafted ? 'Show how to get them' : 'Show locations'}
+          {shown ? 'Hide locations' : set.crafted || set.how ? 'Show how to get them' : 'Show locations'}
         </button>
       </div>
     </div>
@@ -88,8 +100,11 @@ function SetCard({ set }) {
 
 export default function ArmorSets() {
   const [types, setTypes] = useState([]);
+  const [origin, setOrigin] = useState(null);
   const toggle = (t) => setTypes((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
-  const sets = ARMOR_SETS.filter((s) => !types.length || types.includes(s.type));
+  const sets = ARMOR_SETS.filter(
+    (s) => (!types.length || types.some((t) => hasType(s, t))) && (!origin || originOf(s) === origin),
+  );
 
   return (
     <div className="g-stack">
@@ -99,6 +114,10 @@ export default function ArmorSets() {
           pieces of the same set and the first bonus switches on; each extra piece adds the next one, up to four (five
           for Selna's Legacy and Inodan's Vestment). Bonuses stack, so a full set has all of them. Mixing sets is fine:
           two pieces each of two sets gives both first-tier bonuses.
+        </p>
+        <p>
+          Zenderal adds sets of its own: one for each Prophecy tree, whose last tier makes that tree's talents
+          stronger, plus the Vanguard and two quest sets. The tree sets and the Vanguard each lie together in one dungeon.
         </p>
         <p>
           Every set below exists in Zenderal. The level is the set's tier, roughly when it starts turning up. Most
@@ -124,7 +143,27 @@ export default function ArmorSets() {
               onClick={() => toggle(t)}
             >
               {t}
-              <span className="chip__count">{ARMOR_SETS.filter((s) => s.type === t).length}</span>
+              <span className="chip__count">{ARMOR_SETS.filter((s) => hasType(s, t)).length}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="spells__filter">
+        <span className="spells__filter-name">Made for</span>
+        <div className="spells__chips">
+          <button type="button" className={`chip${origin ? '' : ' is-on'}`} onClick={() => setOrigin(null)}>
+            Both
+          </button>
+          {ORIGINS.map((o) => (
+            <button
+              key={o}
+              type="button"
+              className={`chip${origin === o ? ' is-on' : ''}`}
+              aria-pressed={origin === o}
+              onClick={() => setOrigin(origin === o ? null : o)}
+            >
+              {o}
+              <span className="chip__count">{ARMOR_SETS.filter((s) => originOf(s) === o).length}</span>
             </button>
           ))}
         </div>
