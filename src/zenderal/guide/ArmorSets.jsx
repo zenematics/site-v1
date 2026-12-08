@@ -114,7 +114,13 @@ function SetCard({ set }) {
           </p>
         )}
         <button type="button" className="g-reveal" aria-expanded={shown} onClick={() => setShown(!shown)}>
-          {shown ? 'Hide locations' : set.crafted || set.how ? 'Show how to get them' : 'Show locations'}
+          {shown
+            ? 'Hide locations'
+            : set.crafted || set.how
+              ? 'Show how to get them'
+              : set.pieces.every((p) => p.where[0]?.startsWith('Dropped by'))
+                ? 'Show who drops them'
+                : 'Show locations'}
         </button>
       </div>
     </div>
@@ -140,7 +146,8 @@ export default function ArmorSets() {
         </p>
         <p>
           Zenderal adds sets of its own: one for each Prophecy tree, whose last tier makes that tree's talents
-          stronger, plus the Vanguard and two quest sets. The tree sets and the Vanguard each lie together in one dungeon.
+          stronger, plus the Vanguard and two quest sets. The tree sets and the Vanguard are carried by endgame bosses:
+          each boss drops a whole set when it dies (the Faith and Rage sets' light versions have a boss of their own).
         </p>
         <p>
           Every set below exists in Zenderal. The level is the set's tier, roughly when it starts turning up. Most

@@ -569,167 +569,167 @@ export const ARMOR_MAP = {
   ]
  },
  "Plate Helm of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
    [
-    0.4217,
-    0.4397
+    0.7899,
+    0.5248
    ]
   ]
  },
  "Plate Cuirass of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
    [
-    0.4217,
-    0.4397
+    0.7899,
+    0.5248
    ]
   ]
  },
  "Gauntlets of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
    [
-    0.4217,
-    0.4397
+    0.7899,
+    0.5248
    ]
   ]
  },
  "Sabatons of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
    [
-    0.4217,
-    0.4397
+    0.7899,
+    0.5248
    ]
   ]
  },
  "Helm of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
    [
-    0.4217,
-    0.4397
+    0.7964,
+    0.7053
    ]
   ]
  },
  "Gambeson of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
    [
-    0.4217,
-    0.4397
+    0.7964,
+    0.7053
    ]
   ]
  },
  "Gloves of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
    [
-    0.4217,
-    0.4397
+    0.7964,
+    0.7053
    ]
   ]
  },
  "Boots of the Lightborn Penitent": {
-  "Monastery Westgard": [
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
    [
-    0.4217,
-    0.4397
+    0.7964,
+    0.7053
    ]
   ]
  },
  "Helm of the Banner-Bearer": {
-  "Old Borderwatch": [
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
    [
-    0.451,
-    0.5316
+    0.3297,
+    0.314
    ]
   ]
  },
  "Harness of the Banner-Bearer": {
-  "Old Borderwatch": [
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
    [
-    0.451,
-    0.5316
+    0.3297,
+    0.314
    ]
   ]
  },
  "Gauntlets of the Banner-Bearer": {
-  "Old Borderwatch": [
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
    [
-    0.451,
-    0.5316
+    0.3297,
+    0.314
    ]
   ]
  },
  "Sabatons of the Banner-Bearer": {
-  "Old Borderwatch": [
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
    [
-    0.451,
-    0.5316
+    0.3297,
+    0.314
    ]
   ]
  },
  "Horned Helm of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
    [
-    0.4687,
-    0.4991
+    0.5802,
+    0.5448
    ]
   ]
  },
  "Cuirass of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
    [
-    0.4687,
-    0.4991
+    0.5802,
+    0.5448
    ]
   ]
  },
  "Gauntlets of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
    [
-    0.4687,
-    0.4991
+    0.5802,
+    0.5448
    ]
   ]
  },
  "Greaves of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
    [
-    0.4687,
-    0.4991
+    0.5802,
+    0.5448
    ]
   ]
  },
  "Ram Helm of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
    [
-    0.4687,
-    0.4991
+    0.7055,
+    0.7139
    ]
   ]
  },
  "Coat of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
    [
-    0.4687,
-    0.4991
+    0.7055,
+    0.7139
    ]
   ]
  },
  "Bracers of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
    [
-    0.4687,
-    0.4991
+    0.7055,
+    0.7139
    ]
   ]
  },
  "Boots of the Bloodsworn": {
-  "Castle Ad'Balor, Depths": [
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
    [
-    0.4687,
-    0.4991
+    0.7055,
+    0.7139
    ]
   ]
  },
  "Hat of the Powder Duelist": {
-  "Powder Mines, Sulfur Stillhouse": [
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
    [
     0.7519,
     0.5975
@@ -737,7 +737,7 @@ export const ARMOR_MAP = {
   ]
  },
  "Coat of the Powder Duelist": {
-  "Powder Mines, Sulfur Stillhouse": [
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
    [
     0.7519,
     0.5975
@@ -745,7 +745,7 @@ export const ARMOR_MAP = {
   ]
  },
  "Gloves of the Powder Duelist": {
-  "Powder Mines, Sulfur Stillhouse": [
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
    [
     0.7519,
     0.5975
@@ -753,7 +753,7 @@ export const ARMOR_MAP = {
   ]
  },
  "Boots of the Powder Duelist": {
-  "Powder Mines, Sulfur Stillhouse": [
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
    [
     0.7519,
     0.5975
@@ -761,250 +761,250 @@ export const ARMOR_MAP = {
   ]
  },
  "Hood of the Starseer Ranger": {
-  "Old Soltyris, Firmament": [
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
    [
-    0.7758,
-    0.6089
+    0.7065,
+    0.3801
    ]
   ]
  },
  "Tunic of the Starseer Ranger": {
-  "Old Soltyris, Firmament": [
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
    [
-    0.7758,
-    0.6089
+    0.7065,
+    0.3801
    ]
   ]
  },
  "Gauntlet of the Starseer Ranger": {
-  "Old Soltyris, Firmament": [
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
    [
-    0.7758,
-    0.6089
+    0.7065,
+    0.3801
    ]
   ]
  },
  "Boots of the Starseer Ranger": {
-  "Old Soltyris, Firmament": [
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
    [
-    0.7758,
-    0.6089
+    0.7065,
+    0.3801
    ]
   ]
  },
  "Antlered Helm of the Grovewarden": {
-  "Shimmering Grove": [
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
    [
-    0.2786,
-    0.5818
+    0.6762,
+    0.4868
    ]
   ]
  },
  "Bark Cuirass of the Grovewarden": {
-  "Shimmering Grove": [
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
    [
-    0.2786,
-    0.5818
+    0.6762,
+    0.4868
    ]
   ]
  },
  "Gloves of the Grovewarden": {
-  "Shimmering Grove": [
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
    [
-    0.2786,
-    0.5818
+    0.6762,
+    0.4868
    ]
   ]
  },
  "Boots of the Grovewarden": {
-  "Shimmering Grove": [
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
    [
-    0.2786,
-    0.5818
+    0.6762,
+    0.4868
    ]
   ]
  },
  "Hood of the Veilwalker": {
-  "Shadow Echo Mine": [
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
    [
-    0.4926,
-    0.4815
+    0.7149,
+    0.4498
    ]
   ]
  },
  "Leathers of the Veilwalker": {
-  "Shadow Echo Mine": [
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
    [
-    0.4926,
-    0.4815
+    0.7149,
+    0.4498
    ]
   ]
  },
  "Gloves of the Veilwalker": {
-  "Shadow Echo Mine": [
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
    [
-    0.4926,
-    0.4815
+    0.7149,
+    0.4498
    ]
   ]
  },
  "Boots of the Veilwalker": {
-  "Shadow Echo Mine": [
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
    [
-    0.4926,
-    0.4815
+    0.7149,
+    0.4498
    ]
   ]
  },
  "Tunic of the Dust Pit Brawler": {
-  "Undercity, Dust Pit": [
+  "Dropped by Mogar Bitterstone in Kynea Grotto": [
    [
-    0.5498,
-    0.5592
+    0.6894,
+    0.6537
    ]
   ]
  },
  "Wraps of the Dust Pit Brawler": {
-  "Undercity, Dust Pit": [
+  "Dropped by Mogar Bitterstone in Kynea Grotto": [
    [
-    0.5498,
-    0.5592
+    0.6894,
+    0.6537
    ]
   ]
  },
  "Boots of the Dust Pit Brawler": {
-  "Undercity, Dust Pit": [
+  "Dropped by Mogar Bitterstone in Kynea Grotto": [
    [
-    0.5498,
-    0.5592
+    0.6894,
+    0.6537
    ]
   ]
  },
  "Hooded Scarf of the Eclipse": {
-  "Fogwatch, Laboratory": [
+  "Dropped by Bordam on Vyn's north-west coast": [
    [
-    0.3869,
-    0.5868
+    0.1769,
+    0.2801
    ]
   ]
  },
  "Garb of the Eclipse": {
-  "Fogwatch, Laboratory": [
+  "Dropped by Bordam on Vyn's north-west coast": [
    [
-    0.3869,
-    0.5868
+    0.1769,
+    0.2801
    ]
   ]
  },
  "Gloves of the Eclipse": {
-  "Fogwatch, Laboratory": [
+  "Dropped by Bordam on Vyn's north-west coast": [
    [
-    0.3869,
-    0.5868
+    0.1769,
+    0.2801
    ]
   ]
  },
  "Boots of the Eclipse": {
-  "Fogwatch, Laboratory": [
+  "Dropped by Bordam on Vyn's north-west coast": [
    [
-    0.3869,
-    0.5868
+    0.1769,
+    0.2801
    ]
   ]
  },
  "Visor of the Starling Tinker": {
-  "Agnod, Machine Rooms": [
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
    [
-    0.2546,
-    0.3109
+    0.1686,
+    0.4235
    ]
   ]
  },
  "Rig of the Starling Tinker": {
-  "Agnod, Machine Rooms": [
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
    [
-    0.2546,
-    0.3109
+    0.1686,
+    0.4235
    ]
   ]
  },
  "Gauntlets of the Starling Tinker": {
-  "Agnod, Machine Rooms": [
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
    [
-    0.2546,
-    0.3109
+    0.1686,
+    0.4235
    ]
   ]
  },
  "Boots of the Starling Tinker": {
-  "Agnod, Machine Rooms": [
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
    [
-    0.2546,
-    0.3109
+    0.1686,
+    0.4235
    ]
   ]
  },
  "Crowned Hood of the Deathbinder": {
-  "Gravepaths, Depths": [
+  "Dropped by the Experimenter in Fortress Rockwatch": [
    [
-    0.6397,
-    0.3841
+    0.3986,
+    0.3055
    ]
   ]
  },
  "Robes of the Deathbinder": {
-  "Gravepaths, Depths": [
+  "Dropped by the Experimenter in Fortress Rockwatch": [
    [
-    0.6397,
-    0.3841
+    0.3986,
+    0.3055
    ]
   ]
  },
  "Gloves of the Deathbinder": {
-  "Gravepaths, Depths": [
+  "Dropped by the Experimenter in Fortress Rockwatch": [
    [
-    0.6397,
-    0.3841
+    0.3986,
+    0.3055
    ]
   ]
  },
  "Boots of the Deathbinder": {
-  "Gravepaths, Depths": [
+  "Dropped by the Experimenter in Fortress Rockwatch": [
    [
-    0.6397,
-    0.3841
+    0.3986,
+    0.3055
    ]
   ]
  },
  "Helm of the Vanguard": {
-  "Castle Dal'Galar, Smithy": [
+  "Dropped by the Colossus on a north-west summit": [
    [
-    0.3964,
-    0.3738
+    0.2652,
+    0.2352
    ]
   ]
  },
  "Fluted Plate of the Vanguard": {
-  "Castle Dal'Galar, Smithy": [
+  "Dropped by the Colossus on a north-west summit": [
    [
-    0.3964,
-    0.3738
+    0.2652,
+    0.2352
    ]
   ]
  },
  "Gauntlets of the Vanguard": {
-  "Castle Dal'Galar, Smithy": [
+  "Dropped by the Colossus on a north-west summit": [
    [
-    0.3964,
-    0.3738
+    0.2652,
+    0.2352
    ]
   ]
  },
  "Sabatons of the Vanguard": {
-  "Castle Dal'Galar, Smithy": [
+  "Dropped by the Colossus on a north-west summit": [
    [
-    0.3964,
-    0.3738
+    0.2652,
+    0.2352
    ]
   ]
  },
