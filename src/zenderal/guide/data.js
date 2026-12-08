@@ -951,8 +951,10 @@ export const UNIQUES = [
       'Light hits build heat: lava fills the cracks in its head and flames grow on it.',
       'At full heat, a power attack (20 Mana), hit or miss, erupts: a ring of fire, then a volcano for 6 seconds and five smaller ones. Damage grows with Elementalism.',
     ],
-    where: null,
-    how: "Not placed in the world yet. It's coming in a later update.",
+    where: "The Dragon's nest, southern Vyn",
+    how: 'Dropped by the Dragon, a level 45 fire dragon, along with its bones and scales. It guards its nest out in the open.',
+    mark: 'Marked at the nest.',
+    pt: [0.3969, 0.6857],
     credits: "Caenraes (Noble Armory handle), Enai Siaion (Apocalypse's Volcano).",
   },
   {

@@ -87,7 +87,7 @@ function Spot({ weapon }) {
             <i style={{ left: `${(pt[0] * k - off[0]) * 100}%`, top: `${(pt[1] * k - off[1]) * 100}%` }} />
           </div>
           <div className="uq__maprow">
-            <span>{weapon.how.startsWith('Outdoors') ? 'Marked where it lies.' : 'Marked at the way in.'}</span>
+            <span>{weapon.mark || (weapon.how.startsWith('Outdoors') ? 'Marked where it lies.' : 'Marked at the way in.')}</span>
             <button type="button" className="uq__mapzoom" onClick={() => setWhole(!whole)}>
               {whole ? 'Zoom in' : 'Whole map'}
             </button>
