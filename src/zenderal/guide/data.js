@@ -207,16 +207,6 @@ export const AMMO = [
 // Spell levels in game order. Mystical tomes are Forgotten Stories' top tier, taught by a script.
 export const SPELL_TIERS = ['Novice', 'Apprentice', 'Adept', 'Expert', 'Master', 'Mystical'];
 
-// The spell packs, as the Source field of spells.json names them.
-export const SPELL_SOURCES = [
-  { id: 'Enderal', label: 'Enderal', blurb: "The base game's spells, rebalanced by EGO." },
-  { id: 'EGO', label: 'EGO', blurb: 'Spells added by the Enderal Gameplay Overhaul.' },
-  { id: 'Apocalypse', label: 'Apocalypse', blurb: '175 spells across all five schools, 35 per school.' },
-  { id: 'Triumvirate', label: 'Triumvirate', blurb: '75 spells across five mage archetypes: Cleric, Druid, Shadow, Shaman and Warlock.' },
-  { id: 'KataPUMB Spell Pack', label: 'KataPUMB', blurb: 'Ranked spell lines (Rank I to IV) for every school.' },
-  { id: 'xxOpenSpells', label: 'Open Spells', blurb: 'A handful of utility spells.' },
-];
-
 // ---------------------------------------------------------------- Armor sets
 // Set bonuses are the `_<lvl>E_<type>Set_*Pieces` spells (EGO's text where it overrides
 // them); pieces come from each set's `_SetList` FormList. Locations are where the
