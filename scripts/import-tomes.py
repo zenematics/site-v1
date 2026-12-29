@@ -6,7 +6,8 @@ every book that teaches a spell (its own "teaches" field, or a Mystical tome's `
   - its fixed spots: the cell of each placed copy, and placed chests (at most 3 copies of the chest) holding it directly,
   - whether it can only be found as random loot (a placed container or an NPC's inventory reaches it through lists),
   - the Prophecy talent that uses its spell (TALENTS below, from zenderal-patches' src/Prophecy/tools/01-build-trees.py),
-  - the spell's level (its half-cost perk's tier; "Mystical" for Mystical tomes), school and Mana cost.
+  - the spell's level (its half-cost perk's tier; "Mystical" for Mystical tomes), school and Mana cost,
+  - the Arcane Fever one cast adds and the tome's base value (shops multiply it by 3.3 - Rhetoric / 100).
 Kata's Magic Package hands out its tomes by script on a new game; the injections still live in Kata Fixes' copy of that
 script are counted as the leveled lists they target.
 
@@ -35,8 +36,9 @@ def parse_args(argv):
     """Positional: [zenderal-patches] [profile]. Preview options, for a zenderal-patches branch not yet deployed:
       --override <built.esp>   use this file instead of the installed plugin of the same name (repeatable)
       --load-before <A> <B>    load plugin A just before plugin B (a load-order change the branch needs)
-      --preview <text>         shown on the page instead of the installed-list note"""
-    pos, over, before, note, i = [], [], [], '', 0
+      --preview <text>         shown on the page instead of the installed-list note
+      --spells <spells.json>   a fresher MagicExtract than the one committed in zenderal-patches"""
+    pos, over, before, note, spells, i = [], [], [], '', '', 0
     while i < len(argv):
         a = argv[i]
         if a == '--override':
@@ -48,20 +50,23 @@ def parse_args(argv):
         elif a == '--preview':
             note = argv[i + 1]
             i += 2
+        elif a == '--spells':
+            spells = os.path.abspath(argv[i + 1])
+            i += 2
         else:
             pos.append(a)
             i += 1
-    return pos, over, before, note
+    return pos, over, before, note, spells
 
 
-ARGS, OVERRIDES, LOAD_BEFORE, PREVIEW = parse_args(sys.argv[1:])
+ARGS, OVERRIDES, LOAD_BEFORE, PREVIEW, SPELLS_ARG = parse_args(sys.argv[1:])
 PATCHES = os.path.abspath(ARGS[0] if ARGS else os.path.join(HERE, '..', '..', '..', 'zenderal-patches'))
 TOOLS = json.load(open(os.path.join(PATCHES, '.claude', 'config', 'tools.json'), encoding='utf-8-sig'))
 ROOT = TOOLS['modlistRoot']
 PROFILE = os.path.join(ROOT, 'profiles', ARGS[1] if len(ARGS) > 1 else TOOLS.get('modlistProfile', 'Ultra'))
 MODS = os.path.join(ROOT, 'mods')
 DATA = TOOLS.get('gameDataDir') or os.path.join(ROOT, 'Stock game', 'Data')
-SPELLS = os.path.join(PATCHES, 'arch-docs', 'magic', 'data', 'spells.json')
+SPELLS = SPELLS_ARG or os.path.join(PATCHES, 'arch-docs', 'magic', 'data', 'spells.json')
 KATA_SCRIPT = os.path.join(PATCHES, 'src', 'KataFixes', 'Scripts', 'source', 'kata_enderal_spellpackageaddtollists.psc')
 OUT = os.path.join(HERE, '..', 'content', 'zenderal', 'tomes.json')
 BASE = ('Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm')
@@ -88,6 +93,8 @@ MERCHANTS = {
     '_00E_Merchant_CCGaboff': ('Gabor Gaboff', "Gaboff's Premium Wares", 'Ark'),
     '_00E_Merchant_CCBlacksmithArkGuard': ('Court Blacksmith', 'Barracks', 'Ark'),
     '_SFL_Merchant_Sunwright': ('Magister Adrian Sunwright', "The Sunfire's Light", 'Sun Temple'),
+    '_TWW_Merchant_Talia': ('Talia Flamedrink', 'Alchemist & Magic', 'Sun Temple'),
+    '_THM_Merchant_Isra': ('Isra Candlewick', 'The Hollow Man', 'Undercity'),
     '_00E_Merchant_UC_Barnabas': ('Barnabas', 'Barnabas the Mechanic', 'Undercity'),
     '_00E_Merchant_FS_Wildmage_UndercityBarracks1': ('Shrouded Mage', 'Barracks', 'Undercity'),
     '_00E_Merchant_UCHehler02': ('Fence', 'The False Dog', 'Undercity'),
@@ -109,12 +116,13 @@ MERCHANTS = {
     '_00E_Merchant_Heartland_Traveller_02': ('Traveler', 'Heartland', 'On the road'),
 }
 # Vendor factions whose chest the plugin never places (it is linked at runtime): chest EditorID -> faction EditorID.
-UNPLACED_VENDOR_CHESTS = {'_SFL_Merchant_Sunwright': '_SFL_SunwrightVendorFaction'}
+UNPLACED_VENDOR_CHESTS = {'_SFL_Merchant_Sunwright': '_SFL_SunwrightVendorFaction',
+                          '_TWW_Merchant_Talia': '_TWW_TaliaVendorFaction', '_THM_Merchant_Isra': '_THM_IsraVendorFaction'}
 # Merchants whose chests only stock tomes through a general loot roll, not a spell list (Kurro left it once his hook
 # Kurro_CustomMerchandise sold tomes: Apocalypse's, then Zenderal's ZP_Kurro_Tomes).
 LUCKY = {'_00E_Merchant_Heartland_Traveller_02'}
 # What opens a merchant's locked list (a none-chance global at 100), shown with the tomes it holds back.
-UNLOCKS = {'_SFL_Merchant_Sunwright': 'after his quest'}
+UNLOCKS = {'_SFL_Merchant_Sunwright': 'after his quest', '_TWW_Merchant_Talia': 'after her quest', '_THM_Merchant_Isra': 'after her quest'}
 
 # Spells a Prophecy talent grants or uses (zenderal-patches src/Prophecy/tools/01-build-trees.py: SHADOW_GRANTS,
 # DRUID_GRANTS, the Sorcery and Rage trees). Prophecy keeps their tomes out of every list.
@@ -127,11 +135,18 @@ TALENTS = {
     'TVR_Shaman_C025_Spell_CreateTreeTotem': ('Druidic', 'Tree Totem'), 'TVR_Shaman_C075_Spell_CreateEarthTotem': ('Druidic', 'Earth Totem'),
     '_AV_PLAYER_WindBallSpawnTornado_75': ('Druidic', 'Twister'), '_K02_DiamondWallSpell': ('Sorcery', 'Frost Spires'),
     '_K02_FlareStormSpell': ('Sorcery', 'Wildfire'), '_K01_CelestialVortex': ('Sorcery', 'Gravity Well'),
-    '_K01_PsijicWaterGlobe': ('Sorcery', 'Drowning Orb'), '_SS_CelestialRays': ('Sorcery', 'Starlance'), '_SS_Stardust': ('Sorcery', 'Falling Star'),
+    '_K01_PsijicWaterGlobe': ('Sorcery', 'Drowning Orb'),
     'shvl_ShatterstepSpell': ('Sorcery', 'Blink Step'), 'shvl_TwinDecoysApprenticeSpell': ('Sorcery', 'Twin Effigies'),
     'shvl_TwinDecoysAdeptSpell': ('Sorcery', 'Twin Effigies'), 'shvl_TwinDecoysExpertSpell': ('Sorcery', 'Twin Effigies'),
     'shvl_TwinDecoysMasterSpell': ('Sorcery', 'Twin Effigies')}
 RAGE = {'Heavenfall', 'Shadow Carve', 'Dark Deluge', 'Shadowbringer', 'Bloodletter', 'Soulrender'}   # A Dark Warrior's Tale's class actions
+# Arcane Fever effects: a cast adds the effect's magnitude (EGO's perk-gated copies are weaker and exclude each other, so
+# the highest counts); the concentration ones add theirs every second.
+FEVER = {'11A4B6:Skyrim.esm', '001E51:Enderal SE - Gameplay Overhaul.esp', '0083D0:Enderal SE - Gameplay Overhaul.esp',
+         '0083D2:Enderal SE - Gameplay Overhaul.esp', '02F112:Enderal - Forgotten Stories.esm', '0083D1:Enderal SE - Gameplay Overhaul.esp'}
+FEVER_PER_SECOND = {'106EA4:Skyrim.esm', '0083D3:Enderal SE - Gameplay Overhaul.esp'}
+# Spells whose fever sits in spells their script casts when the cast ends: EditorID -> prefix of those spells' EditorIDs.
+FEVER_BY_SCRIPT = {'WB_Res_Heal5_Spell_BreathOfArkay': 'WB_Res_Heal5_Spell_BreathOfArkay_Level'}
 # Storage cells, not places a player goes: SureAI's test cell, the Phasmalist inventory cell, the showcase dungeon.
 HIDDEN_CELLS = ('[Testen]', '[PhasmalistContainerCell]', 'PresentationDungeon')
 TIERS = ('Novice', 'Apprentice', 'Adept', 'Expert', 'Master')
@@ -367,6 +382,7 @@ def scan():
                     r['value'] = struct.unpack_from('<f', v, 0)[0]
                 elif t == b'DATA' and ty == 'BOOK' and len(v) >= 16:
                     r['teaches'] = fk(struct.unpack_from('<I', v, 4)[0]) if v[0] & 4 else None
+                    r['value'] = struct.unpack_from('<I', v, 8)[0]
                 elif t == b'VMAD' and ty == 'BOOK':
                     sp = vmad_object_property(v, MYSTICAL_SCRIPT, 'spellToTeach')
                     if sp:
@@ -534,13 +550,28 @@ def main():
         for mg, mag, area, dur in (recs['SPEL'].get(sp) or {}).get('effects', []):
             m = recs['MGEF'].get(mg) or {}
             d = (m.get('desc') or '').strip()
-            if m.get('hidden') or not d or d in out:
+            if m.get('hidden') or not d or d in out or mg in FEVER or mg in FEVER_PER_SECOND:     # fever has its own field
                 continue
             d = d.replace('<mag>', num(mag)).replace('<dur>', str(dur)).replace('<area>', str(area))
             d = re.sub(r'<Global=([^>]+)>', lambda g: num(globals_[g.group(1)]) if globals_.get(g.group(1)) is not None else '', d)
             out.append(re.sub(r'<([^<>]*)>', r'\1', d))
         # A few spells keep their text on the spell itself (Mark, Return, some Mystical spells).
         return ' '.join(out) or ((recs['SPEL'].get(sp) or {}).get('desc') or '').strip()
+
+    def fever(sp):
+        """[amount, kind]: kind '' per cast, 's' per second, 'max' for the most a scripted release can add; None if free."""
+        rec = recs['SPEL'].get(sp) or {}
+        for ids, kind in ((FEVER, ''), (FEVER_PER_SECOND, 's')):
+            mags = [e[1] for e in rec.get('effects', []) if e[0] in ids]
+            if mags and max(mags) > 0:
+                return [round(max(mags), 2), kind]
+        prefix = FEVER_BY_SCRIPT.get(rec.get('edid'))
+        if prefix:
+            mags = [e[1] for r in recs['SPEL'].values() if (r.get('edid') or '').startswith(prefix)
+                    for e in r.get('effects', []) if e[0] in FEVER]
+            assert mags, f'{rec["edid"]}: no fever in its release spells'
+            return [round(max(mags), 2), 'max']
+        return None
 
     rows, used_chests = [], collections.Counter()
     for bk, (sp, mystical) in books.items():
@@ -575,7 +606,7 @@ def main():
         status = ('sold' if vendors else 'placed' if places else 'loot' if loot else 'talent' if talent else 'none')
         used_chests.update(vendors)
         rows.append({'spell': sp, 'n': name, 'lv': level, 'p': source, 's': school,
-                     'c': cost, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later), 'va': sure, 'en': carriers,
+                     'c': cost, 'f': fever(sp), 'val': recs['BOOK'][bk].get('value') if vendors else None, 'd': describe(sp), 'st': status, 'v': sorted(vendors), 'q': sorted(later), 'va': sure, 'en': carriers,
                      'at': sorted(places),
                      'loot': loot, 'tal': list(talent) if talent else None,
                      'retired': bool(re.search('unused', s['editorId'], re.I))})
@@ -594,6 +625,7 @@ def main():
         m['v'] = sorted(set(m['v']) | set(r['v']))
         m['at'] = sorted(set(m['at']) | set(r['at']))
         m['loot'] = m['loot'] or r['loot']
+        m['val'] = min((x for x in (m['val'], r['val']) if x is not None), default=None)
         m['en'] = sorted(set(m['en']) | set(r['en']))
         m['st'] = min(m['st'], r['st'], key=rank.index)
     rows = list(merged.values())

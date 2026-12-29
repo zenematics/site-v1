@@ -16,6 +16,11 @@ const STATUS = {
 // Unobtainable tomes (nothing in the list hands them out) are not shown anywhere on the page.
 const STATUS_ORDER = Object.keys(STATUS).filter((s) => s !== 'none');
 const levelRank = (lv) => (lv ? SPELL_TIERS.indexOf(lv) : SPELL_TIERS.length);
+// Shops sell a tome at its base value x (3.3 - Rhetoric / 100); shown at Rhetoric 50, before perks and traits.
+const price = (t) => (t.val ? Math.round(t.val * 2.8) : null);
+const pennies = (n) => n.toLocaleString('en-US');
+// t.f: [amount, kind], what one cast adds to Arcane Fever ('' per cast, 's' per second held, 'max' at most, on release).
+const feverText = ({ f }) => (f ? `${f[1] === 'max' ? 'up to ' : ''}${f[0]}%${f[1] === 's' ? '/s' : ''}` : '');
 const where = (v) => (v.place === v.town ? v.town : `${v.place}, ${v.town}`);
 
 function Level({ lv }) {
@@ -128,6 +133,7 @@ function SpellLine({ l, vendors }) {
   const sources = [...new Set(ranks.map((r) => r.p))];
   const costs = ranks.map((r) => r.c).filter((c) => c != null);
   const mana = costs.length ? (Math.min(...costs) === Math.max(...costs) ? `${costs[0]}` : `${Math.min(...costs)}–${Math.max(...costs)}`) : '';
+  const fevers = [...new Set(ranks.map(feverText))];
   const lead = ranks[0].d;
   return (
     <details className="g-line">
@@ -138,6 +144,7 @@ function SpellLine({ l, vendors }) {
             {ranks.length > 1 ? `${ranks.length} ranks · ` : ''}
             {levels.length > 1 ? `${levels[0]} to ${levels[levels.length - 1]}` : levels[0] || ''}
             {mana ? ` · ${mana} Mana` : ''}
+            {fevers.length === 1 && fevers[0] ? ` · ${fevers[0]} Arcane Fever` : ''}
             {' · '}
             {sources.join(', ')}
           </span>
@@ -167,6 +174,18 @@ function SpellLine({ l, vendors }) {
                   {r.c ?? ''}
                   {r.c != null && <span className="g-rank__unit"> Mana</span>}
                 </span>
+                {r.f && (
+                  <span className="spells__num g-rank__fever">
+                    {feverText(r)}
+                    <span className="g-rank__unit"> Fever</span>
+                  </span>
+                )}
+                {price(r) && (
+                  <span className="spells__num g-rank__mana">
+                    {pennies(price(r))}
+                    <span className="g-rank__unit"> pennies</span>
+                  </span>
+                )}
                 <span className={`g-status g-status--${r.st}`}>{STATUS[r.st].label}</span>
               </span>
             </li>
@@ -255,7 +274,7 @@ function DisciplinePage({ data, d }) {
         {data.preview
           ? `${data.preview} (${data.generated}).`
           : `Read from the list's installed plugins (${data.profile} profile, ${data.generated}).`}{' '}
-        A spell&apos;s discipline is that of its strongest effect.
+        A spell&apos;s discipline is that of its strongest effect. Prices are at Rhetoric 50, before perks and traits.
       </p>
     </div>
   );
@@ -360,6 +379,7 @@ export default function Magic({ sub }) {
   const [merchant, setMerchant] = useState('');
   const [only, setOnly] = useState(false);
   const [stock, setStock] = useState('');
+  const [fever, setFever] = useState('');
   const [place, setPlace] = useState('');
   const browser = useRef(null);
 
@@ -393,15 +413,17 @@ export default function Magic({ sub }) {
           (!school || t.s === school) &&
           (m === null || (t.v.includes(m) && (!only || t.v.length === 1))) &&
           (!stock || stockKind(t, m) === stock) &&
+          (!fever || Boolean(t.f) === (fever === 'yes')) &&
           (!place || t.at.includes(place)),
       )
       .sort((a, b) => levelRank(a.lv) - levelRank(b.lv) || a.n.localeCompare(b.n));
-  }, [data, query, level, status, source, school, m, only, stock, place]);
+  }, [data, query, level, status, source, school, m, only, stock, fever, place]);
 
   const showMerchant = (id) => {
     setMerchant(String(id));
     setOnly(false);
     setStock('');
+    setFever('');
     setQ('');
     setLevel('');
     setStatus('');
@@ -420,6 +442,11 @@ export default function Magic({ sub }) {
   if (disc) return <DisciplinePage data={data} d={disc} />;
 
   const total = data.tomes.length;
+  const tierPrice = (lv) => {
+    const p = data.tomes.filter((t) => t.lv === lv && t.val).map(price);
+    return pennies(Math.round(p.reduce((a, b) => a + b, 0) / p.length / 50) * 50);
+  };
+  const triumvirateHeld = !data.tomes.some((t) => t.p === 'Triumvirate' && t.st === 'sold');
   const count = (key) => (val) => data.tomes.filter((t) => t[key] === val).length;
   const shownVendors = data.vendors.filter((v) => !town || v.town === town);
 
@@ -449,6 +476,26 @@ export default function Magic({ sub }) {
             One marked <strong>by chance</strong> comes from a list several merchants share, which rolls a handful of
             tomes each restock, so it may not be there on a given visit.
           </li>
+          <li>
+            <strong>Master tomes</strong> have one seller per discipline. Magister Sunwright (Light Magic), Talia
+            Flamedrink (Elementalism) and Isra Candlewick (Entropy) only sell theirs once you&apos;ve finished their
+            quest; Gabrielle Emberlord sells Mentalism and Sister Envy Psionics.
+          </li>
+          <li>
+            Tomes get expensive with level: at Rhetoric 50 an Adept tome averages {tierPrice('Adept')} pennies, an Expert
+            one {tierPrice('Expert')} and a Master one {tierPrice('Master')}.
+          </li>
+          <li>
+            <strong>Arcane Fever:</strong> healing spells and lasting buffs, such as Divine Shield or Blessing of Life,
+            raise it with every cast, the same at every rank. Penalties start at 40% and 100% kills you. It doesn&apos;t
+            wear off by itself; ambrosia brings it down.
+          </li>
+          {triumvirateHeld && (
+            <li>
+              No merchant sells <strong>Triumvirate</strong> tomes for now: some of its spells are becoming Prophecy
+              talents, and the rest go back on sale after that.
+            </li>
+          )}
           <li>
             Spells a <strong>Prophecy talent</strong> grants have no tome you can buy or find: you learn them from the
             talent.
@@ -536,6 +583,11 @@ export default function Magic({ sub }) {
             <option value="always">Always{m !== null ? ' (this merchant)' : ''}</option>
             <option value="chance">Only by chance{m !== null ? ' (this merchant)' : ''}</option>
           </Select>
+          <Select id="tome-fever" label="Arcane Fever" value={fever} onChange={setFever}>
+            <option value="">Any</option>
+            <option value="yes">Raises it</option>
+            <option value="no">Doesn&apos;t raise it</option>
+          </Select>
           <Select id="tome-place" label="Found at" value={place} onChange={setPlace}>
             <option value="">Anywhere</option>
             {places.map(([p, n]) => (
@@ -564,6 +616,8 @@ export default function Magic({ sub }) {
                   <th>Level</th>
                   <th>School</th>
                   <th className="spells__num">Mana</th>
+                  <th className="spells__num">Fever</th>
+                  <th className="spells__num">Price</th>
                   <th>How to get it</th>
                 </tr>
               </thead>
@@ -584,6 +638,8 @@ export default function Magic({ sub }) {
                       </td>
                       <td>{t.s || '–'}</td>
                       <td className="spells__num">{t.c ?? ''}</td>
+                      <td className="spells__num g-tomes__fever">{feverText(t)}</td>
+                      <td className="spells__num">{price(t) ? pennies(price(t)) : ''}</td>
                       <td>
                         <span className={`g-status g-status--${t.st}`}>{STATUS[t.st].label}</span>
                       </td>
@@ -598,7 +654,7 @@ export default function Magic({ sub }) {
           {data.preview
             ? `${data.preview} (${data.generated}).`
             : `Read from the list's installed plugins (${data.profile} profile, ${data.generated}).`}{' '}
-          A merchant here can stock the tome; a fixed spot is a tome lying in that place or in a chest there.
+          Prices are in pennies at Rhetoric 50, before perks and traits. A merchant here can stock the tome; a fixed spot is a tome lying in that place or in a chest there.
         </p>
       </section>
     </div>

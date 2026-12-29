@@ -5560,8 +5560,13 @@ html {
   gap: 2px;
   white-space: nowrap;
 }
-.g-rank__mana {
+.g-rank__mana,
+.g-rank__fever {
   text-align: right;
+}
+.g-rank__fever,
+.g-tomes .g-tomes__fever {
+  color: #c9ab76;
 }
 @media (max-width: 640px) {
   .g-rank {
@@ -5569,10 +5574,11 @@ html {
     row-gap: 4px;
   }
   .g-rank__side {
-    flex-direction: row;
+    grid-column: 1 / -1;
+    order: 6;
+    flex-flow: row wrap;
     align-items: baseline;
-    justify-content: flex-end;
-    gap: 12px;
+    gap: 2px 14px;
   }
   .g-rank__name {
     grid-column: 1 / -1;
