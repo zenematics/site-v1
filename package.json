@@ -11,6 +11,7 @@
     "import:perks": "node scripts/import-perks.mjs",
     "import:prophecy": "node scripts/import-prophecy.mjs",
     "gen:guide": "node scripts/gen-guide-pages.mjs",
+    "import:tomes": "py -3 scripts/import-tomes.py",
     "import:ships": "node scripts/import-ships.mjs",
     "import:shops": "node scripts/import-shops.mjs",
     "import:systems": "node scripts/import-systems.mjs"

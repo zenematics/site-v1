@@ -4,15 +4,15 @@
 // vite.config.js picks up every folder under zenderal/guide/ as a page.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { SECTIONS } from '../src/zenderal/guide/sections.js';
+import { MAGIC_DISCIPLINES, SECTIONS } from '../src/zenderal/guide/sections.js';
 
 const ROOT = resolve(import.meta.dirname, '../zenderal/guide');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const page = ({ id, title, subtitle, desc }) => {
+const page = ({ id, title, subtitle, desc, sub }) => {
   const t = esc(`${title}${subtitle ? `: ${subtitle}` : ''} — Zenderal Guide`);
   const d = esc(desc);
-  const url = `https://zenematics.com/zenderal/guide/${id}/`;
+  const url = `https://zenematics.com/zenderal/guide/${id}/${sub ? `${sub}/` : ''}`;
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -38,7 +38,7 @@ const page = ({ id, title, subtitle, desc }) => {
     <link rel="stylesheet" href="https://use.typekit.net/%VITE_TYPEKIT_ID%.css" />
   </head>
   <body>
-    <div id="root" data-section="${id}"></div>
+    <div id="root" data-section="${id}"${sub ? ` data-sub="${sub}"` : ''}></div>
     <script type="module" src="/src/zenderal-guide.jsx"></script>
   </body>
 </html>
@@ -55,4 +55,14 @@ for (const s of SECTIONS) {
   mkdirSync(resolve(ROOT, s.id), { recursive: true });
   writeFileSync(resolve(ROOT, s.id, 'index.html'), page(s));
 }
-console.log(`Wrote ${SECTIONS.length} guide pages.`);
+// The Magic section's discipline pages, one folder each under zenderal/guide/magic/.
+const MAGIC = resolve(ROOT, 'magic');
+const subs = new Set(MAGIC_DISCIPLINES.map((d) => d.id));
+for (const d of readdirSync(MAGIC, { withFileTypes: true })) {
+  if (d.isDirectory() && !subs.has(d.name)) rmSync(resolve(MAGIC, d.name), { recursive: true });
+}
+for (const m of MAGIC_DISCIPLINES) {
+  mkdirSync(resolve(MAGIC, m.id), { recursive: true });
+  writeFileSync(resolve(MAGIC, m.id, 'index.html'), page({ id: 'magic', sub: m.id, title: `${m.title} Spells`, desc: m.desc }));
+}
+console.log(`Wrote ${SECTIONS.length} guide pages and ${MAGIC_DISCIPLINES.length} discipline pages.`);

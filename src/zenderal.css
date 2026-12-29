@@ -2128,6 +2128,24 @@ html {
   text-transform: uppercase;
   color: #c9c5bd;
 }
+/* What the spells cost and who sells the best of them, once every pack has joined (--t, the run's progress). */
+.zmagic__note,
+.zmagic__link {
+  opacity: clamp(0, (var(--t, 1) - 0.76) / 0.1, 1);
+}
+.zmagic__note {
+  max-width: 560px;
+  margin: 16px 0 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #c2beb6;
+}
+.zmagic__link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #c9ab76;
+}
 @media (prefers-reduced-motion: no-preference) {
   /* The run is content, not padding: a sticky box can't move into its parent's padding. */
   /* A screen under the combat section's last swing, the packs, then two screens for the shot (UNDER and SHOT in
@@ -2159,12 +2177,20 @@ html {
   .zmagic__sub {
     font-size: 16px;
   }
+  .zmagic__note {
+    font-size: 14px;
+  }
   .zmagic__step {
     padding: 6px 9px;
   }
   .zmagic__step-label {
     font-size: 10px;
     letter-spacing: 0.14em;
+  }
+}
+@media (max-width: 860px) and (max-height: 760px) {
+  .zmagic__name {
+    display: none;
   }
 }
 
@@ -4580,6 +4606,144 @@ html {
   gap: 12px;
   font-size: 13px;
 }
+/* Magic: a merchant card's stock by source, then its total and the jump to its tomes. */
+.g-stock__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #c9c5bd;
+}
+.g-vendor__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+}
+.g-tomes-browser {
+  scroll-margin-top: 100px;
+}
+.g-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.spells__select {
+  width: 100%;
+  padding: 11px 12px;
+  background: #0d0e11;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 300;
+  color: #ece9e2;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.spells__select:hover,
+.spells__select:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.g-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  font-size: 14px;
+  color: #ece9e2;
+  cursor: pointer;
+}
+.g-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #c9ab76;
+}
+.g-check.is-off {
+  color: #6f6a62;
+  cursor: default;
+}
+.g-tomes td:nth-child(n + 2) {
+  padding-top: 14px;
+}
+.g-tomes th {
+  padding: 10px 16px 10px 0;
+  white-space: nowrap;
+}
+/* Spell levels: neutral for the low tiers, cold blue for Adept, muted gold from Expert, solid for the top two. */
+.g-lv {
+  display: inline-block;
+  min-width: 86px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.g-lv--novice {
+  color: #9b968d;
+}
+.g-lv--apprentice {
+  color: #ece9e2;
+}
+.g-lv--adept {
+  color: #7fa7c9;
+}
+.g-lv--expert {
+  color: #c9ab76;
+}
+.g-lv.g-lv--master {
+  color: #07080a;
+  background: #c9ab76;
+  border-color: #c9ab76;
+}
+.g-lv.g-lv--mystical {
+  color: #07080a;
+  background: #7fa7c9;
+  border-color: #7fa7c9;
+}
+/* The level chips carry a swatch of the same colour before the name. */
+.g-lv-dot::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border: 1px solid currentColor;
+  vertical-align: 1px;
+}
+.g-lv-dot.g-lv--master::before {
+  background: #c9ab76;
+  border-color: #c9ab76;
+}
+.g-lv-dot.g-lv--mystical::before {
+  background: #7fa7c9;
+  border-color: #7fa7c9;
+}
+.chip.is-on .g-lv-dot {
+  color: #07080a;
+}
+.g-status {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #9b968d;
+}
+.g-status--sold {
+  color: #ece9e2;
+}
+.g-status--placed {
+  color: #c9ab76;
+}
+.g-status--talent {
+  color: #7fa7c9;
+}
+.g-status--none {
+  color: #6f6a62;
+}
 .g-set__bonuses {
   margin: 0;
   padding: 0;
@@ -6989,4 +7153,186 @@ html {
     height: 56vw;
     min-height: 260px;
   }
+}
+
+/* Magic: the five discipline cards above the merchants, and a discipline page's spell lines. */
+.g-disc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+.g-disc {
+  text-decoration: none;
+}
+.g-disc .zcard__title {
+  font-size: 19px;
+}
+.g-disc .zcard__text {
+  font-size: 14px;
+  flex: 1;
+}
+.g-disc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.g-lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.g-line {
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+.g-line__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 12px;
+}
+.g-line__title {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: #ece9e2;
+}
+.g-ranks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-rank {
+  display: grid;
+  grid-template-columns: 2em 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.g-rank:first-child {
+  border-top: 0;
+}
+.g-rank__num {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #c9ab76;
+}
+.g-rank__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #ece9e2;
+}
+.g-rank__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  white-space: nowrap;
+}
+.g-rank__mana,
+.g-rank__fever {
+  text-align: right;
+}
+.g-rank__fever,
+.g-tomes .g-tomes__fever {
+  color: #c9ab76;
+}
+@media (max-width: 640px) {
+  .g-rank {
+    grid-template-columns: 2em auto 1fr;
+    row-gap: 4px;
+  }
+  .g-rank__side {
+    grid-column: 1 / -1;
+    order: 6;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+  }
+  .g-rank__name {
+    grid-column: 1 / -1;
+    order: 5;
+  }
+}
+
+/* A discipline page's spell is a dropdown: name and description, then its ranks. */
+.g-line {
+  padding: 0;
+}
+.g-line__sum {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 48px 16px 20px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.g-line__sum::-webkit-details-marker {
+  display: none;
+}
+.g-line__sum::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid #c9ab76;
+  border-bottom: 1px solid #c9ab76;
+  rotate: 45deg;
+  transition: rotate 0.2s ease;
+}
+.g-line[open] > .g-line__sum::after {
+  rotate: 225deg;
+  top: 28px;
+}
+.g-line__sum:hover .g-line__title,
+.g-line__sum:focus-visible .g-line__title {
+  color: #c9ab76;
+}
+.g-line__sum:focus-visible {
+  outline: 1px solid #c9ab76;
+  outline-offset: -1px;
+}
+.g-line .g-line__head {
+  margin-bottom: 0;
+}
+.g-line__desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #b3afa7;
+  text-wrap: pretty;
+}
+.g-line__more {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+.g-line[open] .g-line__more {
+  display: none;
+}
+.g-line .g-ranks {
+  padding: 0 20px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.g-rank__desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #b3afa7;
+}
+.g-rank__unit {
+  font-size: 11px;
+  color: #6f6a62;
 }

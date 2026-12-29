@@ -9,6 +9,6 @@ import './zenderal.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ZenderalGuide section={document.getElementById('root').dataset.section} />
+    <ZenderalGuide section={document.getElementById('root').dataset.section} sub={document.getElementById('root').dataset.sub} />
   </StrictMode>
 );

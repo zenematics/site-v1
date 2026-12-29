@@ -1,17 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
-import { SPELL_SOURCES } from './guide/data.js';
 
 // The overview's expanded-magic section. A pinned "grimoire": the spell count starts at the base game's and climbs as
 // each spell pack lights up and its spells' names fade in around it. It ends on a shot: a bullet hole cracks the middle
 // and widens to show the firearms section, pinned under it.
 
-// Loaded on mount, in its own chunk, so the rest of the page doesn't wait for it (the Magic guide loads it the same way).
-const loadSpells = () => import('../../content/zenderal/spells.json').then((m) => m.default);
+// The Magic guide's spells (tomes.json), so both show the same total: every spell a player can get, from a tome or a
+// Prophecy talent. Loaded on mount, in its own chunk, so the rest of the page doesn't wait for it.
+const loadSpells = () =>
+  import('../../content/zenderal/tomes.json').then((m) =>
+    m.default.tomes.filter((t) => t.st !== 'none').map((t) => ({ name: t.n, school: t.s, source: packOf(t.p) })),
+  );
+const GUIDE = `${import.meta.env.BASE_URL}zenderal/guide/magic/`;
 
 const BACKDROP = `${import.meta.env.BASE_URL}uploads/zenderal/screenshots/backgrounds/mage.webp`;
 // Base Enderal and EGO count as the starting point; the packs light up in this order.
 const BASE = ['Enderal', 'EGO'];
-const PACKS = ['KataPUMB Spell Pack', 'Apocalypse', 'Triumvirate', 'xxOpenSpells'];
+const PACKS = ['KataPUMB', 'Apocalypse', 'Triumvirate', 'More packs'];
+// Kata's two packs count as one, and the small ones (Kittytails, Shatterveil, Ondusi's Key...) together.
+function packOf(p) {
+  if (p.startsWith('Kata ')) return 'KataPUMB';
+  return BASE.includes(p) || PACKS.includes(p) ? p : 'More packs';
+}
 // Screens at the start of the run spent pinned under the combat section as its last swing cuts it away (EXIT in Sword.jsx).
 const UNDER = 1;
 // Screens at the end of the run for the shot: a bullet hole cracks the middle and widens to show firearms, pinned under
@@ -25,7 +34,6 @@ const SCHOOLS = [
   { id: 'Psionics', color: '#7fa7c9' },
 ];
 const colorOf = (school) => SCHOOLS.find((s) => s.id === school)?.color ?? '#c9c5bd';
-const label = (id) => SPELL_SOURCES.find((s) => s.id === id)?.label ?? id;
 
 // A seeded random, so the names land in the same places on every visit.
 function rng(seed) {
@@ -70,9 +78,9 @@ const CRACKS = Array.from({ length: 11 }, (_, i) => {
   }
   return pts.map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' ');
 });
-// The counter and the pack steps, at desktop size and on phones.
-const CENTER = { x0: 0.25, x1: 0.75, y0: 0.3, y1: 0.75 };
-const PHONE_MID = { x0: 0, x1: 1, y0: 0.27, y1: 0.78 };
+// The counter, pack steps, note and link, at desktop size and on phones. Phones too short for names round it hide them (zenderal.css).
+const CENTER = { x0: 0.25, x1: 0.75, y0: 0.18, y1: 0.89 };
+const PHONE_MID = { x0: 0, x1: 1, y0: 0.27, y1: 0.79 };
 
 // About one name in ten per source, placed clear of the counter in the middle and of each other on a desktop-sized
 // pin. Positions are fractions of the pin; names near the sides run inwards from their spot so they stay on screen.
@@ -122,7 +130,7 @@ export default function Grimoire() {
   const count = (ids) => (spells ? spells.filter((s) => ids.includes(s.source)).length : 0);
   const names = useMemo(() => (spells ? scatter(spells) : []), [spells]);
   const steps = useMemo(
-    () => [{ id: 'base', ids: BASE, label: 'Enderal & EGO' }, ...PACKS.map((id) => ({ id, ids: [id], label: label(id) }))],
+    () => [{ id: 'base', ids: BASE, label: 'Enderal & EGO' }, ...PACKS.map((id) => ({ id, ids: [id], label: id }))],
     [],
   );
 
@@ -243,7 +251,7 @@ export default function Grimoire() {
           <div className="zmagic__center">
             <span className="docs__label">Expanded magic</span>
             <span className="zmagic__count">{spells ? count(BASE) : ''}</span>
-            <p className="zmagic__sub">spells to learn from tomes, across five schools</p>
+            <p className="zmagic__sub">spells to learn, across five schools</p>
             <ul className="zmagic__steps">
               {steps.map((s) => (
                 <li key={s.id} data-pack={s.id === 'base' ? undefined : s.id} className={`zmagic__step${s.id === 'base' ? ' is-base' : ''}`}>
@@ -252,6 +260,13 @@ export default function Grimoire() {
                 </li>
               ))}
             </ul>
+            <p className="zmagic__note">
+              Every school has one master merchant, and three of them only sell their strongest tomes after a quest of
+              their own. Healing and lasting buffs raise your Arcane Fever, so power has its price.
+            </p>
+            <a className="zmagic__link" href={GUIDE}>
+              Find every spell →
+            </a>
           </div>
           {/* The shot that ends the section: its flash, the cracks and the hole's burning rim (placed by the run). */}
           <svg className="zmagic__shot" aria-hidden="true">
