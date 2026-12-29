@@ -62,7 +62,8 @@ export function ZenLinks({ page, hero = false, className = '', ...rest }) {
 // `dock`: a selector for a row of the same links on the page (the overview hero's). The nav's
 // own links stay hidden until the nav's background comes in (on the first scroll), then fly up
 // out of it into place (and back down into it when you scroll back up).
-export default function Nav({ blend = false, intro = false, zenderal = null, dock = null }) {
+// `children`: a page's own links, on the right (the Star Citizen page's section links).
+export default function Nav({ blend = false, intro = false, zenderal = null, dock = null, children = null }) {
   const [scrolled, setScrolled] = useState(false);
   const [docked, setDocked] = useState(false);
   // The nav's links are hidden: docking, and not yet back from undocking.
@@ -176,6 +177,7 @@ export default function Nav({ blend = false, intro = false, zenderal = null, doc
         </a>
       )}
       {zenderal && <ZenLinks ref={links} page={zenderal} className={away ? 'is-away' : ''} inert={away ? true : undefined} />}
+      {children}
     </nav>
   );
 }

@@ -10,6 +10,7 @@ const pageUrl = (id) => `${GUIDE_URL}${id}/`;
 
 // Loaded per page, so the overview and each section only fetch their own code and data.
 const BODY = {
+  basics: lazy(() => import('../zenderal/guide/Basics.jsx')),
   races: lazy(() => import('../zenderal/guide/Races.jsx')),
   affinities: lazy(() => import('../zenderal/guide/Affinities.jsx')),
   books: lazy(() => import('../zenderal/guide/Books.jsx')),
@@ -20,8 +21,10 @@ const BODY = {
   firearms: lazy(() => import('../zenderal/guide/Firearms.jsx')),
   magic: lazy(() => import('../zenderal/guide/Magic.jsx')),
   'armor-sets': lazy(() => import('../zenderal/guide/ArmorSets.jsx')),
+  uniques: lazy(() => import('../zenderal/guide/Uniques.jsx')),
   keybindings: lazy(() => import('../zenderal/guide/Keybinds.jsx')),
   controller: lazy(() => import('../zenderal/guide/Controller.jsx')),
+  together: lazy(() => import('../zenderal/guide/Together.jsx')),
 };
 
 // The guide used hash routes (#<section-id>) before each section got its own page.

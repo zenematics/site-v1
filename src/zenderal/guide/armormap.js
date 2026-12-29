@@ -567,5 +567,485 @@ export const ARMOR_MAP = {
     0.3659
    ]
   ]
+ },
+ "Plate Helm of the Lightborn Penitent": {
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
+   [
+    0.7899,
+    0.5248
+   ]
+  ]
+ },
+ "Plate Cuirass of the Lightborn Penitent": {
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
+   [
+    0.7899,
+    0.5248
+   ]
+  ]
+ },
+ "Gauntlets of the Lightborn Penitent": {
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
+   [
+    0.7899,
+    0.5248
+   ]
+  ]
+ },
+ "Sabatons of the Lightborn Penitent": {
+  "Dropped by the Archivist in the Destroyed Abbey, Basement": [
+   [
+    0.7899,
+    0.5248
+   ]
+  ]
+ },
+ "Helm of the Lightborn Penitent": {
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
+   [
+    0.7964,
+    0.7053
+   ]
+  ]
+ },
+ "Gambeson of the Lightborn Penitent": {
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
+   [
+    0.7964,
+    0.7053
+   ]
+  ]
+ },
+ "Gloves of the Lightborn Penitent": {
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
+   [
+    0.7964,
+    0.7053
+   ]
+  ]
+ },
+ "Boots of the Lightborn Penitent": {
+  "Dropped by Sister Celea (a bounty) in Duneville's Crypt": [
+   [
+    0.7964,
+    0.7053
+   ]
+  ]
+ },
+ "Helm of the Banner-Bearer": {
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
+   [
+    0.3297,
+    0.314
+   ]
+  ]
+ },
+ "Harness of the Banner-Bearer": {
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
+   [
+    0.3297,
+    0.314
+   ]
+  ]
+ },
+ "Gauntlets of the Banner-Bearer": {
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
+   [
+    0.3297,
+    0.314
+   ]
+  ]
+ },
+ "Sabatons of the Banner-Bearer": {
+  "Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass": [
+   [
+    0.3297,
+    0.314
+   ]
+  ]
+ },
+ "Horned Helm of the Bloodsworn": {
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Cuirass of the Bloodsworn": {
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Gauntlets of the Bloodsworn": {
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Greaves of the Bloodsworn": {
+  "Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Ram Helm of the Bloodsworn": {
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
+   [
+    0.7055,
+    0.7139
+   ]
+  ]
+ },
+ "Coat of the Bloodsworn": {
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
+   [
+    0.7055,
+    0.7139
+   ]
+  ]
+ },
+ "Bracers of the Bloodsworn": {
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
+   [
+    0.7055,
+    0.7139
+   ]
+  ]
+ },
+ "Boots of the Bloodsworn": {
+  "Dropped by the Manhunter (a bounty) out in south-east Vyn": [
+   [
+    0.7055,
+    0.7139
+   ]
+  ]
+ },
+ "Hat of the Powder Duelist": {
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Coat of the Powder Duelist": {
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Gloves of the Powder Duelist": {
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Boots of the Powder Duelist": {
+  "Dropped by Malgor in the Powder Mines, Sulfur Stillhouse": [
+   [
+    0.7519,
+    0.5975
+   ]
+  ]
+ },
+ "Hood of the Starseer Ranger": {
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
+   [
+    0.7065,
+    0.3801
+   ]
+  ]
+ },
+ "Tunic of the Starseer Ranger": {
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
+   [
+    0.7065,
+    0.3801
+   ]
+  ]
+ },
+ "Gauntlet of the Starseer Ranger": {
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
+   [
+    0.7065,
+    0.3801
+   ]
+  ]
+ },
+ "Boots of the Starseer Ranger": {
+  "Dropped by Poldir (a bounty) in Hermit Cave": [
+   [
+    0.7065,
+    0.3801
+   ]
+  ]
+ },
+ "Antlered Helm of the Grovewarden": {
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
+   [
+    0.6762,
+    0.4868
+   ]
+  ]
+ },
+ "Bark Cuirass of the Grovewarden": {
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
+   [
+    0.6762,
+    0.4868
+   ]
+  ]
+ },
+ "Gloves of the Grovewarden": {
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
+   [
+    0.6762,
+    0.4868
+   ]
+  ]
+ },
+ "Boots of the Grovewarden": {
+  "Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave": [
+   [
+    0.6762,
+    0.4868
+   ]
+  ]
+ },
+ "Hood of the Veilwalker": {
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
+   [
+    0.7149,
+    0.4498
+   ]
+  ]
+ },
+ "Leathers of the Veilwalker": {
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
+   [
+    0.7149,
+    0.4498
+   ]
+  ]
+ },
+ "Gloves of the Veilwalker": {
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
+   [
+    0.7149,
+    0.4498
+   ]
+  ]
+ },
+ "Boots of the Veilwalker": {
+  "Dropped by Urtas in Thalgard, Myrad Hall": [
+   [
+    0.7149,
+    0.4498
+   ]
+  ]
+ },
+ "Tunic of the Dust Pit Brawler": {
+  "Dropped by Mogar Bitterstone in Kynea Grotto": [
+   [
+    0.6894,
+    0.6537
+   ]
+  ]
+ },
+ "Wraps of the Dust Pit Brawler": {
+  "Dropped by Mogar Bitterstone in Kynea Grotto": [
+   [
+    0.6894,
+    0.6537
+   ]
+  ]
+ },
+ "Boots of the Dust Pit Brawler": {
+  "Dropped by Mogar Bitterstone in Kynea Grotto": [
+   [
+    0.6894,
+    0.6537
+   ]
+  ]
+ },
+ "Hooded Scarf of the Eclipse": {
+  "Dropped by Bordam on Vyn's north-west coast": [
+   [
+    0.1769,
+    0.2801
+   ]
+  ]
+ },
+ "Garb of the Eclipse": {
+  "Dropped by Bordam on Vyn's north-west coast": [
+   [
+    0.1769,
+    0.2801
+   ]
+  ]
+ },
+ "Gloves of the Eclipse": {
+  "Dropped by Bordam on Vyn's north-west coast": [
+   [
+    0.1769,
+    0.2801
+   ]
+  ]
+ },
+ "Boots of the Eclipse": {
+  "Dropped by Bordam on Vyn's north-west coast": [
+   [
+    0.1769,
+    0.2801
+   ]
+  ]
+ },
+ "Visor of the Starling Tinker": {
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
+   [
+    0.1686,
+    0.4235
+   ]
+  ]
+ },
+ "Rig of the Starling Tinker": {
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
+   [
+    0.1686,
+    0.4235
+   ]
+  ]
+ },
+ "Gauntlets of the Starling Tinker": {
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
+   [
+    0.1686,
+    0.4235
+   ]
+  ]
+ },
+ "Boots of the Starling Tinker": {
+  "Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall": [
+   [
+    0.1686,
+    0.4235
+   ]
+  ]
+ },
+ "Crowned Hood of the Deathbinder": {
+  "Dropped by the Experimenter in Fortress Rockwatch": [
+   [
+    0.3986,
+    0.3055
+   ]
+  ]
+ },
+ "Robes of the Deathbinder": {
+  "Dropped by the Experimenter in Fortress Rockwatch": [
+   [
+    0.3986,
+    0.3055
+   ]
+  ]
+ },
+ "Gloves of the Deathbinder": {
+  "Dropped by the Experimenter in Fortress Rockwatch": [
+   [
+    0.3986,
+    0.3055
+   ]
+  ]
+ },
+ "Boots of the Deathbinder": {
+  "Dropped by the Experimenter in Fortress Rockwatch": [
+   [
+    0.3986,
+    0.3055
+   ]
+  ]
+ },
+ "Helm of the Vanguard": {
+  "Dropped by the Colossus on a north-west summit": [
+   [
+    0.2652,
+    0.2352
+   ]
+  ]
+ },
+ "Fluted Plate of the Vanguard": {
+  "Dropped by the Colossus on a north-west summit": [
+   [
+    0.2652,
+    0.2352
+   ]
+  ]
+ },
+ "Gauntlets of the Vanguard": {
+  "Dropped by the Colossus on a north-west summit": [
+   [
+    0.2652,
+    0.2352
+   ]
+  ]
+ },
+ "Sabatons of the Vanguard": {
+  "Dropped by the Colossus on a north-west summit": [
+   [
+    0.2652,
+    0.2352
+   ]
+  ]
+ },
+ "Pathless Hand Hood": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Armor": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Gloves": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Boots": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
+ },
+ "Pathless Hand Gear": {
+  "Sold by Odo at The Honest Penny, Undercity": [
+   [
+    0.5802,
+    0.5448
+   ]
+  ]
  }
 };

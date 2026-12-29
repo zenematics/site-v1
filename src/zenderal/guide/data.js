@@ -384,6 +384,175 @@ export const ARMOR_SETS = [
       { name: "Inodan's Wings", where: ['Crafted: blueprint + Handicraft 75'] },
     ],
   },
+  // Zenderal's own sets: one per Prophecy tree (its third tier strengthens that tree's talents), the Vanguard, and
+  // the Set of the First and the Pathless Hand from the Necromancers and Pathless Hand quests.
+  {
+    name: 'Lightborn Penitent', type: 'Heavy', alt: 'Light', tree: 'Faith', zenderal: true,
+    note: 'Comes as heavy plate or a light gambeson. Pieces of either count toward the set, so they can be mixed.',
+    bonuses: ['Magic resistance +10%.', 'Light Magic +15%.', 'Smite strikes twice as often, and Consecrate Dead heals 50% more.'],
+    extras: ['Cloak (with the light pieces)', 'the Knight of the Path Shield (with the heavy pieces)'],
+    secret: 'Sister Celea only turns up once you take her bounty from a bounty board.',
+    pieces: [
+      { name: 'Plate Helm of the Lightborn Penitent', where: ["Dropped by the Archivist in the Destroyed Abbey, Basement"] },
+      { name: 'Plate Cuirass of the Lightborn Penitent', where: ["Dropped by the Archivist in the Destroyed Abbey, Basement"] },
+      { name: 'Gauntlets of the Lightborn Penitent', where: ["Dropped by the Archivist in the Destroyed Abbey, Basement"] },
+      { name: 'Sabatons of the Lightborn Penitent', where: ["Dropped by the Archivist in the Destroyed Abbey, Basement"] },
+      { name: 'Helm of the Lightborn Penitent', light: true, where: ["Dropped by Sister Celea (a bounty) in Duneville's Crypt"] },
+      { name: 'Gambeson of the Lightborn Penitent', light: true, where: ["Dropped by Sister Celea (a bounty) in Duneville's Crypt"] },
+      { name: 'Gloves of the Lightborn Penitent', light: true, where: ["Dropped by Sister Celea (a bounty) in Duneville's Crypt"] },
+      { name: 'Boots of the Lightborn Penitent', light: true, where: ["Dropped by Sister Celea (a bounty) in Duneville's Crypt"] },
+    ],
+  },
+  {
+    name: 'Banner-Bearer', type: 'Heavy', tree: 'Glory', zenderal: true,
+    bonuses: ['Stamina +30.', 'Power attacks cost 20% less Stamina.', 'Melee attacks deal 10% more damage while three or more enemies are close.'],
+    extras: ['Beret'],
+    pieces: [
+      { name: 'Helm of the Banner-Bearer', where: ["Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass"] },
+      { name: 'Harness of the Banner-Bearer', where: ["Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass"] },
+      { name: 'Gauntlets of the Banner-Bearer', where: ["Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass"] },
+      { name: 'Sabatons of the Banner-Bearer', where: ["Dropped by Expedition Leader Melren in Old Iniath, Glacial Pass"] },
+    ],
+  },
+  {
+    name: 'Bloodsworn', type: 'Heavy', alt: 'Light', tree: 'Rage', zenderal: true,
+    note: 'Comes as heavy boar-hunter armor or light fur and leather. Pieces of either count toward the set, so they can be mixed.',
+    bonuses: ['Health +30.', 'Melee attacks deal 15% more damage below half Health.', 'Rage builds 20% faster.'],
+    extras: ['Fur Cloak (with the heavy pieces)'],
+    secret: 'Ralaf Crocco and the Manhunter only turn up once you take their bounties from a bounty board.',
+    pieces: [
+      { name: 'Horned Helm of the Bloodsworn', where: ["Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit"] },
+      { name: 'Cuirass of the Bloodsworn', where: ["Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit"] },
+      { name: 'Gauntlets of the Bloodsworn', where: ["Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit"] },
+      { name: 'Greaves of the Bloodsworn', where: ["Dropped by Ralaf Crocco (a bounty) in the Undercity's Tarpit"] },
+      { name: 'Ram Helm of the Bloodsworn', light: true, where: ["Dropped by the Manhunter (a bounty) out in south-east Vyn"] },
+      { name: 'Coat of the Bloodsworn', light: true, where: ["Dropped by the Manhunter (a bounty) out in south-east Vyn"] },
+      { name: 'Bracers of the Bloodsworn', light: true, where: ["Dropped by the Manhunter (a bounty) out in south-east Vyn"] },
+      { name: 'Boots of the Bloodsworn', light: true, where: ["Dropped by the Manhunter (a bounty) out in south-east Vyn"] },
+    ],
+  },
+  {
+    name: 'Powder Duelist', type: 'Light', tree: 'Firearms', zenderal: true,
+    note: 'The hat comes in four versions: plain, long hair, short hair and ponytail.',
+    bonuses: ['Muskets get +10% critical hit chance.', 'Pistols and muskets deal 10% more damage.', 'Ricochet Rounds are 20% more likely to bounce.'],
+    extras: ['Cape'],
+    pieces: [
+      { name: 'Hat of the Powder Duelist', where: ["Dropped by Malgor in the Powder Mines, Sulfur Stillhouse"] },
+      { name: 'Coat of the Powder Duelist', where: ["Dropped by Malgor in the Powder Mines, Sulfur Stillhouse"] },
+      { name: 'Gloves of the Powder Duelist', where: ["Dropped by Malgor in the Powder Mines, Sulfur Stillhouse"] },
+      { name: 'Boots of the Powder Duelist', where: ["Dropped by Malgor in the Powder Mines, Sulfur Stillhouse"] },
+    ],
+  },
+  {
+    name: 'Starseer Ranger', type: 'Light', tree: 'Arcane Archery', zenderal: true,
+    bonuses: ['Mana +30.', 'Bows deal 10% more damage.', "Arcane Arsenal's elements hit 50% harder, and Andrasta's Owl drains twice as much."],
+    extras: ['Cloak', 'Neck Gaiter'],
+    secret: 'Poldir only turns up once you take his bounty from a bounty board.',
+    pieces: [
+      { name: 'Hood of the Starseer Ranger', where: ["Dropped by Poldir (a bounty) in Hermit Cave"] },
+      { name: 'Tunic of the Starseer Ranger', where: ["Dropped by Poldir (a bounty) in Hermit Cave"] },
+      { name: 'Gauntlet of the Starseer Ranger', where: ["Dropped by Poldir (a bounty) in Hermit Cave"] },
+      { name: 'Boots of the Starseer Ranger', where: ["Dropped by Poldir (a bounty) in Hermit Cave"] },
+    ],
+  },
+  {
+    name: 'Grovewarden', type: 'Mage', tree: 'Druidic', zenderal: true,
+    bonuses: ['Mana regenerates 20% faster.', 'Health regenerates 25% faster, poison resistance +15%.', 'Command one more ally, and melee attackers take 15% of their damage back.'],
+    extras: ['Totem'],
+    pieces: [
+      { name: 'Antlered Helm of the Grovewarden', where: ["Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave"] },
+      { name: 'Bark Cuirass of the Grovewarden', where: ["Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave"] },
+      { name: 'Gloves of the Grovewarden', where: ["Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave"] },
+      { name: 'Boots of the Grovewarden', where: ["Dropped by Esartira in Goldenforst, Princess Dal'Marak's Grave"] },
+    ],
+  },
+  {
+    name: 'Veilwalker', type: 'Light', tree: 'Shadow', zenderal: true,
+    bonuses: ['Sneak is 10% more effective.', 'Dagger sneak attacks deal 1.5 times the damage.', 'Darkness gathers 50% faster.'],
+    extras: ['Mantle', 'Belt', 'Scabbard', 'Knife Sheath'],
+    pieces: [
+      { name: 'Hood of the Veilwalker', where: ["Dropped by Urtas in Thalgard, Myrad Hall"] },
+      { name: 'Leathers of the Veilwalker', where: ["Dropped by Urtas in Thalgard, Myrad Hall"] },
+      { name: 'Gloves of the Veilwalker', where: ["Dropped by Urtas in Thalgard, Myrad Hall"] },
+      { name: 'Boots of the Veilwalker', where: ["Dropped by Urtas in Thalgard, Myrad Hall"] },
+    ],
+  },
+  {
+    name: 'Dust Pit Brawler', type: 'Light', tree: 'Martial Arts', zenderal: true,
+    bonuses: ['Unarmed damage +8, Stamina regenerates 25% faster.', 'Iron Fist adds 15% of your Stamina, and Invoker triggers on every fifth hit.'],
+    pieces: [
+      { name: 'Tunic of the Dust Pit Brawler', where: ["Dropped by Mogar Bitterstone in Kynea Grotto"] },
+      { name: 'Wraps of the Dust Pit Brawler', where: ["Dropped by Mogar Bitterstone in Kynea Grotto"] },
+      { name: 'Boots of the Dust Pit Brawler', where: ["Dropped by Mogar Bitterstone in Kynea Grotto"] },
+    ],
+  },
+  {
+    name: 'Eclipse', type: 'Mage', tree: 'Sorcery', zenderal: true,
+    bonuses: ['Mana +40.', 'Elementalism +10%.', 'Blink Step is free, and at 50% Arcane Fever or more every spell costs 15% less.'],
+    extras: ['Scarf (counts in place of the hooded one)', 'Trousers', 'Mantle (women)'],
+    pieces: [
+      { name: 'Hooded Scarf of the Eclipse', where: ["Dropped by Bordam on Vyn's north-west coast"] },
+      { name: 'Garb of the Eclipse', where: ["Dropped by Bordam on Vyn's north-west coast"] },
+      { name: 'Gloves of the Eclipse', where: ["Dropped by Bordam on Vyn's north-west coast"] },
+      { name: 'Boots of the Eclipse', where: ["Dropped by Bordam on Vyn's north-west coast"] },
+    ],
+  },
+  {
+    name: 'Starling Tinker', type: 'Light', tree: 'Gadgets', zenderal: true,
+    bonuses: ['Fire and shock resistance +20%.', 'Automatons deal 25% less damage to you.', 'The Utility Droid heals twice as much, and Clockwork Turrets fire 25% faster.'],
+    extras: ['Mask (counts in place of the visor)'],
+    pieces: [
+      { name: 'Visor of the Starling Tinker', where: ["Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall"] },
+      { name: 'Rig of the Starling Tinker', where: ["Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall"] },
+      { name: 'Gauntlets of the Starling Tinker', where: ["Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall"] },
+      { name: 'Boots of the Starling Tinker', where: ["Dropped by a Nehrimese Scientist in Old Hatolis, Ice King's Hall"] },
+    ],
+  },
+  {
+    name: 'Deathbinder', type: 'Light', tree: 'Necromancy', zenderal: true,
+    bonuses: ['Health and Mana +20.', 'Entropy +10%.', "A Willing Sacrifice's blasts deal 50% more damage."],
+    extras: ['Mask (counts in place of the hood)'],
+    pieces: [
+      { name: 'Crowned Hood of the Deathbinder', where: ["Dropped by the Experimenter in Fortress Rockwatch"] },
+      { name: 'Robes of the Deathbinder', where: ["Dropped by the Experimenter in Fortress Rockwatch"] },
+      { name: 'Gloves of the Deathbinder', where: ["Dropped by the Experimenter in Fortress Rockwatch"] },
+      { name: 'Boots of the Deathbinder', where: ["Dropped by the Experimenter in Fortress Rockwatch"] },
+    ],
+  },
+  {
+    name: 'Vanguard', type: 'Heavy', tree: null, zenderal: true,
+    bonuses: ['Stamina +40.', 'Stamina regenerates 30% faster, and power attacks cost 15% less Stamina.', 'Melee attacks deal 15% more damage while Stamina is above half.'],
+    extras: ['Pauldron', 'Scarf'],
+    pieces: [
+      { name: 'Helm of the Vanguard', where: ["Dropped by the Colossus on a north-west summit"] },
+      { name: 'Fluted Plate of the Vanguard', where: ["Dropped by the Colossus on a north-west summit"] },
+      { name: 'Gauntlets of the Vanguard', where: ["Dropped by the Colossus on a north-west summit"] },
+      { name: 'Sabatons of the Vanguard', where: ["Dropped by the Colossus on a north-west summit"] },
+    ],
+  },
+  {
+    name: 'The First', type: 'Heavy', tree: null, zenderal: true, how: true,
+    secret: "Break all 31 of the Unsent's ritual camps across Vyn and a rift opens where the last Second falls; it leads to the Hall of the First.",
+    bonuses: ['Entropy +15.', 'Health +50, magic resistance +15%.', 'Enemies you kill rise to fight for you for 60 seconds. Below a third of your Health you gain 150 armor and 25% magic resistance.'],
+    pieces: [
+      { name: 'Crown of the First', where: ['Worn by Zen, First of the Unsent'] },
+      { name: 'Plate of the First', where: ['Worn by Zen, First of the Unsent'] },
+      { name: 'Gauntlets of the First', where: ['Worn by Zen, First of the Unsent'] },
+      { name: 'Greaves of the First', where: ['Worn by Zen, First of the Unsent'] },
+    ],
+  },
+  {
+    name: 'Pathless Hand', type: 'Light', tree: null, zenderal: true, how: true,
+    secret: "The Honest Penny is the Pathless Hand's hideout, behind a drinks stall in the Undercity Marketplace; its door opens once you're in the guild.",
+    bonuses: ['Lockpicking 10% easier.', 'Sleight of Hand +15%.', 'Sneak +8%.', 'You move half as loudly, and prices are 10% better.'],
+    pieces: [
+      { name: 'Pathless Hand Hood', where: ['Sold by Odo at The Honest Penny, Undercity'] },
+      { name: 'Pathless Hand Armor', where: ['Sold by Odo at The Honest Penny, Undercity'] },
+      { name: 'Pathless Hand Gloves', where: ['Sold by Odo at The Honest Penny, Undercity'] },
+      { name: 'Pathless Hand Boots', where: ['Sold by Odo at The Honest Penny, Undercity'] },
+      { name: 'Pathless Hand Gear', where: ['Sold by Odo at The Honest Penny, Undercity'] },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------- For Honor Reforged
@@ -561,3 +730,249 @@ export const TRAITS = [
   { name: 'Radiant Soul', source: 'zen', img: 'radiant-soul.webp', up: 'Healing spells also restore Stamina.', down: 'Offensive spells cost 20% more.' },
   { name: 'Twilight Disciple', source: 'zen', img: 'twilight-disciple.webp', up: 'Light Magic is 30% stronger at night.', down: 'It is 30% weaker in daylight.' },
 ];
+
+// ---------------------------------------------------------------- Basic mechanics
+// Stamina: EGO's XionStaminaManagement scales melee damage by current Stamina (EGO SE - Dark Souls Style Movement
+// and Stamina sets the drains and regen). `from` is the lowest Stamina % of each band.
+export const STAMINA_BANDS = [
+  { from: 70, mult: 1.1, note: 'Full of breath: your hits land harder.' },
+  { from: 30, mult: 1, note: 'Normal damage.' },
+  { from: 10, mult: 0.9, note: 'Tiring: your hits start to weaken.' },
+  { from: 0, mult: 0.7, note: 'Spent: your hits barely land. Back off and recover.' },
+];
+
+// What drains Stamina, from EGO's stamina abilities, NASC and TK Dodge.
+export const STAMINA_DRAINS = [
+  { name: 'Attacking', text: 'Every swing costs Stamina, not only power attacks (Normal Attack Stamina Consumption). Unarmed swings cost less.' },
+  { name: 'Power attacks', text: 'The biggest single cost. Save them for an opening.' },
+  { name: 'Blocking', text: 'Holding a block and taking hits on it drains Stamina, and shield bashes cost it too.' },
+  { name: 'Dodging', text: 'Each dodge costs Stamina. Dodge on purpose, not out of habit.' },
+  { name: 'Sprinting', text: 'Sprint drains it steadily. Arrive at a fight with a full bar.' },
+  { name: 'Drawing a bow', text: 'Holding an arrow drawn drains it.' },
+  { name: 'Swimming', text: 'Swimming drains it too, so plan long crossings.' },
+];
+
+// Food: Enderal's Food & Harvest (records from `Enderal Food & Harvest.esp`). In Enderal, Health only regenerates
+// out of combat while you're Satiated. `sat` is how long a dish keeps you Satiated (seconds), `regen` its Health
+// regeneration bonus (%), `extra` any other effect.
+export const FOODS = [
+  { kind: 'Raw', name: 'Raw Beef', heal: '2 Health per second for 20 seconds', note: "Raw food doesn't make you Satiated." },
+  { kind: 'Raw', name: 'Red Apple', heal: '1 Health per second for 20 seconds', note: "Raw food doesn't make you Satiated." },
+  { kind: 'Cooked', name: 'Roasted Beef', sat: 540, regen: 120, extra: '+8 max Health for 2 minutes' },
+  { kind: 'Cooked', name: 'Roasted Horse', sat: 1200, regen: 120 },
+  { kind: 'Cooked', name: 'Cooked Four Tusk Boar Meat', sat: 1200, regen: 150, extra: '+16 max Health for 2 minutes' },
+  { kind: 'Cooked', name: 'Cooked Sausage', sat: 120, regen: 200 },
+  { kind: 'Baked', name: 'Endralean Sweet Bread', sat: 600, regen: 100 },
+  { kind: 'Baked', name: 'Warm Apple Pie', sat: 360, regen: 200, extra: '+4 Light Magic for 2 minutes' },
+  { kind: 'Soup', name: 'Vegetable Soup', sat: 600, regen: 100, extra: 'Cures diseases' },
+  { kind: 'Soup', name: 'Venison Stew', sat: 600, regen: 200, extra: '+12 max Stamina and 20% frost resistance' },
+  { kind: 'Soup', name: 'Apple Cabbage Stew', sat: 360, regen: 100, extra: 'Mana regenerates 12% faster' },
+  { kind: 'Drink', name: 'Honey Mead', heal: 'Restores 3 Mana per second for 170 seconds', note: 'Alcohol: you move 30% slower for a minute.' },
+  { kind: 'Drink', name: 'Village Wine', heal: 'Restores 2 Mana per second and +4 max Mana for 4 minutes', note: 'Alcohol: you move 10% slower for a minute.' },
+];
+
+// Arcane Fever: _00E_EPUpdateFunctions adds the 40 and 70 abilities (they stack) and kills you at 100; the potions
+// carry _00E_AlchIncreaseArcaneFever by tier; FlashHeal and Boon costs are the spells' own. Ambrosia: _00E_Ambrosia.
+export const FEVER_SOURCES = [
+  { name: 'Mana potion I', add: 2 },
+  { name: 'Mana potion III', add: 4 },
+  { name: 'Mana potion V', add: 6 },
+  { name: 'Flash Heal', add: 5 },
+  { name: 'Health potion', add: 0 },
+  { name: 'Ambrosia', add: -20 },
+];
+export const FEVER_STAGES = [
+  { at: 40, title: 'Worsening', effects: ['−10 max Health', '10% weaker to magic', 'Stamina regenerates 10% slower'] },
+  { at: 70, title: 'Severe', effects: ['Another −10 max Health', 'Another 15% weaker to magic', 'Mana regenerates 15% slower'] },
+  { at: 90, title: 'Critical', effects: ['The game warns you again and again'] },
+  { at: 100, title: 'Death', effects: ['The Fever kills you'] },
+];
+
+// Levelling: _00E_EPUpdateFunctions.levelUp().
+export const LEVEL_UP = {
+  points: [
+    { name: 'Memory Points', n: 1, spend: 'A perk in the memory trees', link: 'perks' },
+    { name: 'Learning Points', n: 5, spend: 'Learning Books: combat, armor, stealth and magic skills', link: 'books' },
+    { name: 'Crafting Points', n: 4, spend: 'Crafting Books: crafting and social skills', link: 'books' },
+  ],
+  stats: [
+    { name: 'Health', n: 9 },
+    { name: 'Mana', n: 8 },
+    { name: 'Stamina', n: 11 },
+  ],
+};
+
+// Bounty boards: Enderal's own "Wanted in …!" quests (The Notice Board Redefined only re-models the boards).
+export const BOUNTY_NOTES = [
+  { title: 'Where', text: 'Notice boards in Ark and Riverville post bounty contracts. Read one to take the job.' },
+  { title: 'The job', text: 'Each contract names a target and where to find it: an outlaw, a beast, a pirate captain. Find it and kill it.' },
+  { title: 'The pay', text: "Go back to the board to collect pennies and EP. Riverville's first targets pay 180 to 240 pennies and 150 to 250 EP." },
+  { title: 'More work', text: 'Collecting a reward puts new contracts on the board, and they get harder as you go.' },
+];
+
+// ---------------------------------------------------------------- Zenderal Together (co-op)
+// Enderal Together, shipped from list 0.9.6 as the opt-in MO2 profile below (zenderal-patches
+// arch-docs/patches/EnderalTogether.md). Port and limits from the mod's SkyrimTogetherReborn/config/STServer.ini;
+// keys from patch 0008 (the overlay moved off F2).
+export const TOGETHER = {
+  version: '0.9.6',
+  profile: 'Ultra - Co-op (testing)',
+  exe: 'Enderal Together (co-op test)',
+  server: 'mods\\Zenderal - Enderal Together (testing)\\SkyrimTogetherReborn\\SkyrimTogetherServer.exe',
+  config: 'SkyrimTogetherReborn\\config\\STServer.ini',
+  port: 10578,
+  players: 8,
+  radmin: 'https://www.radmin-vpn.com/',
+  keys: [
+    { keys: ['Right Ctrl'], alt: 'Numpad 7', text: 'Open the co-op overlay' },
+    { keys: ['Esc'], alt: 'Right Ctrl', text: 'Close it (while it is open, the numpad types)' },
+    { keys: ['Numpad 8'], text: 'Debug view' },
+    { keys: ['Numpad 9'], text: 'Show where the other players are' },
+  ],
+  // Server settings worth knowing, from STServer.ini's [GameServer] and [Gameplay].
+  settings: [
+    { key: 'sPassword', text: 'The password friends type when they connect. Set one.' },
+    { key: 'uDifficulty', text: 'Everyone plays on this difficulty: 0 Novice up to 5 Legendary.' },
+    { key: 'bEnablePvp', text: 'Lets players hurt each other. Off by default.' },
+    { key: 'uMaxPlayerCount', text: 'How many can join. 8 is the most that is recommended.' },
+    { key: 'bAllowConsoleCommands', text: 'Turn off to stop players spawning or killing things from the console.' },
+  ],
+};
+
+// ---------------------------------------------------------------- Mythic Unique Weapons
+// The unique weapons Zenderal adds (zenderal-patches' arch-docs/patches/<Name>.md and the installed plugins). `model`
+// is a GLB under public/uploads/ (the weapon's world NIF exported with Blender + PyNifly: no blood decals, scabbard
+// or effect-shader glows; relentless.glb is the overview's sword). `pt` is the exterior door the place leads out
+// through on vyn-map.webp, as ARMOR_MAP's points; `video` (a name under uploads/guide/uniques/, .webm + .mp4) adds
+// a clip once there is one; `flip` turns a model the stand would show upside down, `tilt` levels it, and `flames` names the part flames rise from (Caldera is shown at full heat, its hottest tier of lava cracks).
+export const UNIQUES = [
+  {
+    id: 'argent-verdict', name: 'Argent Verdict', type: 'Two-handed warhammer', material: 'Silver',
+    model: 'guide/uniques/argent-verdict.glb',
+    stats: { Damage: 46, Critical: 23, Speed: 0.65, Reach: 1.3, Weight: 28 },
+    lines: [
+      'Every second light hit lights one of four rune motes on the knuckles.',
+      'With all four lit, a power attack (20 Mana) calls a beam down on up to four enemies nearby: 80 Health and 40 Stamina and Mana damage each, double against undead.',
+      'Each beam scatters four orbs that deal 15 damage.',
+      "Silver, so silver bonuses and the Faith tree's Smite apply.",
+    ],
+    where: 'Destroyed Abbey, Halls',
+    how: 'On the socket of the Malphas statue, among Sunborn mages and archers.',
+    pt: [0.7969, 0.5164],
+    credits: 'Caenraes (Noble Armory warhammer), Kittytail (Dark Hierophant Magic beam).',
+  },
+  {
+    id: 'caldera', name: 'Caldera', type: 'One-handed mace', material: 'Aeterna',
+    model: 'guide/uniques/caldera.glb', flames: 'CalderaHead',
+    stats: { Damage: 33, Critical: 24, Speed: 0.9, Reach: 1.15 },
+    lines: [
+      'Every hit burns for 5 fire damage a second for 6 seconds.',
+      'Light hits build heat: lava fills the cracks in its head and flames grow on it.',
+      'At full heat, a power attack (20 Mana), hit or miss, erupts: a ring of fire, then a volcano for 6 seconds and five smaller ones. Damage grows with Elementalism.',
+    ],
+    where: "The Dragon's nest, southern Vyn",
+    how: 'Dropped by the Dragon, a level 45 fire dragon, along with its bones and scales. It guards its nest out in the open.',
+    mark: 'Marked at the nest.',
+    pt: [0.3969, 0.6857],
+    credits: "Caenraes (Noble Armory handle), Enai Siaion (Apocalypse's Volcano).",
+  },
+  {
+    id: 'clockwork-thunder', name: 'Clockwork Thunder', type: 'Rifle', material: 'Gold and brass',
+    model: 'guide/uniques/clockwork-thunder.glb', flip: true,
+    stats: { Damage: 28, Critical: 10 },
+    lines: [
+      'A Starling rifle with a cog train and a ring scope.',
+      'A hit sends chain lightning to up to four more enemies, 15 shock damage each.',
+      'Enemies below your level are stunned for 3 seconds.',
+    ],
+    where: "Ark, Yerai's Workshop",
+    how: "On the desk in the workshop behind Yerai's House, in the Nobles Quarter. Yerai owns it, so taking it is theft; he also sells it for 2,000 gold.",
+    pt: [0.5722, 0.5931],
+    credits: "Ordo Legionis (Nehrimese Flintlock Fucile), OutLaw666 (Scoped Bows' scope).",
+  },
+  {
+    id: 'snowfall', name: 'Snowfall', type: 'Bow', material: 'Silver',
+    model: 'guide/uniques/snowfall.glb',
+    stats: { Damage: 23, Critical: 17 },
+    lines: [
+      'Needs no arrows: it draws its own ice arrows.',
+      'Hits slow by 30% for 4 seconds, with a 5% chance to freeze a weak enemy for 3.',
+      'Every fifth shot is a critical hit, with an owl hoot. Fire the next one high (40° or more) and ice rains on the nearest enemy.',
+      "It also carries Andrasta's Owl from the Arcane Archery tree.",
+    ],
+    where: "Old Hatolis, Ice King's Hall",
+    how: "Across the arms of the Ice King's throne.",
+    pt: [0.1686, 0.4235],
+    credits: "DecimusMaximus (Real Bows' bow).",
+  },
+  {
+    id: 'reversal-shadow', name: 'Reversal Shadow', type: 'Flintlock pistol', material: 'Black and silver',
+    model: 'guide/uniques/reversal-shadow.glb', flip: true, tilt: -0.42,
+    stats: { Damage: 30, Critical: 20 },
+    lines: [
+      'Every shot also casts Witch Bolt: 3 damage a second for 60 seconds.',
+      'While Witch Bolt is on a target, your Eldritch Blast deals 20 more damage to it.',
+    ],
+    where: 'Old Crosswatch',
+    how: 'Outdoors, on the lower board of a shelf beside the chest.',
+    pt: [0.3512, 0.5255],
+    credits: "A Gentleman's Flintlock Armoury (the pistol).",
+  },
+  {
+    id: 'midnight-sting', name: 'Midnight Sting', type: 'Dagger', pair: 'sunrise',
+    model: 'guide/uniques/midnight-sting.glb',
+    stats: { Damage: 20, Critical: 15, Speed: 1.3 },
+    lines: [
+      'Hits poison for 5 damage a second for 6 seconds and slow by 10%.',
+      'An enemy that dies poisoned bursts into a Venom Spiderling that fights for you for 30 seconds.',
+    ],
+    where: "Old Aisolon, Princess' Hall",
+    how: "Dropped by Princess Aisolon, deep under the Undercity's Tarpit in Ark. If she's already dead in your save, it won't drop.",
+    pt: [0.5802, 0.5448],
+    credits: "billyro (Assassin's Dagger).",
+  },
+  {
+    id: 'sunrise', name: 'Sunrise', type: 'Dagger', material: 'Silver', pair: 'midnight-sting',
+    model: 'guide/uniques/sunrise.glb',
+    stats: { Damage: 20, Critical: 15 },
+    lines: [
+      'Hits burn for 5 fire damage a second for 6 seconds.',
+      'Undead it strikes carry a mote of sunlight: Turn Undead on them bursts them in a fire nova that hits nearby enemies too.',
+    ],
+    where: 'Old Soltyris, The Void',
+    how: "On the reward pedestal beside the dungeon's loot.",
+    pt: [0.7758, 0.6089],
+    credits: 'Caenraes (Noble Armory short sword).',
+  },
+  {
+    id: 'whisper', name: 'Whisper', type: 'One-handed war axe',
+    model: 'guide/uniques/whisper.glb',
+    stats: { Damage: 30, Critical: 21, Speed: 0.9 },
+    lines: [
+      'Land Entropy spells on living enemies while you carry it to gather souls, up to five; the crystal and the snakes’ eyes glow as they fill.',
+      'At five souls, a power attack releases Soul Cleave: a wave of 80 magic damage.',
+      'An enemy the wave kills rises as a Soul Wisp that fights for you for 30 seconds.',
+    ],
+    where: "Bodumir's Hideout",
+    how: 'In the Whisperwood: on a shelf in the room of Bodumir Shadowdance, a level 23 mage.',
+    pt: [0.3457, 0.5543],
+    credits: 'billyro (Stalwart Axe), Mihail (the rattlesnake), Caenraes (Noble Armory shaft).',
+  },
+  {
+    id: 'relentless', name: 'Relentless', type: 'Sword or greatsword', material: 'Silver',
+    model: 'zenderal/relentless.glb',
+    stats: { Damage: 45, Critical: 34 },
+    lines: [
+      'Strike a corpse to turn it to ash and heal yourself by 30.',
+      "Prophecy's Smite strikes 30% harder with it.",
+      'Reforge it at a forge between one-handed and two-handed (44 damage, 23 critical, speed 0.7).',
+    ],
+    where: 'Hall of the First',
+    how: "Carried by Zen, First of the Unsent, a boss in four stages. Break all 31 of the Unsent's ritual camps across Vyn and a rift opens where the last Second falls; it leads to his hall.",
+    credits: 'johnskyrim (Relentless).',
+  },
+];
+
+// Midnight Sting and Sunrise together: either dagger's hit on an enemy carrying the other's damage over time.
+export const UNIQUE_PAIR =
+  "Carry both daggers: while Midnight Sting's venom is on a target, Sunrise ignores its armor, and either dagger hitting an enemy that carries the other's poison or fire sets off Blood Boil, 40 damage to it and every enemy close by (once every 6 seconds per enemy).";
