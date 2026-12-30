@@ -43,9 +43,9 @@ A performance profile for lower-end hardware is planned.
 
 | Folder    | Size     | Notes                                       |
 | --------- | -------- | ------------------------------------------- |
-| Downloads | ~150 GB  | Any drive. Keep it if you want faster updates |
-| Install   | ~200 GB  | Install on an **SSD**                       |
-| Total     | ~350 GB  | Plus about 23 GB for Enderal SE itself in Steam |
+| Downloads | ~120 GB  | Any drive. Keep it if you want faster updates |
+| Install   | ~210 GB  | Install on an **SSD**                       |
+| Total     | ~330 GB  | Plus about 25 GB for Enderal SE itself in Steam, and 40 GB for the [page file](#readme/page-file) |
 
 You can delete the downloads folder once the game runs, but Wabbajack will then download everything again on the next update.
 
@@ -81,7 +81,7 @@ Do these eight things before you open Wabbajack. Tick each one off as you go. Yo
 - [ ] **Launch Enderal SE once from Steam**
   Let it reach the main menu, then quit. This creates the settings files and registry entries Wabbajack uses to find the game.
 - [ ] **Pick safe folders on an SSD**
-  Keep Wabbajack, the downloads and the install out of `Program Files`, `Downloads`, `Documents`, the Desktop and the game's own folder. `C:\Wabbajack`, `D:\WJDownloads` and `D:\Zenderal` work well. You need about **350 GB** free (see [Disk space](#readme/disk-space)).
+  Keep Wabbajack, the downloads and the install out of `Program Files`, `Downloads`, `Documents`, the Desktop and the game's own folder. `C:\Wabbajack`, `D:\WJDownloads` and `D:\Zenderal` work well. You need about **350 GB** free, which leaves some working room (see [Disk space](#readme/disk-space)).
 - [ ] **Install the runtimes**
   Install the [Visual C++ 2015–2022 Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (the Evergreen Bootstrapper). If Windows already has them, the installers repair them.
 - [ ] **Set a 40 GB page file**
