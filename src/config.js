@@ -1,5 +1,5 @@
 // Zenderal release stage: 'Alpha' | 'Beta' | 'Release'
-export const ZENDERAL_STAGE = 'Beta';
+export const ZENDERAL_STAGE = 'Release';
 
 // Social links, used by the home hero and the Zenderal page.
 export const LINKS = {

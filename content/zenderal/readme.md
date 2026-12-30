@@ -1,7 +1,7 @@
 Everything you need to know to install, run and update Zenderal, a Wabbajack modlist for Enderal: Forgotten Stories (Special Edition). Read it before you install.
 
-> **Beta build**
-> Zenderal is in testing. Expect bugs and breaking changes between updates. Report anything you find in the [Discord](https://discord.com/invite/aunT9MdevX).
+> **Zenderal 1.0**
+> Coming from a 0.9 version? We recommend starting a new game. Report any bugs you find in the [Discord](https://discord.com/invite/aunT9MdevX).
 
 ---
 
@@ -187,7 +187,7 @@ These are steps 1 and 3 of [Before you install](#readme/before-you-install).
 
 ## Known issues
 
-Nothing listed yet. The current list lives in the Discord's beta channel and is updated with every release.
+Nothing listed yet. The current list lives in the Discord and is updated with every release.
 
 ---
 
