@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Nav from '../components/Nav.jsx';
 import { DOCS, FAQ } from '../zenderal/data.js';
-import { readme, docSections, renderPipeline, performance } from '../zenderal/content.js';
+import { readme, docSections, renderPipeline, amd, performance } from '../zenderal/content.js';
 import Md from '../zenderal/Md.jsx';
 import ZenHero from '../zenderal/ZenHero.jsx';
 import Sidebar, { OVERVIEW_URL } from '../zenderal/Sidebar.jsx';
@@ -155,6 +155,7 @@ export default function ZenderalDocs() {
 
           {doc === 'readme' && <Md>{readme}</Md>}
           {doc === 'dlss' && <Md>{renderPipeline}</Md>}
+          {doc === 'amd' && <Md>{amd}</Md>}
           {doc === 'performance' && <Md sections>{performance}</Md>}
           {doc === 'faq' && <Faq key={doc} onPick={pick} />}
 

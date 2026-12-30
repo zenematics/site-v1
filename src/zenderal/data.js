@@ -1,6 +1,7 @@
 export const DOCS = [
   { id: 'readme', title: 'Readme', group: 'Getting Started' },
   { id: 'dlss', title: 'DLSS & Frame Gen', group: 'Help' },
+  { id: 'amd', title: 'AMD Radeon', group: 'Help' },
   { id: 'performance', title: 'Performance', group: 'Help' },
   { id: 'faq', title: 'FAQ', group: 'Help' },
 ];
@@ -14,6 +15,7 @@ export const FAQ = [
   { q: 'The game crashes on startup.', a: 'Make sure Enderal SE has been launched once through Steam, then always start the game from Mod Organizer 2 using the provided launcher.' },
   { q: 'Where are the crash logs?', a: 'In Documents\\My Games\\Skyrim Special Edition\\SKSE (the Skyrim folder, not the Enderal one), named crash- plus the date and time. Crash Logger also opens each one when the game crashes. Attach the whole file when you report a crash in the Discord. More on crash logs and freezes is under Troubleshooting in the', link: { doc: 'readme', label: 'Readme' } },
   { q: "DLSS or frame generation isn't working.", a: 'Check that your NVIDIA driver is up to date, hardware-accelerated GPU scheduling is on and the NVIDIA App isn\'t overriding DLSS for the game. The full checklist and fixes for common errors are on the', link: { doc: 'dlss', label: 'DLSS & Frame Gen page' } },
+  { q: 'Does Zenderal work on AMD graphics cards?', a: 'Yes. Upscaling uses AMD FSR and frame generation uses Intel XeFG, both picked automatically. Neural Rendering on Radeon is a heavy beta and stays off. The steps are in the', link: { doc: 'amd', label: 'AMD Radeon guide' } },
   { q: 'Will my saves survive updates?', a: 'Not guaranteed during beta. Each update notes whether a new game is required.' },
   { q: 'Where do I report bugs?', a: 'In the Zenderal beta channel on Discord — include your crash log if you have one.' },
 ];

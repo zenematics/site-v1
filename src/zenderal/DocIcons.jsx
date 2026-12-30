@@ -264,6 +264,11 @@ export const HEADING_ICONS = {
   'before-you-start': 'checklist',
   'checking-it-works': 'check',
   'common-problems': 'lifebuoy',
+  'what-works-on-radeon': 'gpu',
+  'set-it-up': 'sliders',
+  'try-neural-rendering': 'zap',
+  'if-something-goes-wrong': 'lifebuoy',
+  'send-us-your-results': 'message',
 };
 
 // Checklist step title -> icon, matched on a word in the title.

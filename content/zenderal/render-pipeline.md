@@ -12,7 +12,7 @@ Both are installed and set up already, so you don't need the download or DLL ste
 
 ## What your GPU can run
 
-DLSS, frame generation and Neural Rendering need an **NVIDIA RTX** card. Zenderal installs both TRP editions, Standard and Universal, so each card gets the best route it supports.
+DLSS and NVIDIA frame generation need an **NVIDIA RTX** card. Zenderal installs both TRP editions, Standard and Universal, so each card gets the best route it supports.
 
 | GPU                     | DLSS / DLAA | Frame generation                                    | Neural Rendering                 |
 | ----------------------- | ----------- | --------------------------------------------------- | -------------------------------- |
@@ -21,9 +21,10 @@ DLSS, frame generation and Neural Rendering need an **NVIDIA RTX** card. Zendera
 | RTX 30-series           | Yes         | Experimental                                        | Experimental, and costly         |
 | RTX 2060, 2070, 2080    | Yes         | Experimental                                        | Very costly                      |
 | GTX 16-series and older | No          | No                                                  | No                               |
-| AMD and Intel           | No          | Experimental Intel XeFG instead                     | No                               |
+| AMD Radeon              | No (AMD FSR instead) | Experimental Intel XeFG instead            | Beta, very costly. Off by default |
+| Intel Arc               | No (AMD FSR instead) | Experimental Intel XeFG instead            | No                               |
 
-On an **AMD or Intel GPU**, set Bottled Shaders' upscaling to **AMD FSR**. The steps are on the [Performance](#performance/recommended-settings) page.
+On an **AMD** card, follow the [AMD Radeon guide](#amd). On an **Intel** card, set Bottled Shaders' upscaling to **AMD FSR**: the steps are on the [Performance](#performance/recommended-settings) page.
 
 Our [recommended specs](#readme/recommended-specs) still apply. Frame generation can't make up for a GPU that's too weak to run the list.
 
@@ -56,7 +57,7 @@ Tools that override DLSS for every game, such as global profiles in NVIDIA Profi
 
 ### 4. Turn off other frame generation
 
-Only one thing can generate frames. Close or disable **Lossless Scaling**, **AMD Fluid Motion Frames**, **NVIDIA Smooth Motion**, **OptiScaler** and any other upscaler or frame-generation injector. On NVIDIA, leave **Frame Generation** off in Bottled Shaders' Upscaling page too. TRP does it. Zenderal's look comes from Bottled Shaders, not an ENB, so don't add an ENB on top: its anti-aliasing and frame generation clash with Zenderal's.
+Only one thing can generate frames. Close or disable **Lossless Scaling**, **AMD Fluid Motion Frames**, **NVIDIA Smooth Motion**, **OptiScaler** and any other upscaler or frame-generation injector. On NVIDIA and AMD, leave **Frame Generation** off in Bottled Shaders' Upscaling page too. TRP does it. Zenderal's look comes from Bottled Shaders, not an ENB, so don't add an ENB on top: its anti-aliasing and frame generation clash with Zenderal's.
 
 ### 5. Play in borderless or windowed mode
 
@@ -138,7 +139,7 @@ The multipliers you can pick depend on your card. See **What your GPU can run** 
 
 #### Neural Rendering is greyed out or tanks performance
 
-Neural Rendering needs an NVIDIA RTX card, and its file ships in the **TheosRenderPipeline Standard** mod, so keep that ticked. Zenderal turns it on with one pass after upscaling. It's demanding, so if it costs too much:
+On AMD, see [Try Neural Rendering](#amd/try-neural-rendering). Otherwise it needs an NVIDIA RTX card, and its file ships in the **TheosRenderPipeline Standard** mod, so keep that ticked. Zenderal turns it on with one pass after upscaling. It's demanding, so if it costs too much:
 
 - Set **Placement** to **Before upscaling**, so it works on the smaller image.
 - Set **Model rate** to **Every other frame**.

@@ -56,27 +56,28 @@ On RTX 20-series cards, use the RTX 30-series rows for upscaling and leave frame
 
 ##### ![AMD](uploads/brands/amd.svg)
 
+New to Zenderal on Radeon? The [AMD Radeon guide](#amd) walks you through setup, Neural Rendering and common problems.
+
 **Your card**
 
-| Card | Upscaling (Insert → Upscaling) | Frame generation (Insert → Upscaling) | Neural Rendering |
+| Card | Upscaling (Insert → Upscaling) | Frame generation (press End to open Theo's mod menu) | Neural Rendering (press End to open Theo's mod menu) |
 | ---- | ------------------------------ | ------------------------------------- | ---------------- |
-| **RX 9070 XT, 9070** | AMD FSR **Balanced** (0.59×), tick **Use Runtime FSR4** | **On** | Not available |
-| **RX 9060 XT** | AMD FSR **Performance** (0.5×), tick **Use Runtime FSR4** | On at 60 FPS or more | Not available |
-| **RX 7900 XTX, 7900 XT** | AMD FSR **Quality** (0.67×) | **On** | Not available |
-| **RX 7800 XT, 7700 XT** | AMD FSR **Balanced** (0.59×) | On at 60 FPS or more | Not available |
-| **RX 6950 XT to 6800** | AMD FSR **Balanced** (0.59×) | **Off** | Not available |
-| **RX 6750 XT and below** | AMD FSR **Performance** (0.5×) | **Off** | Not available |
+| **RX 9070 XT, 9070** | AMD FSR **Balanced** (0.59×), tick **Use Runtime FSR4** | **x2** | **Off**. Beta |
+| **RX 9060 XT** | AMD FSR **Performance** (0.5×), tick **Use Runtime FSR4** | x2 at 60 FPS or more | **Off**. Beta |
+| **RX 7900 XTX, 7900 XT** | AMD FSR **Quality** (0.67×) | **x2** | **Off**. Beta |
+| **RX 7800 XT, 7700 XT** | AMD FSR **Balanced** (0.59×) | x2 at 60 FPS or more | **Off**. Beta |
+| **RX 6950 XT to 6800** | AMD FSR **Balanced** (0.59×) | **Off** | **Off** |
+| **RX 6750 XT and below** | AMD FSR **Performance** (0.5×) | **Off** | **Off** |
 
-DLSS, NVIDIA frame generation, Reflex and Neural Rendering need an NVIDIA RTX card. Everything else in Zenderal runs on Radeon.
+DLSS, NVIDIA frame generation and Reflex need an NVIDIA RTX card. Neural Rendering on Radeon is a very heavy beta: [how to try it](#amd/try-neural-rendering).
 
 **Set it up**
 
 1. **Update your driver** in AMD Software.
-2. In AMD Software, **turn off AMD Fluid Motion Frames (AFMF)** and **Radeon Super Resolution** for the game.
-3. Insert → **Upscaling** → set **Method** to **AMD FSR** and **Upscale Preset** to your card's row. On RX 9000-series cards, also tick **Use Runtime FSR4**.
-4. For frame generation, tick **Frame Generation** on the same page (AMD FSR, fixed x2). It needs windowed or borderless mode, and on screens under 120 Hz also tick **Allow frame generation below 120 Hz**. Press **Ctrl + S**.
-5. Use **one** frame generation only. If TRP shows Intel XeFG frame generation in its **Frame generation** tab (press End to open Theo's mod menu), turn it off there.
-6. Tune the shader features as on NVIDIA. Start with [what costs the most](#performance/bottled-shaders).
+2. In AMD Software, **turn off Fluid Motion Frames (AFMF)**, **Anti-Lag**, **Radeon Chill**, **Radeon Boost** and **Radeon Super Resolution** for the game.
+3. Insert → **Upscaling** → set **Method** to **AMD FSR** and **Upscale Preset** to your card's row. On RX 9000-series cards, also tick **Use Runtime FSR4**. Leave **Frame Generation** on this page off (TRP does it). Press **Ctrl + S**.
+4. Press **End** to open Theo's mod menu, then **Frame generation** → **Provider** should be **Intel XeFG**. Set it as in your card's row, press **Apply**, then **Save as default**.
+5. Tune the shader features as on NVIDIA. Start with [what costs the most](#performance/bottled-shaders).
 
 ##### ![Intel](uploads/brands/intel.svg)
 
@@ -119,7 +120,7 @@ Upscaling is done by **Bottled Shaders**, not TRP. Open it with **Insert**, then
 | ------------------ | ---------------------------------------------------------------------------- |
 | **Method**         | **NVIDIA DLSS** on an RTX card. **AMD FSR** on AMD, Intel or older NVIDIA cards |
 | **Upscale Preset** | How far below your resolution the game renders. Zenderal ships **Balanced** |
-| **Frame Generation** | Leave **off** on NVIDIA. TRP does frame generation                         |
+| **Frame Generation** | Leave **off** on NVIDIA and AMD. TRP does frame generation                 |
 | **Low Latency Mode** | Leave **on** (NVIDIA Reflex). It cuts input lag                             |
 
 | Preset                 | Renders at | Pick it when                                   |
