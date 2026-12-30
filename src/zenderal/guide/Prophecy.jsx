@@ -4,6 +4,7 @@ import ProphecyMap from './ProphecyMap.jsx';
 
 const ART = `${import.meta.env.BASE_URL}uploads/guide/prophecy/`;
 const TALENTS = PROPHECY_TREES.reduce((sum, t) => sum + t.nodes.length, 0);
+const MAINS = PROPHECY_TREES.map((t) => t.nodes.filter((n) => !n.stat).length);
 
 // A Prophecy resource bar as the HUD draws it: Oxygen Meter 2's bar in the colours of ZenProphecyRage.json /
 // ZenProphecyDarkness.json, filling from the left. It loops filling up and flashing at full
@@ -95,15 +96,14 @@ const GAUGES = {
         </li>
         <li>
           Shadow spells cost Darkness <strong>instead of Mana</strong>: Darkness 2, Gather Shadows and Pull Through
-          Shadows 3, Draining Shroud and Nightblade 4. Without enough, the cast fails with "Not enough Darkness."
+          Shadows 3, Draining Shroud 4. Without enough, the cast fails with "Not enough Darkness."
         </li>
         <li>
-          <strong>Nightblade</strong>'s dashes spend half your Darkness for extra damage, and <strong>Nightfall</strong>{' '}
-          costs the whole bar.
+          <strong>Nightblade</strong>'s dashes need a full bar and spend all of it; kill the enemy you dashed to within
+          8 seconds and you get 3 back. <strong>Nightfall</strong> costs the whole bar too.
         </li>
         <li>
-          You keep your Darkness when you save and load. The spells' tomes from shops still work without the tree,
-          but they cost Mana as usual.
+          You keep your Darkness when you save and load.
         </li>
       </ul>
     </div>
@@ -150,7 +150,7 @@ export default function Prophecy() {
         <p>
           Prophecy is Zenderal's own talent system, separate from Enderal's memory trees. {PROPHECY_TREES.length} trees
           sit around one starting point, each built around a playstyle, from holy light and muskets to shadow magic,
-          battle rage and the restless dead. Each tree has five to eleven main talents that change how you play, joined by
+          battle rage and the restless dead. Each tree has {Math.min(...MAINS)} to {Math.max(...MAINS)} main talents that change how you play, joined by
           small stat talents.
         </p>
         <h2>How it works</h2>
@@ -165,11 +165,16 @@ export default function Prophecy() {
             itself when you earn your first point.
           </li>
           <li>
-            Each tree starts from its root talent. A talent unlocks once you have the one before it, and where two
-            branches meet, either one is enough.
+            Each tree starts from its root talent. Sorcery has two, the Arcane Bladestaff and the Sorcerer's Wand, and you
+            can learn either or both. A talent unlocks once you have the one before it, and where two branches meet,
+            either one is enough.
           </li>
           <li>
-            Every tree ends in a capstone that needs <strong>level 30</strong>.
+            Artificer's <strong>Juggernaut Chassis</strong> and <strong>Silent Mender</strong> are a choice: you can only
+            learn one of them.
+          </li>
+          <li>
+            Every tree has at least one capstone that needs <strong>level 30</strong>.
           </li>
         </ul>
 

@@ -23,7 +23,7 @@ function onRing(t) {
 
 // Each tree's name sits just clear of its stars: above them for the top and sideways trees, on the outer side for the
 // upper diagonals (so it doesn't run into the next tree), below them for the lower ones. The game's own label spots
-// overlap the stars once eleven trees share the circle. A name that would cover another tree's stars (Gadgets' under
+// overlap the stars once eleven trees share the circle. A name that would cover another tree's stars (Artificer's under
 // Firearms' pistol branch) takes the next spot that's clear.
 const PLACED = PROPHECY_TREES.map(onRing);
 
@@ -58,14 +58,13 @@ export const TREES = PLACED.map((t) => {
   return { ...t, ...spot };
 });
 
-// The lines between the stars: a spoke from the start point to each tree's root, then each talent to its parents
+// The lines between the stars: a spoke from the start point to each tree's root (Sorcery has two), then each talent to its parents
 // (along the game's route when it bends). `a` and `b` are the `<tree id>:<node id>` keys at each end (`a` is null
 // for a spoke).
 export const EDGES = TREES.flatMap((t) => {
-  const root = t.nodes.find((n) => n.parents.length === 0);
-  const spoke = { key: `${t.id}:spoke`, tree: t, pts: [[0, 0], [root.x, root.y]], a: null, b: `${t.id}:${root.id}`, spoke: true };
+  const roots = t.nodes.filter((n) => n.parents.length === 0);
   return [
-    spoke,
+    ...roots.map((r) => ({ key: `${t.id}:spoke-${r.id}`, tree: t, pts: [[0, 0], [r.x, r.y]], a: null, b: `${t.id}:${r.id}`, spoke: true })),
     ...t.nodes.flatMap((n) =>
       n.parents.map((p) => {
         const from = t.nodes.find((m) => m.id === p);

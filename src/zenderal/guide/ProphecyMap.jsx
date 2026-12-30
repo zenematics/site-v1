@@ -8,13 +8,15 @@ const GOLD = '#e8c46e';
 const HOME = { cx: 0, cy: 0, s: PROPHECY_EXTENT + 15 };
 const MIN_S = 4;
 const MAX_S = BG;
-// Keys are `<tree id>:<node id>`; bumped when the game renumbers the talents (the pistol branch, 2026-11).
-const STORE = 'zen-prophecy-build-2';
+// Keys are `<tree id>:<node id>`; bumped when the game renumbers the talents (list 1.0.0, 2026-12).
+const STORE = 'zen-prophecy-build-3';
 
 // Every node, keyed `<tree id>:<node id>`, with its tree attached.
 const NODES = new Map();
 for (const t of TREES) for (const n of t.nodes) NODES.set(`${t.id}:${n.id}`, { ...n, key: `${t.id}:${n.id}`, tree: t });
 const parentsOf = (n) => n.parents.map((p) => NODES.get(`${n.tree.id}:${p}`)).filter(Boolean);
+// Talents that can't be learned together with this one.
+const rivalsOf = (n) => (n.excludes || []).map((e) => NODES.get(`${n.tree.id}:${e}`)).filter(Boolean);
 const childrenOf = (n) => [...NODES.values()].filter((c) => c.tree === n.tree && c.parents.includes(n.id));
 
 // The view box around one tree: its talents plus its name.
@@ -169,7 +171,10 @@ export default function ProphecyMap({ treeId, focus, onTree }) {
 
   const used = learned.size;
   const canLearn = (n) =>
-    !learned.has(n.key) && used < MAX_POINTS && (n.parents.length === 0 || parentsOf(n).some((p) => learned.has(p.key)));
+    !learned.has(n.key) &&
+    used < MAX_POINTS &&
+    !rivalsOf(n).some((r) => learned.has(r.key)) &&
+    (n.parents.length === 0 || parentsOf(n).some((p) => learned.has(p.key)));
   const learn = (n) => canLearn(n) && setLearned(new Set([...learned, n.key]));
   // Unlearning also drops whatever no longer has a learned path back to its root.
   const unlearn = (n) => {
@@ -354,6 +359,7 @@ export default function ProphecyMap({ treeId, focus, onTree }) {
               onUnlearn={() => unlearn(active)}
               onClose={selected ? () => setSelected(null) : null}
               full={used >= MAX_POINTS}
+              rival={rivalsOf(active).find((r) => learned.has(r.key))}
             />
           </aside>
         )}
@@ -379,9 +385,10 @@ export default function ProphecyMap({ treeId, focus, onTree }) {
   );
 }
 
-function Detail({ n, st, onLearn, onUnlearn, onClose, full }) {
+function Detail({ n, st, onLearn, onUnlearn, onClose, full, rival }) {
   const needs = parentsOf(n).map((p) => p.name);
   const children = childrenOf(n);
+  const rivals = rivalsOf(n);
   return (
     <div className="pmap__detail">
       {onClose && (
@@ -397,8 +404,9 @@ function Detail({ n, st, onLearn, onUnlearn, onClose, full }) {
       <h3 className="g-card__title">{n.name}</h3>
       <p>{n.desc}</p>
       <p className="g-note">
-        {needs.length ? `Requires ${needs.join(' or ')}.` : 'The first talent of the tree.'}
+        {needs.length ? `Requires ${needs.join(' or ')}.` : 'A starting talent of the tree.'}
         {n.level ? ` Needs level ${n.level}.` : ''}
+        {rivals.length ? ` Can't be combined with ${rivals.map((r) => r.name).join(', ')}.` : ''}
         {children.length ? ` Leads to ${children.map((c) => c.name).join(', ')}.` : ''}
       </p>
       {st === 'learned' ? (
@@ -407,7 +415,7 @@ function Detail({ n, st, onLearn, onUnlearn, onClose, full }) {
         </button>
       ) : (
         <button type="button" className="chip is-on" disabled={st !== 'open'} onClick={onLearn}>
-          {st === 'open' ? 'Learn' : full ? 'No points left' : `Learn ${needs.length ? needs.join(' or ') : ''} first`}
+          {st === 'open' ? 'Learn' : full ? 'No points left' : rival ? `Unlearn ${rival.name} first` : `Learn ${needs.length ? needs.join(' or ') : ''} first`}
         </button>
       )}
     </div>

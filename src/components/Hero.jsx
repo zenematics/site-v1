@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LINKS, PANEL_VIDEOS } from '../config.js';
+import { LINKS, PANEL_VIDEOS, stageLabel } from '../config.js';
 import Logo from '../zenderal/Logo.jsx';
 import YouTube from './YouTube.jsx';
 
@@ -297,8 +297,6 @@ export default function Hero({ zenderalStage = 'Beta' }) {
   // Below `wide` the mark fades to a watermark, so the video can span the panel.
   const videoRoom = (markW) => (wide ? `calc(94cqw - ${markW} - 56px - 40px)` : null);
 
-  const stageLabel = zenderalStage + (zenderalStage === 'Release' ? '' : ' · In testing');
-
   // Open, the Zenematics mark grows into a faint watermark coming in from the top
   // right, its right side cut off by the panel edge (as on the mobile hero).
   const logoW = p0.on ? '125vh' : 'min(70vh,90%)';
@@ -446,7 +444,7 @@ export default function Hero({ zenderalStage = 'Beta' }) {
         <Expanded s={p2} room={videoRoom('min(52vh, 36cqw)')} minWidth="1000px">
           <div className="eyebrow-row">
             <span className="eyebrow" style={{ color: ACCENT.zenderal }}>Modlist</span>
-            <span className="stage-badge">{stageLabel}</span>
+            <span className="stage-badge">{stageLabel(zenderalStage)}</span>
           </div>
           {/* The wordmark above (PanelLogo) stands in for the title. */}
           <h2 className="sr-only">Zenderal</h2>

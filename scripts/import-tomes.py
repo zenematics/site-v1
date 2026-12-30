@@ -133,10 +133,9 @@ TALENTS = {
     'TVR_Druid_A000_Spell_Druidcraft': ('Druidic', 'Druidcraft'), 'TVR_Druid_R075_Spell_BrambleGrowth': ('Druidic', 'Bramble Growth'),
     'TVR_Druid_A025_Spell_ForceOfNature': ('Druidic', 'Force of Nature'), 'TVR_Shaman_C000_Spell_CreateWaterTotem': ('Druidic', 'Water Totem'),
     'TVR_Shaman_C025_Spell_CreateTreeTotem': ('Druidic', 'Tree Totem'), 'TVR_Shaman_C075_Spell_CreateEarthTotem': ('Druidic', 'Earth Totem'),
-    '_AV_PLAYER_WindBallSpawnTornado_75': ('Druidic', 'Twister'), '_K02_DiamondWallSpell': ('Sorcery', 'Frost Spires'),
-    '_K02_FlareStormSpell': ('Sorcery', 'Wildfire'), '_K01_CelestialVortex': ('Sorcery', 'Gravity Well'),
-    '_K01_PsijicWaterGlobe': ('Sorcery', 'Drowning Orb'),
-    'shvl_ShatterstepSpell': ('Sorcery', 'Blink Step'), 'shvl_TwinDecoysApprenticeSpell': ('Sorcery', 'Twin Effigies'),
+    '_K02_DiamondWallSpell': ('Sorcery', 'Frost Spires'),
+    '_K02_FlareStormSpell': ('Sorcery', 'Wildfire'),
+    'shvl_TwinDecoysApprenticeSpell': ('Sorcery', 'Twin Effigies'),
     'shvl_TwinDecoysAdeptSpell': ('Sorcery', 'Twin Effigies'), 'shvl_TwinDecoysExpertSpell': ('Sorcery', 'Twin Effigies'),
     'shvl_TwinDecoysMasterSpell': ('Sorcery', 'Twin Effigies')}
 RAGE = {'Heavenfall', 'Shadow Carve', 'Dark Deluge', 'Shadowbringer', 'Bloodletter', 'Soulrender'}   # A Dark Warrior's Tale's class actions

@@ -14,6 +14,8 @@ const ui = JSON.parse(readFileSync(SRC, 'utf8'));
 const r2 = (v) => Math.round(v * 100) / 100;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const old = Object.fromEntries(PROPHECY_TREES.map((t) => [t.id, t]));
+// Trees the game renamed (new id -> old), so they keep their colour and banner.
+const RENAMED = { artificer: 'gadgets' };
 
 // The routes are in the tree's own shape units; fit the shape-to-map similarity (scale, rotation, offset) from its
 // nodes, which carry both.
@@ -30,7 +32,7 @@ function shapeToMap(t) {
 
 const trees = ui.trees.map((t) => {
   const id = slug(t.name);
-  const prev = old[id];
+  const prev = old[id] ?? old[RENAMED[id]];
   if (!prev) console.warn(`New tree ${t.name}: give it a colour in ${OUT}.`);
   const map = shapeToMap(t);
   return {
@@ -49,6 +51,7 @@ const trees = ui.trees.map((t) => {
         name: n.name,
         desc: n.description,
         parents: n.parents,
+        ...(n.excludes?.length && { excludes: n.excludes }),
         x: r2(n.mx),
         y: r2(n.my),
         side: n.labelSide,

@@ -478,7 +478,7 @@ export const ARMOR_SETS = [
   },
   {
     name: 'Eclipse', type: 'Mage', tree: 'Sorcery', zenderal: true,
-    bonuses: ['Mana +40.', 'Elementalism +10%.', 'Blink Step is free, and at 50% Arcane Fever or more every spell costs 15% less.'],
+    bonuses: ['Mana +40.', 'Elementalism +10%.', 'Attacking with the attuned Arcane Bladestaff or a wand surrounds you with a Spell Ward (Rank IV) until you stop. At 50% Arcane Fever or more every spell costs 15% less.'],
     extras: ['Scarf (counts in place of the hooded one)', 'Trousers', 'Mantle (women)'],
     pieces: [
       { name: 'Hooded Scarf of the Eclipse', where: ["Dropped by Bordam on Vyn's north-west coast"] },
@@ -488,7 +488,7 @@ export const ARMOR_SETS = [
     ],
   },
   {
-    name: 'Starling Tinker', type: 'Light', tree: 'Gadgets', zenderal: true,
+    name: 'Starling Tinker', type: 'Light', tree: 'Artificer', zenderal: true,
     bonuses: ['Fire and shock resistance +20%.', 'Automatons deal 25% less damage to you.', 'The Utility Droid heals twice as much, and Clockwork Turrets fire 25% faster.'],
     extras: ['Mask (counts in place of the visor)'],
     pieces: [
