@@ -1968,8 +1968,9 @@ html {
     display: grid;
   }
 }
-/* Expanded magic (Grimoire.jsx): a pinned grimoire, the spell count climbing as each pack lights up and its spells'
-   names fade in round it (--p on a pack's names and step, 0 → 1). Reduced motion shows the end. */
+/* Expanded magic (Grimoire.jsx): the Sea of Eventualities (sea3d.js), the camera backing out of the mage's cave (--lore,
+   its opening text, 1 → 0; --in, the counter, 0 → 1), then the spell count climbing as each pack's shards surface round it
+   with their spells' names (--p on a pack's names and step, 0 → 1). Reduced motion shows the end. */
 .zmagic {
   position: relative;
   /* Over firearms, pinned under the end of its run, and under the combat section (z-index 2). */
@@ -2030,14 +2031,57 @@ html {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 58% 30%;
   filter: brightness(0.5) saturate(0.55);
-  scale: calc(1.1 - var(--t, 1) * 0.08);
+}
+/* The sea fades in over the cave once it's loaded, on the same picture. */
+.zmagic__sea {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 8%, #16202e, #0b0f17 55%, #07080a);
+  transition: opacity 0.6s;
+}
+.zmagic__pin.is-sea .zmagic__sea {
+  opacity: 1;
+}
+.zmagic__sea canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The opening line over the cave, below the mage's face. */
+.zmagic__lore {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 160px 24px max(7vh, 40px);
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(7, 8, 10, 0.8) 55%);
+  opacity: var(--lore, 0);
+  pointer-events: none;
+}
+.zmagic__line {
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 60px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #ece9e2;
+  text-wrap: balance;
+}
+.zmagic__lore .zmagic__sub {
+  max-width: 600px;
+  line-height: 1.6;
+  text-wrap: balance;
 }
 .zmagic__shade {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 40% 38% at 50% 53%, rgba(7, 8, 10, 0.85), rgba(7, 8, 10, 0.55) 70%, rgba(7, 8, 10, 0.4));
+  background: radial-gradient(ellipse 40% 38% at 50% 53%, rgba(7, 8, 10, 0.85), rgba(7, 8, 10, 0.55) 65%, rgba(7, 8, 10, 0) 100%);
+  opacity: var(--in, 1);
 }
 .zmagic__names {
   position: absolute;
@@ -2050,10 +2094,10 @@ html {
   white-space: nowrap;
   font-weight: 500;
   letter-spacing: 0.06em;
-  text-shadow: 0 0 12px rgba(7, 8, 10, 0.9);
+  color: color-mix(in srgb, var(--c) 45%, #fff);
+  text-shadow: 0 0 3px rgba(7, 8, 10, 0.9), 0 0 12px rgba(7, 8, 10, 0.9);
   /* Each name has its own delay (--d) within its pack's slice, so they arrive one by one. */
   opacity: calc(var(--a) * clamp(0, (var(--p) - var(--d)) / 0.35, 1));
-  filter: blur(calc((1 - clamp(0, (var(--p) - var(--d)) / 0.35, 1)) * 4px));
 }
 .zmagic__name--start {
   translate: 0 -50%;
@@ -2072,6 +2116,7 @@ html {
   align-items: center;
   gap: 10px;
   text-align: center;
+  opacity: var(--in, 1);
 }
 .zmagic__count {
   font-size: clamp(88px, 13vw, 168px);
@@ -2131,7 +2176,7 @@ html {
 /* What the spells cost and who sells the best of them, once every pack has joined (--t, the run's progress). */
 .zmagic__note,
 .zmagic__link {
-  opacity: clamp(0, (var(--t, 1) - 0.76) / 0.1, 1);
+  opacity: clamp(0, (var(--t, 1) - 0.84) / 0.08, 1);
 }
 .zmagic__note {
   max-width: 560px;
@@ -2148,12 +2193,12 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   /* The run is content, not padding: a sticky box can't move into its parent's padding. */
-  /* A screen under the combat section's last swing, the packs, then two screens for the shot (UNDER and SHOT in
+  /* A screen under the combat section's last swing, the dive and the packs, then two screens for the shot (UNDER and SHOT in
      Grimoire.jsx). */
   .zmagic__run::after {
     content: '';
     display: block;
-    height: 460vh;
+    height: 600vh;
   }
   /* Revealed in place by the sword and left through the bullet hole (Grimoire.jsx clips it), so no fades. */
   .zmagic__pin {
@@ -5464,19 +5509,19 @@ html {
       rgba(7, 8, 10, 0.85) calc(100% - var(--skirt))
     );
   }
-  .zmagic__backdrop {
+  .zmagic__backdrop,
+  .zmagic__sea {
     height: calc(100% + var(--skirt));
   }
-  /* The shade's ellipse stays fitted to the screen; below it, its edge's darkness. */
-  .zmagic__pin::after {
+  /* The opening text's dark carries on below the screen. */
+  .zmagic__lore::after {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
     top: 100%;
     height: var(--skirt);
-    background: rgba(7, 8, 10, 0.4);
-    pointer-events: none;
+    background: rgba(7, 8, 10, 0.8);
   }
 }
 
