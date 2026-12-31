@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROPHECY_EXTENT } from './prophecy.js';
-import { BG, EDGES, TREES } from './prophecyLayout.js';
+import { BG, EDGES, EXTENT, TREES } from './prophecyLayout.js';
 
 const ART = `${import.meta.env.BASE_URL}uploads/guide/prophecy/`;
 const MAX_POINTS = 30;
 const GOLD = '#e8c46e';
-const HOME = { cx: 0, cy: 0, s: PROPHECY_EXTENT + 15 };
+const HOME = { cx: 0, cy: 0, s: EXTENT + 15 };
 const MIN_S = 4;
 const MAX_S = BG;
-// Keys are `<tree id>:<node id>`; bumped when the game renumbers the talents (list 1.0.0, 2026-12).
-const STORE = 'zen-prophecy-build-3';
+// Keys are `<tree id>:<node id>`; bumped when the game renumbers the talents (the Occult tree, after list 1.0.0).
+const STORE = 'zen-prophecy-build-4';
 
 // Every node, keyed `<tree id>:<node id>`, with its tree attached.
 const NODES = new Map();

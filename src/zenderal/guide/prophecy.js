@@ -3,7 +3,7 @@
 // order; `id` and `parents` are the game's node indexes; `excludes` are talents it can't be learned with. x/y are
 // radial-map units (y up, start point at 0,0); `side` places the label (0 below, 1 above, 2 right, 3 left); `routes`
 // bend a prerequisite line through waypoints. Art: public/uploads/guide/prophecy/ (`bg` only for trees with their own banner).
-export const PROPHECY_EXTENT = 56.72;
+export const PROPHECY_EXTENT = 76.58;
 
 export const PROPHECY_TREES = [
  {
@@ -14,7 +14,7 @@ export const PROPHECY_TREES = [
   "bg": "faith.webp",
   "label": [
    0,
-   48.13
+   65.64
   ],
   "routes": [
    {
@@ -23,7 +23,7 @@ export const PROPHECY_TREES = [
     "via": [
      [
       0,
-      39.63
+      56.24
      ]
     ]
    },
@@ -33,7 +33,7 @@ export const PROPHECY_TREES = [
     "via": [
      [
       0,
-      39.63
+      56.24
      ]
     ]
    },
@@ -43,7 +43,7 @@ export const PROPHECY_TREES = [
     "via": [
      [
       0,
-      39.63
+      56.24
      ]
     ]
    },
@@ -53,7 +53,7 @@ export const PROPHECY_TREES = [
     "via": [
      [
       0,
-      39.63
+      56.24
      ]
     ]
    },
@@ -63,7 +63,7 @@ export const PROPHECY_TREES = [
     "via": [
      [
       0,
-      42.03
+      58.64
      ]
     ]
    }
@@ -75,7 +75,7 @@ export const PROPHECY_TREES = [
     "desc": "Grants the \"Consecrate Dead\" spell: cast it on a corpse to burn it to ash with holy light and restore 30 Health, Mana and Stamina. Undead it strikes take 15 damage and stagger.",
     "parents": [],
     "x": 0,
-    "y": 34.03,
+    "y": 50.64,
     "side": 2,
     "img": "consecratedead.webp"
    },
@@ -87,7 +87,7 @@ export const PROPHECY_TREES = [
      0
     ],
     "x": 0,
-    "y": 31.63,
+    "y": 48.24,
     "side": 0,
     "stat": true
    },
@@ -99,8 +99,8 @@ export const PROPHECY_TREES = [
      0
     ],
     "x": 0,
-    "y": 36.83,
-    "side": 3,
+    "y": 53.44,
+    "side": 2,
     "stat": true
    },
    {
@@ -111,7 +111,7 @@ export const PROPHECY_TREES = [
      1
     ],
     "x": -2.6,
-    "y": 39.63,
+    "y": 56.24,
     "side": 0,
     "img": "righteouspath.webp"
    },
@@ -123,8 +123,8 @@ export const PROPHECY_TREES = [
      1
     ],
     "x": 2.6,
-    "y": 39.63,
-    "side": 0,
+    "y": 56.24,
+    "side": 2,
     "img": "smite.webp"
    },
    {
@@ -135,8 +135,8 @@ export const PROPHECY_TREES = [
      3
     ],
     "x": -5.2,
-    "y": 39.63,
-    "side": 1,
+    "y": 56.24,
+    "side": 3,
     "stat": true
    },
    {
@@ -148,7 +148,7 @@ export const PROPHECY_TREES = [
      5
     ],
     "x": 0,
-    "y": 42.03,
+    "y": 58.64,
     "side": 2,
     "img": "templar.webp"
    },
@@ -160,7 +160,7 @@ export const PROPHECY_TREES = [
      5
     ],
     "x": 5.2,
-    "y": 39.63,
+    "y": 56.24,
     "side": 2,
     "stat": true
    },
@@ -172,7 +172,7 @@ export const PROPHECY_TREES = [
      9
     ],
     "x": -1.9,
-    "y": 42.03,
+    "y": 58.64,
     "side": 3,
     "stat": true
    },
@@ -184,7 +184,7 @@ export const PROPHECY_TREES = [
      9
     ],
     "x": 1.9,
-    "y": 42.03,
+    "y": 58.64,
     "side": 2,
     "stat": true
    },
@@ -196,7 +196,7 @@ export const PROPHECY_TREES = [
      7
     ],
     "x": 0,
-    "y": 44.43,
+    "y": 61.04,
     "side": 2,
     "level": 30,
     "img": "wrathofthelightborn.webp"
@@ -210,8 +210,8 @@ export const PROPHECY_TREES = [
   "color": "#cd8c50",
   "bg": "firearms.webp",
   "label": [
-   29.37,
-   45.71
+   39,
+   60.69
   ],
   "routes": [],
   "nodes": [
@@ -220,8 +220,8 @@ export const PROPHECY_TREES = [
     "name": "Quick Reload",
     "desc": "You reload muskets 30% faster.",
     "parents": [],
-    "x": 18.4,
-    "y": 28.62,
+    "x": 27.38,
+    "y": 42.6,
     "side": 3,
     "img": "quickreload.webp"
    },
@@ -232,8 +232,8 @@ export const PROPHECY_TREES = [
     "parents": [
      11
     ],
-    "x": 20.83,
-    "y": 26.97,
+    "x": 29.81,
+    "y": 40.95,
     "side": 0,
     "stat": true
    },
@@ -244,8 +244,8 @@ export const PROPHECY_TREES = [
     "parents": [
      11
     ],
-    "x": 19.97,
-    "y": 30.94,
+    "x": 28.95,
+    "y": 44.92,
     "side": 3,
     "stat": true
    },
@@ -256,9 +256,9 @@ export const PROPHECY_TREES = [
     "parents": [
      12
     ],
-    "x": 21.31,
-    "y": 33.41,
-    "side": 1,
+    "x": 30.3,
+    "y": 47.39,
+    "side": 3,
     "img": "elementalrounds.webp"
    },
    {
@@ -268,9 +268,9 @@ export const PROPHECY_TREES = [
     "parents": [
      12
     ],
-    "x": 23.39,
-    "y": 32.48,
-    "side": 3,
+    "x": 32.37,
+    "y": 46.46,
+    "side": 2,
     "img": "bleedingshot.webp"
    },
    {
@@ -280,8 +280,8 @@ export const PROPHECY_TREES = [
     "parents": [
      12
     ],
-    "x": 22.4,
-    "y": 29.28,
+    "x": 31.38,
+    "y": 43.26,
     "side": 2,
     "img": "ricochetrounds.webp"
    },
@@ -292,9 +292,9 @@ export const PROPHECY_TREES = [
     "parents": [
      14
     ],
-    "x": 18.96,
-    "y": 33.68,
-    "side": 1,
+    "x": 27.94,
+    "y": 47.66,
+    "side": 3,
     "stat": true
    },
    {
@@ -305,8 +305,8 @@ export const PROPHECY_TREES = [
      14,
      16
     ],
-    "x": 22.96,
-    "y": 35.92,
+    "x": 31.94,
+    "y": 49.9,
     "side": 3,
     "img": "runandgun.webp"
    },
@@ -317,8 +317,8 @@ export const PROPHECY_TREES = [
     "parents": [
      18
     ],
-    "x": 25.49,
-    "y": 29.6,
+    "x": 34.48,
+    "y": 43.58,
     "side": 2,
     "img": "hairtrigger.webp"
    },
@@ -329,9 +329,9 @@ export const PROPHECY_TREES = [
     "parents": [
      16
     ],
-    "x": 25.69,
-    "y": 32.13,
-    "side": 2,
+    "x": 34.67,
+    "y": 46.1,
+    "side": 3,
     "stat": true
    },
    {
@@ -341,9 +341,9 @@ export const PROPHECY_TREES = [
     "parents": [
      24
     ],
-    "x": 27.09,
-    "y": 38.67,
-    "side": 2,
+    "x": 36.08,
+    "y": 52.65,
+    "side": 3,
     "stat": true
    },
    {
@@ -353,8 +353,8 @@ export const PROPHECY_TREES = [
     "parents": [
      24
     ],
-    "x": 24.8,
-    "y": 38.78,
+    "x": 33.78,
+    "y": 52.76,
     "side": 3,
     "stat": true
    },
@@ -365,8 +365,8 @@ export const PROPHECY_TREES = [
     "parents": [
      19
     ],
-    "x": 27.88,
-    "y": 31.36,
+    "x": 36.86,
+    "y": 45.34,
     "side": 2,
     "img": "pointblank.webp"
    },
@@ -377,8 +377,8 @@ export const PROPHECY_TREES = [
     "parents": [
      19
     ],
-    "x": 27.16,
-    "y": 33.79,
+    "x": 36.14,
+    "y": 47.77,
     "side": 2,
     "img": "bladeandbarrel.webp"
    },
@@ -389,9 +389,9 @@ export const PROPHECY_TREES = [
     "parents": [
      26
     ],
-    "x": 27.05,
-    "y": 42.09,
-    "side": 0,
+    "x": 36.03,
+    "y": 56.07,
+    "side": 2,
     "level": 30,
     "img": "deadeye.webp"
    },
@@ -403,8 +403,8 @@ export const PROPHECY_TREES = [
      20,
      21
     ],
-    "x": 29.68,
-    "y": 34.01,
+    "x": 38.66,
+    "y": 47.99,
     "side": 2,
     "img": "coupdegrace.webp"
    },
@@ -415,8 +415,8 @@ export const PROPHECY_TREES = [
     "parents": [
      22
     ],
-    "x": 30.44,
-    "y": 36.88,
+    "x": 39.43,
+    "y": 50.85,
     "side": 2,
     "level": 30,
     "img": "fanthehammer.webp"
@@ -430,8 +430,8 @@ export const PROPHECY_TREES = [
   "color": "#bea569",
   "bg": "gadgets.webp",
   "label": [
-   48.51,
-   22.15
+   65.8,
+   30.05
   ],
   "routes": [],
   "nodes": [
@@ -440,8 +440,8 @@ export const PROPHECY_TREES = [
     "name": "Explosive Tripwire",
     "desc": "Grants the \"Explosive Tripwire\" power: set a tripwire in front of you that stays until something trips it (5 at most; another replaces the oldest). When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals 40 damage plus 6 for each of your levels. Your gadgets run on a Gadget Battery: the tripwire, Landmines and Cryo Grenade each take 25% of it and work from 25% charge; the rest need it full. The charge is spent the moment you use a gadget and starts coming back at once, from empty in 3 minutes. Every hit you land with lightning damage puts 1% back (channelled lightning 1% a second), and every enemy you kill with it another 5%.",
     "parents": [],
-    "x": 30.95,
-    "y": 14.13,
+    "x": 46.06,
+    "y": 21.04,
     "side": 3,
     "img": "tripwire.webp"
    },
@@ -452,8 +452,8 @@ export const PROPHECY_TREES = [
     "parents": [
      28
     ],
-    "x": 28.77,
-    "y": 13.14,
+    "x": 43.88,
+    "y": 20.04,
     "side": 0,
     "stat": true
    },
@@ -464,9 +464,9 @@ export const PROPHECY_TREES = [
     "parents": [
      28
     ],
-    "x": 33.13,
-    "y": 15.13,
-    "side": 0,
+    "x": 48.25,
+    "y": 22.03,
+    "side": 3,
     "stat": true
    },
    {
@@ -476,8 +476,8 @@ export const PROPHECY_TREES = [
     "parents": [
      29
     ],
-    "x": 30.59,
-    "y": 19.25,
+    "x": 45.71,
+    "y": 26.15,
     "side": 3,
     "img": "landmines.webp"
    },
@@ -488,8 +488,8 @@ export const PROPHECY_TREES = [
     "parents": [
      29
     ],
-    "x": 33.96,
-    "y": 18.15,
+    "x": 49.07,
+    "y": 25.05,
     "side": 3,
     "img": "smokescreen.webp"
    },
@@ -500,8 +500,8 @@ export const PROPHECY_TREES = [
     "parents": [
      29
     ],
-    "x": 35.95,
-    "y": 13.78,
+    "x": 51.06,
+    "y": 20.68,
     "side": 2,
     "img": "utilitydroid.webp"
    },
@@ -512,8 +512,8 @@ export const PROPHECY_TREES = [
     "parents": [
      29
     ],
-    "x": 34.58,
-    "y": 10.52,
+    "x": 49.69,
+    "y": 17.42,
     "side": 0,
     "img": "cryogrenade.webp"
    },
@@ -527,8 +527,8 @@ export const PROPHECY_TREES = [
     "excludes": [
      36
     ],
-    "x": 35.95,
-    "y": 11.14,
+    "x": 51.06,
+    "y": 18.04,
     "side": 0,
     "img": "silentmender.webp"
    },
@@ -539,8 +539,8 @@ export const PROPHECY_TREES = [
     "parents": [
      34
     ],
-    "x": 39.71,
-    "y": 15.17,
+    "x": 54.83,
+    "y": 22.07,
     "side": 2,
     "stat": true
    },
@@ -551,8 +551,8 @@ export const PROPHECY_TREES = [
     "parents": [
      31
     ],
-    "x": 37.47,
-    "y": 20.08,
+    "x": 52.58,
+    "y": 26.98,
     "side": 1,
     "stat": true
    },
@@ -564,8 +564,8 @@ export const PROPHECY_TREES = [
      31,
      34
     ],
-    "x": 35.5,
-    "y": 16.21,
+    "x": 50.61,
+    "y": 23.11,
     "side": 3,
     "img": "clockworkturret.webp"
    },
@@ -576,8 +576,8 @@ export const PROPHECY_TREES = [
     "parents": [
      31
     ],
-    "x": 33,
-    "y": 20.24,
+    "x": 48.11,
+    "y": 27.14,
     "side": 1,
     "img": "chaff.webp"
    },
@@ -591,8 +591,8 @@ export const PROPHECY_TREES = [
     "excludes": [
      37
     ],
-    "x": 37.95,
-    "y": 12.05,
+    "x": 53.06,
+    "y": 18.96,
     "side": 2,
     "img": "juggernautchassis.webp"
    },
@@ -603,8 +603,8 @@ export const PROPHECY_TREES = [
     "parents": [
      40
     ],
-    "x": 37.59,
-    "y": 15.74,
+    "x": 52.7,
+    "y": 22.64,
     "side": 2,
     "stat": true
    },
@@ -615,8 +615,8 @@ export const PROPHECY_TREES = [
     "parents": [
      40
     ],
-    "x": 36.5,
-    "y": 18.1,
+    "x": 51.62,
+    "y": 25,
     "side": 2,
     "stat": true
    },
@@ -627,8 +627,8 @@ export const PROPHECY_TREES = [
     "parents": [
      42
     ],
-    "x": 38.59,
-    "y": 17.62,
+    "x": 53.7,
+    "y": 24.53,
     "side": 2,
     "level": 30,
     "img": "overclock.webp"
@@ -640,8 +640,8 @@ export const PROPHECY_TREES = [
     "parents": [
      43
     ],
-    "x": 40.77,
-    "y": 18.62,
+    "x": 55.89,
+    "y": 25.52,
     "side": 2,
     "level": 30,
     "img": "starlingpowerarmor.webp"
@@ -654,8 +654,8 @@ export const PROPHECY_TREES = [
   "tagline": "Darkness, stealth and stolen strength.",
   "color": "#828caa",
   "label": [
-   55.35,
-   -7.96
+   72.99,
+   -10.49
   ],
   "routes": [
    {
@@ -663,8 +663,8 @@ export const PROPHECY_TREES = [
     "to": 57,
     "via": [
      [
-      39.02,
-      -5.61
+      55.47,
+      -7.98
      ]
     ]
    }
@@ -675,8 +675,8 @@ export const PROPHECY_TREES = [
     "name": "Gather Shadows",
     "desc": "Darkness gathers in you while you stand in shadow, up to 10: the darker it is, the faster. In light it slowly fades. Your Shadow talents spend Darkness instead of Mana. Grants the \"Gather Shadows\" spell (3 Darkness): for 60 seconds, your melee attacks and Shadow spells are up to 50% stronger in darkness.",
     "parents": [],
-    "x": 33.68,
-    "y": -4.84,
+    "x": 50.12,
+    "y": -7.21,
     "side": 3,
     "img": "gathershadows.webp"
    },
@@ -687,8 +687,8 @@ export const PROPHECY_TREES = [
     "parents": [
      45
     ],
-    "x": 31.7,
-    "y": -4.56,
+    "x": 48.14,
+    "y": -6.92,
     "side": 3,
     "stat": true
    },
@@ -699,8 +699,8 @@ export const PROPHECY_TREES = [
     "parents": [
      45
     ],
-    "x": 35.66,
-    "y": -5.13,
+    "x": 52.1,
+    "y": -7.49,
     "side": 3,
     "stat": true
    },
@@ -711,8 +711,8 @@ export const PROPHECY_TREES = [
     "parents": [
      46
     ],
-    "x": 37.22,
-    "y": -2.72,
+    "x": 53.66,
+    "y": -5.09,
     "side": 3,
     "img": "drainingshroud.webp"
    },
@@ -723,8 +723,8 @@ export const PROPHECY_TREES = [
     "parents": [
      46
     ],
-    "x": 36.48,
-    "y": -7.87,
+    "x": 52.92,
+    "y": -10.24,
     "side": 3,
     "img": "nightblade.webp"
    },
@@ -735,8 +735,8 @@ export const PROPHECY_TREES = [
     "parents": [
      46
     ],
-    "x": 37.34,
-    "y": -5.37,
+    "x": 53.79,
+    "y": -7.73,
     "side": 0,
     "img": "shadeveil.webp"
    },
@@ -747,9 +747,9 @@ export const PROPHECY_TREES = [
     "parents": [
      52
     ],
-    "x": 38.23,
-    "y": -5.5,
-    "side": 2,
+    "x": 54.68,
+    "y": -7.86,
+    "side": 1,
     "img": "darkness.webp"
    },
    {
@@ -759,8 +759,8 @@ export const PROPHECY_TREES = [
     "parents": [
      48
     ],
-    "x": 40.67,
-    "y": -1.2,
+    "x": 57.11,
+    "y": -3.56,
     "side": 1,
     "stat": true
    },
@@ -772,8 +772,8 @@ export const PROPHECY_TREES = [
      48,
      50
     ],
-    "x": 39.02,
-    "y": -5.61,
+    "x": 55.47,
+    "y": -7.98,
     "side": 2,
     "img": "pullthroughshadows.webp"
    },
@@ -784,8 +784,8 @@ export const PROPHECY_TREES = [
     "parents": [
      50
     ],
-    "x": 39.36,
-    "y": -10.31,
+    "x": 55.8,
+    "y": -12.67,
     "side": 0,
     "stat": true
    },
@@ -796,8 +796,8 @@ export const PROPHECY_TREES = [
     "parents": [
      54
     ],
-    "x": 39.29,
-    "y": -3.73,
+    "x": 55.74,
+    "y": -6.09,
     "side": 2,
     "stat": true
    },
@@ -808,9 +808,9 @@ export const PROPHECY_TREES = [
     "parents": [
      54
     ],
-    "x": 38.75,
-    "y": -7.49,
-    "side": 0,
+    "x": 55.2,
+    "y": -9.86,
+    "side": 3,
     "stat": true
    },
    {
@@ -820,9 +820,9 @@ export const PROPHECY_TREES = [
     "parents": [
      56
     ],
-    "x": 43.38,
-    "y": -6.24,
-    "side": 1,
+    "x": 59.82,
+    "y": -8.6,
+    "side": 0,
     "level": 30,
     "img": "nightfall.webp"
    },
@@ -833,9 +833,9 @@ export const PROPHECY_TREES = [
     "parents": [
      57
     ],
-    "x": 45.75,
-    "y": -6.58,
-    "side": 0,
+    "x": 62.2,
+    "y": -8.94,
+    "side": 2,
     "level": 30,
     "img": "shadowclone.webp"
    }
@@ -848,8 +848,8 @@ export const PROPHECY_TREES = [
   "color": "#6ebeaf",
   "bg": "martial-arts.webp",
   "label": [
-   36.97,
-   -32.04
+   50.89,
+   -44.1
   ],
   "routes": [],
   "nodes": [
@@ -858,9 +858,9 @@ export const PROPHECY_TREES = [
     "name": "Iron Fist",
     "desc": "Your unarmed attacks deal extra damage equal to 10% of your current Stamina. Requires both hands to be empty.",
     "parents": [],
-    "x": 25.71,
-    "y": -22.28,
-    "side": 3,
+    "x": 38.27,
+    "y": -33.16,
+    "side": 1,
     "img": "ironfist.webp"
    },
    {
@@ -870,8 +870,8 @@ export const PROPHECY_TREES = [
     "parents": [
      59
     ],
-    "x": 24.05,
-    "y": -20.84,
+    "x": 36.61,
+    "y": -31.72,
     "side": 1,
     "stat": true
    },
@@ -882,9 +882,9 @@ export const PROPHECY_TREES = [
     "parents": [
      59
     ],
-    "x": 27.38,
-    "y": -23.72,
-    "side": 0,
+    "x": 39.93,
+    "y": -34.6,
+    "side": 3,
     "stat": true
    },
    {
@@ -894,9 +894,9 @@ export const PROPHECY_TREES = [
     "parents": [
      60
     ],
-    "x": 33.11,
-    "y": -22.6,
-    "side": 1,
+    "x": 45.67,
+    "y": -33.48,
+    "side": 2,
     "img": "invoker.webp"
    },
    {
@@ -906,8 +906,8 @@ export const PROPHECY_TREES = [
     "parents": [
      60
     ],
-    "x": 30.89,
-    "y": -23.33,
+    "x": 43.45,
+    "y": -34.21,
     "side": 2,
     "img": "hissingdragon.webp"
    },
@@ -918,8 +918,8 @@ export const PROPHECY_TREES = [
     "parents": [
      60
     ],
-    "x": 27.49,
-    "y": -27.26,
+    "x": 40.04,
+    "y": -38.14,
     "side": 3,
     "img": "stunningblows.webp"
    },
@@ -930,8 +930,8 @@ export const PROPHECY_TREES = [
     "parents": [
      62
     ],
-    "x": 31.71,
-    "y": -20.86,
+    "x": 44.27,
+    "y": -31.74,
     "side": 1,
     "stat": true
    },
@@ -943,8 +943,8 @@ export const PROPHECY_TREES = [
      62,
      65
     ],
-    "x": 29.95,
-    "y": -25.95,
+    "x": 42.5,
+    "y": -36.83,
     "side": 2,
     "img": "breakingwaves.webp"
    },
@@ -955,8 +955,8 @@ export const PROPHECY_TREES = [
     "parents": [
      65
     ],
-    "x": 25.16,
-    "y": -28.42,
+    "x": 37.72,
+    "y": -39.3,
     "side": 0,
     "stat": true
    },
@@ -967,8 +967,8 @@ export const PROPHECY_TREES = [
     "parents": [
      67
     ],
-    "x": 32.09,
-    "y": -26.22,
+    "x": 44.65,
+    "y": -37.1,
     "side": 2,
     "stat": true
    },
@@ -979,9 +979,9 @@ export const PROPHECY_TREES = [
     "parents": [
      67
     ],
-    "x": 30.52,
-    "y": -28.03,
-    "side": 0,
+    "x": 43.08,
+    "y": -38.91,
+    "side": 2,
     "stat": true
    },
    {
@@ -991,8 +991,8 @@ export const PROPHECY_TREES = [
     "parents": [
      69
     ],
-    "x": 32.82,
-    "y": -28.44,
+    "x": 45.38,
+    "y": -39.32,
     "side": 2,
     "level": 30,
     "img": "flowstate.webp"
@@ -1006,8 +1006,8 @@ export const PROPHECY_TREES = [
   "color": "#d75a4b",
   "bg": "glory.webp",
   "label": [
-   14.66,
-   -49.93
+   19.68,
+   -67.02
   ],
   "routes": [
    {
@@ -1015,8 +1015,8 @@ export const PROPHECY_TREES = [
     "to": 74,
     "via": [
      [
-      10.88,
-      -37.05
+      15.56,
+      -52.99
      ]
     ]
    },
@@ -1025,8 +1025,8 @@ export const PROPHECY_TREES = [
     "to": 76,
     "via": [
      [
-      10.88,
-      -37.05
+      15.56,
+      -52.99
      ]
     ]
    },
@@ -1035,8 +1035,8 @@ export const PROPHECY_TREES = [
     "to": 78,
     "via": [
      [
-      10.88,
-      -37.05
+      15.56,
+      -52.99
      ]
     ]
    },
@@ -1045,8 +1045,8 @@ export const PROPHECY_TREES = [
     "to": 78,
     "via": [
      [
-      10.88,
-      -37.05
+      15.56,
+      -52.99
      ]
     ]
    },
@@ -1055,8 +1055,8 @@ export const PROPHECY_TREES = [
     "to": 81,
     "via": [
      [
-      11.72,
-      -39.9
+      16.4,
+      -55.84
      ]
     ]
    }
@@ -1067,9 +1067,9 @@ export const PROPHECY_TREES = [
     "name": "Seismic Stomp",
     "desc": "Grants the \"Seismic Stomp\" talent (150 seconds cooldown): stomp the ground to send out a shockwave that makes every enemy within 19 feet bleed for 50 damage over 5 seconds, while time briefly slows. Enemies of your level or lower are hurled into the air; stronger and unique enemies are staggered for 3 seconds instead.",
     "parents": [],
-    "x": 9.59,
-    "y": -32.65,
-    "side": 2,
+    "x": 14.27,
+    "y": -48.59,
+    "side": 3,
     "img": "seismicstomp.webp"
    },
    {
@@ -1079,8 +1079,8 @@ export const PROPHECY_TREES = [
     "parents": [
      71
     ],
-    "x": 8.83,
-    "y": -30.06,
+    "x": 13.51,
+    "y": -46,
     "side": 1,
     "stat": true
    },
@@ -1091,8 +1091,8 @@ export const PROPHECY_TREES = [
     "parents": [
      71
     ],
-    "x": 10.27,
-    "y": -34.98,
+    "x": 14.95,
+    "y": -50.92,
     "side": 3,
     "stat": true
    },
@@ -1103,9 +1103,9 @@ export const PROPHECY_TREES = [
     "parents": [
      72
     ],
-    "x": 13.99,
-    "y": -36.14,
-    "side": 0,
+    "x": 18.67,
+    "y": -52.08,
+    "side": 2,
     "img": "secondwind.webp"
    },
    {
@@ -1115,9 +1115,9 @@ export const PROPHECY_TREES = [
     "parents": [
      72
     ],
-    "x": 7.77,
-    "y": -37.96,
-    "side": 1,
+    "x": 12.45,
+    "y": -53.91,
+    "side": 3,
     "img": "dragonscale.webp"
    },
    {
@@ -1127,9 +1127,9 @@ export const PROPHECY_TREES = [
     "parents": [
      74
     ],
-    "x": 16.53,
-    "y": -34.27,
-    "side": 2,
+    "x": 21.21,
+    "y": -50.21,
+    "side": 1,
     "stat": true
    },
    {
@@ -1140,9 +1140,9 @@ export const PROPHECY_TREES = [
      74,
      76
     ],
-    "x": 11.72,
-    "y": -39.9,
-    "side": 0,
+    "x": 16.4,
+    "y": -55.84,
+    "side": 2,
     "img": "deathorglory.webp"
    },
    {
@@ -1152,9 +1152,9 @@ export const PROPHECY_TREES = [
     "parents": [
      76
     ],
-    "x": 4.62,
-    "y": -37.76,
-    "side": 0,
+    "x": 9.3,
+    "y": -53.71,
+    "side": 1,
     "stat": true
    },
    {
@@ -1164,8 +1164,8 @@ export const PROPHECY_TREES = [
     "parents": [
      78
     ],
-    "x": 14.18,
-    "y": -39.18,
+    "x": 18.86,
+    "y": -55.12,
     "side": 2,
     "stat": true
    },
@@ -1176,8 +1176,8 @@ export const PROPHECY_TREES = [
     "parents": [
      78
     ],
-    "x": 9.25,
-    "y": -40.62,
+    "x": 13.94,
+    "y": -56.56,
     "side": 0,
     "stat": true
    },
@@ -1188,8 +1188,8 @@ export const PROPHECY_TREES = [
     "parents": [
      80
     ],
-    "x": 13.62,
-    "y": -46.38,
+    "x": 18.3,
+    "y": -62.32,
     "side": 1,
     "level": 30,
     "img": "warbanner.webp"
@@ -1202,8 +1202,8 @@ export const PROPHECY_TREES = [
   "tagline": "Fury, blood and the strength of the fallen.",
   "color": "#f0781e",
   "label": [
-   -15.19,
-   -51.74
+   -20.21,
+   -68.83
   ],
   "routes": [],
   "nodes": [
@@ -1212,8 +1212,8 @@ export const PROPHECY_TREES = [
     "name": "Bloodied Fury",
     "desc": "Rage builds as you fight: every melee hit you land and every hit you take adds a stack, up to 10. Each stack makes your attacks 2% stronger. After 6 seconds without a hit, Rage fades by one stack every 3 seconds, and it is gone when combat ends.",
     "parents": [],
-    "x": -9.59,
-    "y": -32.65,
+    "x": -14.27,
+    "y": -48.59,
     "side": 2,
     "img": "bloodiedfury.webp"
    },
@@ -1224,8 +1224,8 @@ export const PROPHECY_TREES = [
     "parents": [
      82
     ],
-    "x": -8.83,
-    "y": -30.06,
+    "x": -13.51,
+    "y": -46,
     "side": 1,
     "stat": true
    },
@@ -1236,8 +1236,8 @@ export const PROPHECY_TREES = [
     "parents": [
      82
     ],
-    "x": -10.35,
-    "y": -35.24,
+    "x": -15.03,
+    "y": -51.18,
     "side": 2,
     "stat": true
    },
@@ -1248,9 +1248,9 @@ export const PROPHECY_TREES = [
     "parents": [
      83
     ],
-    "x": -8.18,
-    "y": -38.41,
-    "side": 3,
+    "x": -12.86,
+    "y": -54.35,
+    "side": 2,
     "img": "heavenfall.webp"
    },
    {
@@ -1260,9 +1260,9 @@ export const PROPHECY_TREES = [
     "parents": [
      83
     ],
-    "x": -13.88,
-    "y": -36.73,
-    "side": 2,
+    "x": -18.56,
+    "y": -52.67,
+    "side": 3,
     "img": "shadowbringer.webp"
    },
    {
@@ -1272,9 +1272,9 @@ export const PROPHECY_TREES = [
     "parents": [
      89
     ],
-    "x": -16.09,
-    "y": -34.68,
-    "side": 1,
+    "x": -20.77,
+    "y": -50.62,
+    "side": 3,
     "stat": true
    },
    {
@@ -1284,8 +1284,8 @@ export const PROPHECY_TREES = [
     "parents": [
      85
     ],
-    "x": -5.21,
-    "y": -37.87,
+    "x": -9.89,
+    "y": -53.81,
     "side": 1,
     "stat": true
    },
@@ -1296,8 +1296,8 @@ export const PROPHECY_TREES = [
     "parents": [
      85
     ],
-    "x": -6.2,
-    "y": -41.24,
+    "x": -10.88,
+    "y": -57.18,
     "side": 2,
     "img": "shadowcarve.webp"
    },
@@ -1308,8 +1308,8 @@ export const PROPHECY_TREES = [
     "parents": [
      89
     ],
-    "x": -17.08,
-    "y": -38.04,
+    "x": -21.76,
+    "y": -53.99,
     "side": 3,
     "img": "bloodletter.webp"
    },
@@ -1320,8 +1320,8 @@ export const PROPHECY_TREES = [
     "parents": [
      85
     ],
-    "x": -8.91,
-    "y": -41.85,
+    "x": -13.59,
+    "y": -57.79,
     "side": 0,
     "img": "darkdeluge.webp"
    },
@@ -1332,9 +1332,9 @@ export const PROPHECY_TREES = [
     "parents": [
      89
     ],
-    "x": -15.13,
-    "y": -40.02,
-    "side": 2,
+    "x": -19.81,
+    "y": -55.97,
+    "side": 3,
     "img": "soulrender.webp"
    },
    {
@@ -1344,9 +1344,9 @@ export const PROPHECY_TREES = [
     "parents": [
      91
     ],
-    "x": -17.92,
-    "y": -40.89,
-    "side": 0,
+    "x": -22.6,
+    "y": -56.84,
+    "side": 3,
     "stat": true
    },
    {
@@ -1357,9 +1357,9 @@ export const PROPHECY_TREES = [
      87,
      91
     ],
-    "x": -12.4,
-    "y": -42.23,
-    "side": 3,
+    "x": -17.08,
+    "y": -58.17,
+    "side": 0,
     "img": "untempered.webp"
    },
    {
@@ -1369,9 +1369,9 @@ export const PROPHECY_TREES = [
     "parents": [
      94
     ],
-    "x": -13.24,
-    "y": -45.08,
-    "side": 2,
+    "x": -17.92,
+    "y": -61.02,
+    "side": 3,
     "stat": true
    },
    {
@@ -1381,8 +1381,8 @@ export const PROPHECY_TREES = [
     "parents": [
      95
     ],
-    "x": -14.15,
-    "y": -48.19,
+    "x": -18.83,
+    "y": -64.13,
     "side": 2,
     "level": 30,
     "img": "vehemence.webp"
@@ -1395,8 +1395,8 @@ export const PROPHECY_TREES = [
   "tagline": "Roots, totems and the wild.",
   "color": "#73b45f",
   "label": [
-   -39.7,
-   -34.4
+   -53.61,
+   -46.46
   ],
   "routes": [
    {
@@ -1404,12 +1404,12 @@ export const PROPHECY_TREES = [
     "to": 121,
     "via": [
      [
-      -25.64,
-      -31.22
+      -38.2,
+      -42.1
      ],
      [
-      -29.8,
-      -33.76
+      -42.35,
+      -44.64
      ]
     ]
    }
@@ -1420,8 +1420,8 @@ export const PROPHECY_TREES = [
     "name": "Druidcraft",
     "desc": "Grants the \"Druidcraft\" spell: cast it on a corpse and nature reclaims it, growing a plant you can harvest, and you heal 20 Health and gather a Goodberry.",
     "parents": [],
-    "x": -25.71,
-    "y": -22.28,
+    "x": -38.27,
+    "y": -33.16,
     "side": 2,
     "img": "druidcraft.webp"
    },
@@ -1432,8 +1432,8 @@ export const PROPHECY_TREES = [
     "parents": [
      97
     ],
-    "x": -24.2,
-    "y": -20.97,
+    "x": -36.76,
+    "y": -31.85,
     "side": 1,
     "stat": true
    },
@@ -1444,8 +1444,8 @@ export const PROPHECY_TREES = [
     "parents": [
      97
     ],
-    "x": -27.23,
-    "y": -23.59,
+    "x": -39.78,
+    "y": -34.47,
     "side": 2,
     "stat": true
    },
@@ -1456,8 +1456,8 @@ export const PROPHECY_TREES = [
     "parents": [
      98
     ],
-    "x": -26.88,
-    "y": -26.74,
+    "x": -39.44,
+    "y": -37.62,
     "side": 2,
     "img": "thehunt.webp"
    },
@@ -1468,8 +1468,8 @@ export const PROPHECY_TREES = [
     "parents": [
      98
     ],
-    "x": -28.28,
-    "y": -24.51,
+    "x": -40.84,
+    "y": -35.39,
     "side": 2,
     "img": "gust.webp"
    },
@@ -1480,8 +1480,8 @@ export const PROPHECY_TREES = [
     "parents": [
      98
     ],
-    "x": -29.86,
-    "y": -22.69,
+    "x": -42.41,
+    "y": -33.57,
     "side": 3,
     "img": "watertotem.webp"
    },
@@ -1492,8 +1492,8 @@ export const PROPHECY_TREES = [
     "parents": [
      108
     ],
-    "x": -27.91,
-    "y": -21.27,
+    "x": -40.47,
+    "y": -32.15,
     "side": 2,
     "img": "aspectoftheraven.webp"
    },
@@ -1504,8 +1504,8 @@ export const PROPHECY_TREES = [
     "parents": [
      100
     ],
-    "x": -26.48,
-    "y": -29.03,
+    "x": -39.04,
+    "y": -39.91,
     "side": 0,
     "stat": true
    },
@@ -1516,8 +1516,8 @@ export const PROPHECY_TREES = [
     "parents": [
      100
     ],
-    "x": -24.71,
-    "y": -28.03,
+    "x": -37.26,
+    "y": -38.91,
     "side": 2,
     "img": "wolfpack.webp"
    },
@@ -1528,9 +1528,9 @@ export const PROPHECY_TREES = [
     "parents": [
      100
     ],
-    "x": -29.3,
-    "y": -28.83,
-    "side": 0,
+    "x": -41.86,
+    "y": -39.71,
+    "side": 2,
     "img": "bramblegrowth.webp"
    },
    {
@@ -1540,9 +1540,9 @@ export const PROPHECY_TREES = [
     "parents": [
      104
     ],
-    "x": -29.34,
-    "y": -25.43,
-    "side": 0,
+    "x": -41.9,
+    "y": -36.31,
+    "side": 2,
     "img": "twister.webp"
    },
    {
@@ -1552,8 +1552,8 @@ export const PROPHECY_TREES = [
     "parents": [
      108
     ],
-    "x": -33.37,
-    "y": -22.3,
+    "x": -45.93,
+    "y": -33.18,
     "side": 1,
     "img": "treetotem.webp"
    },
@@ -1564,8 +1564,8 @@ export const PROPHECY_TREES = [
     "parents": [
      108
     ],
-    "x": -30.69,
-    "y": -20.51,
+    "x": -43.25,
+    "y": -31.39,
     "side": 1,
     "stat": true
    },
@@ -1576,8 +1576,8 @@ export const PROPHECY_TREES = [
     "parents": [
      110
     ],
-    "x": -35.89,
-    "y": -21.84,
+    "x": -48.45,
+    "y": -32.72,
     "side": 3,
     "img": "aspectoftheserpent.webp"
    },
@@ -1588,8 +1588,8 @@ export const PROPHECY_TREES = [
     "parents": [
      110
     ],
-    "x": -34.6,
-    "y": -23.63,
+    "x": -47.16,
+    "y": -34.51,
     "side": 3,
     "stat": true
    },
@@ -1600,8 +1600,8 @@ export const PROPHECY_TREES = [
     "parents": [
      103
     ],
-    "x": -28.4,
-    "y": -31.09,
+    "x": -40.96,
+    "y": -41.97,
     "side": 0,
     "img": "entangle.webp"
    },
@@ -1612,9 +1612,9 @@ export const PROPHECY_TREES = [
     "parents": [
      105
     ],
-    "x": -30.4,
-    "y": -26.34,
-    "side": 1,
+    "x": -42.96,
+    "y": -37.22,
+    "side": 3,
     "img": "tornado.webp"
    },
    {
@@ -1624,8 +1624,8 @@ export const PROPHECY_TREES = [
     "parents": [
      110
     ],
-    "x": -33.01,
-    "y": -25.16,
+    "x": -45.57,
+    "y": -36.04,
     "side": 3,
     "img": "earthtotem.webp"
    },
@@ -1636,8 +1636,8 @@ export const PROPHECY_TREES = [
     "parents": [
      103
     ],
-    "x": -30.72,
-    "y": -30.86,
+    "x": -43.28,
+    "y": -41.74,
     "side": 0,
     "img": "forceofnature.webp"
    },
@@ -1648,8 +1648,8 @@ export const PROPHECY_TREES = [
     "parents": [
      110
     ],
-    "x": -34.25,
-    "y": -20.68,
+    "x": -46.81,
+    "y": -31.56,
     "side": 1,
     "img": "naturesway.webp"
    },
@@ -1660,8 +1660,8 @@ export const PROPHECY_TREES = [
     "parents": [
      113
     ],
-    "x": -36.53,
-    "y": -24.77,
+    "x": -49.08,
+    "y": -35.65,
     "side": 3,
     "img": "aspectofthebear.webp"
    },
@@ -1672,8 +1672,8 @@ export const PROPHECY_TREES = [
     "parents": [
      106
     ],
-    "x": -31.46,
-    "y": -27.26,
+    "x": -44.01,
+    "y": -38.14,
     "side": 3,
     "img": "stormcloud.webp"
    },
@@ -1685,8 +1685,8 @@ export const PROPHECY_TREES = [
      103,
      113
     ],
-    "x": -32.52,
-    "y": -28.18,
+    "x": -45.07,
+    "y": -39.06,
     "side": 3,
     "stat": true
    },
@@ -1697,8 +1697,8 @@ export const PROPHECY_TREES = [
     "parents": [
      113
     ],
-    "x": -35.07,
-    "y": -26.15,
+    "x": -47.62,
+    "y": -37.03,
     "side": 3,
     "img": "aspectofthecat.webp"
    },
@@ -1710,8 +1710,8 @@ export const PROPHECY_TREES = [
      114,
      101
     ],
-    "x": -34.63,
-    "y": -30.01,
+    "x": -47.19,
+    "y": -40.89,
     "side": 3,
     "level": 30,
     "img": "fullmoon.webp"
@@ -1725,8 +1725,8 @@ export const PROPHECY_TREES = [
   "color": "#6e9be6",
   "bg": "arcane-archery.webp",
   "label": [
-   -52.98,
-   -7.62
+   -69.42,
+   -9.98
   ],
   "routes": [
    {
@@ -1734,8 +1734,8 @@ export const PROPHECY_TREES = [
     "to": 132,
     "via": [
      [
-      -38.83,
-      -5.58
+      -55.27,
+      -7.95
      ]
     ]
    }
@@ -1746,9 +1746,9 @@ export const PROPHECY_TREES = [
     "name": "Arcane Arsenal",
     "desc": "Grants the \"Arcane Arsenal\" power: choose Fire, Frost or Lightning, and your bow hits deal 10 extra damage of that element.",
     "parents": [],
-    "x": -33.68,
-    "y": -4.84,
-    "side": 1,
+    "x": -50.12,
+    "y": -7.21,
+    "side": 2,
     "img": "arcanearsenal.webp"
    },
    {
@@ -1758,9 +1758,9 @@ export const PROPHECY_TREES = [
     "parents": [
      122
     ],
-    "x": -31.7,
-    "y": -4.56,
-    "side": 2,
+    "x": -48.14,
+    "y": -6.92,
+    "side": 1,
     "stat": true
    },
    {
@@ -1770,8 +1770,8 @@ export const PROPHECY_TREES = [
     "parents": [
      122
     ],
-    "x": -35.46,
-    "y": -5.1,
+    "x": -51.91,
+    "y": -7.46,
     "side": 2,
     "stat": true
    },
@@ -1782,8 +1782,8 @@ export const PROPHECY_TREES = [
     "parents": [
      123
     ],
-    "x": -36.7,
-    "y": -9.12,
+    "x": -53.15,
+    "y": -11.48,
     "side": 0,
     "img": "nodistractions.webp"
    },
@@ -1794,9 +1794,9 @@ export const PROPHECY_TREES = [
     "parents": [
      123
     ],
-    "x": -37.78,
-    "y": -1.59,
-    "side": 2,
+    "x": -54.23,
+    "y": -3.96,
+    "side": 3,
     "img": "iceshot.webp"
    },
    {
@@ -1806,8 +1806,8 @@ export const PROPHECY_TREES = [
     "parents": [
      125
     ],
-    "x": -34.75,
-    "y": -10.05,
+    "x": -51.19,
+    "y": -12.41,
     "side": 0,
     "stat": true
    },
@@ -1819,8 +1819,8 @@ export const PROPHECY_TREES = [
      125,
      127
     ],
-    "x": -38.83,
-    "y": -5.58,
+    "x": -55.27,
+    "y": -7.95,
     "side": 3,
     "img": "sendaraven.webp"
    },
@@ -1831,8 +1831,8 @@ export const PROPHECY_TREES = [
     "parents": [
      127
     ],
-    "x": -36.17,
-    "y": -0.15,
+    "x": -52.62,
+    "y": -2.51,
     "side": 1,
     "stat": true
    },
@@ -1843,8 +1843,8 @@ export const PROPHECY_TREES = [
     "parents": [
      129
     ],
-    "x": -38.56,
-    "y": -7.46,
+    "x": -55,
+    "y": -9.83,
     "side": 2,
     "stat": true
    },
@@ -1855,8 +1855,8 @@ export const PROPHECY_TREES = [
     "parents": [
      129
     ],
-    "x": -39.1,
-    "y": -3.7,
+    "x": -55.54,
+    "y": -6.07,
     "side": 3,
     "stat": true
    },
@@ -1867,8 +1867,8 @@ export const PROPHECY_TREES = [
     "parents": [
      131
     ],
-    "x": -42.19,
-    "y": -6.07,
+    "x": -58.64,
+    "y": -8.43,
     "side": 3,
     "level": 30,
     "img": "lionsarrow.webp"
@@ -1876,14 +1876,14 @@ export const PROPHECY_TREES = [
   ]
  },
  {
-  "id": "necromancy",
-  "name": "Necromancy",
-  "tagline": "Summons, sacrifice and the restless dead.",
+  "id": "occult",
+  "name": "Occult",
+  "tagline": "Summons, sacrifice and the souls you feed.",
   "color": "#a56ed2",
   "bg": "necromancy.webp",
   "label": [
-   -47.02,
-   21.47
+   -68.93,
+   31.48
   ],
   "routes": [],
   "nodes": [
@@ -1892,10 +1892,20 @@ export const PROPHECY_TREES = [
     "name": "Corpse Fever",
     "desc": "You can command one more summon for every 25% Arcane Fever you have.",
     "parents": [],
-    "x": -30.95,
-    "y": 14.13,
+    "x": -46.06,
+    "y": 21.04,
     "side": 2,
     "img": "corpsefever.webp"
+   },
+   {
+    "id": 144,
+    "name": "Soulglass",
+    "desc": "Grants Soulglass, a sigil stone of black glass - the Occult tree's implement, learned beside its summons. Equip it like a spell and it floats over your left hand. Tap the left cast key to fire Eldritch Blast (20 Mana, no Health, one every 2 seconds): tormented souls twist into a bolt that runs through every enemy in its path. Hold the key instead and the orb charges its heavier casts. An enemy burning with Witch Bolt takes 20 more from every Blast, the same resonance the Warlock's Eldritch Blast has. Every Soulglass spell but the Blast costs a little Health as well as Mana, and all of them grow with your Entropy. And the \"Soul Offering\" power: crush the smallest filled soul gem you carry to feed the souls. Leave them hungry and they drink from the only cup they can reach.",
+    "parents": [],
+    "x": -49.56,
+    "y": 19.73,
+    "side": 0,
+    "img": "soulglass.webp"
    },
    {
     "id": 135,
@@ -1904,9 +1914,9 @@ export const PROPHECY_TREES = [
     "parents": [
      133
     ],
-    "x": -30.23,
-    "y": 12.75,
-    "side": 0,
+    "x": -45.86,
+    "y": 18.65,
+    "side": 2,
     "stat": true
    },
    {
@@ -1916,10 +1926,46 @@ export const PROPHECY_TREES = [
     "parents": [
      133
     ],
-    "x": -31.73,
-    "y": 15.63,
+    "x": -46.29,
+    "y": 23.63,
+    "side": 2,
+    "stat": true
+   },
+   {
+    "id": 147,
+    "name": "Cursed Bond",
+    "desc": "Soulglass learns Cursed Bond, its charged cast: hold the left cast key until the bar fills and release to bind the enemy you aim at, and all those close to it, to a single heart (90 Mana, 15 Health). The pain of one is felt by the others, and Eldritch Blast drinks from the bound: half the Health a Blast takes from them is yours.",
+    "parents": [
+     144
+    ],
+    "x": -51.13,
+    "y": 21.61,
+    "side": 3,
+    "img": "cursedbond.webp"
+   },
+   {
+    "id": 156,
+    "name": "Grave Vigour",
+    "desc": "Your maximum Health is increased by 25.",
+    "parents": [
+     144
+    ],
+    "x": -51.87,
+    "y": 18.53,
     "side": 0,
     "stat": true
+   },
+   {
+    "id": 154,
+    "name": "Spectral Step",
+    "desc": "Soulglass learns Spectral Step: a tap while sprinting, with the orb in your left hand, and you come apart into smoke and take shape again farther ahead (15 Mana, no Health).",
+    "parents": [
+     147
+    ],
+    "x": -48.79,
+    "y": 22.41,
+    "side": 2,
+    "img": "spectralstep.webp"
    },
    {
     "id": 136,
@@ -1928,8 +1974,8 @@ export const PROPHECY_TREES = [
     "parents": [
      134
     ],
-    "x": -30.82,
-    "y": 16.7,
+    "x": -44.36,
+    "y": 24.6,
     "side": 2,
     "img": "darkeffigy.webp"
    },
@@ -1940,10 +1986,34 @@ export const PROPHECY_TREES = [
     "parents": [
      134
     ],
-    "x": -32.63,
-    "y": 17.36,
-    "side": 3,
+    "x": -46.54,
+    "y": 26.62,
+    "side": 2,
     "img": "willingsacrifice.webp"
+   },
+   {
+    "id": 145,
+    "name": "Hands of the Grave",
+    "desc": "Grants Hands of the Grave, a spell for your right hand cast only while Soulglass is in your left: opens a black pit where you aim. The hands inside seize whoever steps in and drag them down.",
+    "parents": [
+     147
+    ],
+    "x": -49.72,
+    "y": 23.93,
+    "side": 0,
+    "img": "handsofthegrave.webp"
+   },
+   {
+    "id": 146,
+    "name": "Ravenous Swarm",
+    "desc": "Grants Ravenous Swarm, a spell for your right hand cast only while Soulglass is in your left: starving souls hunt your enemies on their own for 8 seconds, longer for every kill. When their victim dies, they leap to the next.",
+    "parents": [
+     147
+    ],
+    "x": -53.48,
+    "y": 23.21,
+    "side": 3,
+    "img": "ravenousswarm.webp"
    },
    {
     "id": 137,
@@ -1952,8 +2022,8 @@ export const PROPHECY_TREES = [
     "parents": [
      136
     ],
-    "x": -29.81,
-    "y": 17.58,
+    "x": -42.41,
+    "y": 25.26,
     "side": 2,
     "stat": true
    },
@@ -1964,10 +2034,58 @@ export const PROPHECY_TREES = [
     "parents": [
      138
     ],
-    "x": -33.53,
-    "y": 19.09,
-    "side": 3,
+    "x": -46.8,
+    "y": 29.61,
+    "side": 2,
     "img": "deaddontforget.webp"
+   },
+   {
+    "id": 149,
+    "name": "Marionette",
+    "desc": "Grants the \"Marionette\" talent (200 seconds cooldown): something climbs onto an enemy's back and makes it fight for you. When it is done playing, the souls collect.",
+    "parents": [
+     145
+    ],
+    "x": -50.89,
+    "y": 25.84,
+    "side": 3,
+    "img": "marionette.webp"
+   },
+   {
+    "id": 151,
+    "name": "Death Pact",
+    "desc": "Grants the \"Death Pact\" talent (200 seconds cooldown): for a while, the blow that would kill you does not. The souls take someone nearby instead.",
+    "parents": [
+     145
+    ],
+    "x": -48.7,
+    "y": 26.03,
+    "side": 0,
+    "img": "deathpact.webp"
+   },
+   {
+    "id": 152,
+    "name": "Procession of the Dead",
+    "desc": "Grants the \"Procession of the Dead\" talent (200 seconds cooldown): a tide of souls rises before you and sweeps everything away. It leaves them ravenous.",
+    "parents": [
+     146
+    ],
+    "x": -53.07,
+    "y": 25.45,
+    "side": 3,
+    "img": "processionofthedead.webp"
+   },
+   {
+    "id": 155,
+    "name": "Soul Reap",
+    "desc": "Grants Soul Reap, a spell for your right hand cast only while Soulglass is in your left: tears the soul out of a weakened enemy. A soul still strong snaps back, and it hurts.",
+    "parents": [
+     146
+    ],
+    "x": -55.79,
+    "y": 24.42,
+    "side": 3,
+    "img": "soulreap.webp"
    },
    {
     "id": 139,
@@ -1976,8 +2094,8 @@ export const PROPHECY_TREES = [
     "parents": [
      138
     ],
-    "x": -31.57,
-    "y": 18.43,
+    "x": -44.41,
+    "y": 27.5,
     "side": 2,
     "stat": true
    },
@@ -1988,8 +2106,8 @@ export const PROPHECY_TREES = [
     "parents": [
      140
     ],
-    "x": -32.73,
-    "y": 20.24,
+    "x": -44.99,
+    "y": 30.76,
     "side": 1,
     "stat": true
    },
@@ -2000,8 +2118,44 @@ export const PROPHECY_TREES = [
     "parents": [
      140
     ],
-    "x": -35.65,
-    "y": 18.94,
+    "x": -50.11,
+    "y": 30.73,
+    "side": 1,
+    "stat": true
+   },
+   {
+    "id": 159,
+    "name": "Soulfed Mind",
+    "desc": "Your Mana regenerates 10 percent faster.",
+    "parents": [
+     151
+    ],
+    "x": -49.27,
+    "y": 27.99,
+    "side": 3,
+    "stat": true
+   },
+   {
+    "id": 157,
+    "name": "Whispering Well",
+    "desc": "Your Mana regenerates 10 percent faster.",
+    "parents": [
+     152
+    ],
+    "x": -54.22,
+    "y": 27.16,
+    "side": 3,
+    "stat": true
+   },
+   {
+    "id": 158,
+    "name": "Deathless Flesh",
+    "desc": "Your maximum Health is increased by 25.",
+    "parents": [
+     155
+    ],
+    "x": -57.5,
+    "y": 25.68,
     "side": 3,
     "stat": true
    },
@@ -2012,11 +2166,51 @@ export const PROPHECY_TREES = [
     "parents": [
      142
     ],
-    "x": -37.1,
-    "y": 16.94,
-    "side": 3,
+    "x": -54.16,
+    "y": 31.18,
+    "side": 1,
     "level": 30,
     "img": "legiondamned.webp"
+   },
+   {
+    "id": 153,
+    "name": "The Long Night",
+    "desc": "Grants the \"Long Night of Solace\" talent (10 minutes cooldown, 25% Arcane Fever): the sky goes black and burns from within with your magic. Hordes of souls break loose and fall upon anyone in their path - foe, friend or stranger. You alone are spared, and sheltered.",
+    "parents": [
+     149,
+     159
+    ],
+    "x": -51.73,
+    "y": 28.58,
+    "side": 2,
+    "level": 30,
+    "img": "thelongnight.webp"
+   },
+   {
+    "id": 148,
+    "name": "Wave of Subjugation",
+    "desc": "Grants Wave of Subjugation, the orb's crowning spell, for your right hand and cast only while Soulglass is in your left: hold it, and a tide of tormented souls seeks out the enemy you aim at and swallows it. The weaker the victim, the faster it is engulfed. Only lesser enemies can be held: anyone above your level, bosses, legendary enemies and the unique are refused by the souls.",
+    "parents": [
+     157
+    ],
+    "x": -55.93,
+    "y": 28.42,
+    "side": 3,
+    "level": 30,
+    "img": "waveofsubjugation.webp"
+   },
+   {
+    "id": 150,
+    "name": "Restless Legion",
+    "desc": "Grants the \"Restless Legion\" talent (200 seconds cooldown): souls crawl into every corpse nearby and raise them all at once to fight for you.",
+    "parents": [
+     158
+    ],
+    "x": -59.02,
+    "y": 26.95,
+    "side": 3,
+    "level": 30,
+    "img": "restlesslegion.webp"
    }
   ]
  },
@@ -2026,442 +2220,442 @@ export const PROPHECY_TREES = [
   "tagline": "The Arcane Bladestaff or the Sorcerer's Wand: elements, stars and raw arcane might.",
   "color": "#5ac8e6",
   "label": [
-   -28.34,
-   44.1
+   -38.14,
+   59.34
   ],
   "routes": [
    {
-    "from": 165,
-    "to": 150,
+    "from": 181,
+    "to": 166,
     "via": [
      [
-      -16.34,
-      25.43
+      -25.32,
+      39.4
      ],
      [
-      -17.31,
-      26.94
+      -26.3,
+      40.92
      ],
      [
-      -18.4,
-      28.62
+      -27.38,
+      42.6
      ],
      [
-      -24.37,
-      29.78
+      -33.35,
+      43.76
      ]
     ]
    },
    {
-    "from": 166,
-    "to": 152,
+    "from": 182,
+    "to": 168,
     "via": [
      [
-      -16.34,
-      25.43
+      -25.32,
+      39.4
      ],
      [
-      -17.31,
-      26.94
+      -26.3,
+      40.92
      ],
      [
-      -18.4,
-      28.62
+      -27.38,
+      42.6
      ],
      [
-      -20.88,
-      32.49
+      -29.86,
+      46.47
      ]
     ]
    },
    {
-    "from": 167,
-    "to": 156,
+    "from": 183,
+    "to": 172,
     "via": [
      [
-      -16.34,
-      25.43
+      -25.32,
+      39.4
      ],
      [
-      -17.31,
-      26.94
+      -26.3,
+      40.92
      ],
      [
-      -18.4,
-      28.62
+      -27.38,
+      42.6
      ],
      [
-      -16.96,
-      34.54
+      -25.95,
+      48.51
      ]
     ]
    },
    {
-    "from": 168,
+    "from": 184,
+    "to": 179,
+    "via": [
+     [
+      -25.32,
+      39.4
+     ],
+     [
+      -26.3,
+      40.92
+     ],
+     [
+      -27.38,
+      42.6
+     ],
+     [
+      -24.42,
+      43.55
+     ]
+    ]
+   },
+   {
+    "from": 180,
+    "to": 162,
+    "via": [
+     [
+      -26.3,
+      40.92
+     ],
+     [
+      -27.38,
+      42.6
+     ]
+    ]
+   },
+   {
+    "from": 180,
     "to": 163,
     "via": [
      [
-      -16.34,
-      25.43
+      -26.3,
+      40.92
      ],
      [
-      -17.31,
-      26.94
-     ],
-     [
-      -18.4,
-      28.62
-     ],
-     [
-      -15.44,
-      29.57
-     ]
-    ]
-   },
-   {
-    "from": 164,
-    "to": 146,
-    "via": [
-     [
-      -17.31,
-      26.94
-     ],
-     [
-      -18.4,
-      28.62
-     ]
-    ]
-   },
-   {
-    "from": 164,
-    "to": 147,
-    "via": [
-     [
-      -17.31,
-      26.94
-     ],
-     [
-      -18.4,
-      28.62
+      -27.38,
+      42.6
      ]
     ]
    }
   ],
   "nodes": [
    {
-    "id": 144,
+    "id": 160,
     "name": "Arcane Bladestaff",
     "desc": "Grants the Arcane Bladestaff and the \"Attune Bladestaff\" power. Wielded like a warhammer, the staff casts the element it is attuned to with every swing: bolts on light hits; fireballs, storms, a cloak and a summon on its seven power attacks - paid in Mana, never Stamina. Learn an attunement to give it an element.",
     "parents": [],
-    "x": -18.4,
-    "y": 28.62,
-    "side": 0,
+    "x": -27.38,
+    "y": 42.6,
+    "side": 3,
     "img": "arcanebladestaff.webp"
    },
    {
-    "id": 164,
+    "id": 180,
     "name": "Sorcerer's Wand",
     "desc": "Grants a wand, the Sorcery tree's second implement beside the Arcane Bladestaff - learn either or both. Wielded like a sword in the right hand, a spell free in the left, it casts with every strike: Flipendo on light attacks (and restores a little Mana), Stupefy on a standing power attack, a shockwave out of a sprint. Its elements are talents of their own: hold a direction while power attacking to cast that element, hold the attack to charge it.",
     "parents": [],
-    "x": -16.34,
-    "y": 25.43,
+    "x": -25.32,
+    "y": 39.4,
     "side": 3,
     "img": "sorcererswand.webp"
    },
    {
-    "id": 169,
+    "id": 185,
     "name": "Protego",
     "desc": "The wand learns Protego: a charged standing power attack raises a ward for five seconds that turns the spells it catches back on their casters; the charge itself staggers everyone around you, and the full charge burns them.",
     "parents": [
-     164
+     180
     ],
-    "x": -13.19,
-    "y": 24.6,
-    "side": 2,
+    "x": -22.18,
+    "y": 38.57,
+    "side": 1,
     "img": "protego.webp"
    },
    {
-    "id": 145,
+    "id": 161,
     "name": "Mana Font",
     "desc": "Your maximum Mana is increased by 75.",
     "parents": [
-     144,
-     164
+     160,
+     180
     ],
-    "x": -17.31,
-    "y": 26.94,
+    "x": -26.3,
+    "y": 40.92,
     "side": 2,
     "stat": true
    },
    {
-    "id": 148,
+    "id": 164,
     "name": "Flame Attunement",
     "desc": "You can attune the Arcane Bladestaff to flame (the Attune power, or the High stance): its first two light attacks cast firebolts and its power attack a fireball, repeated. The talents of the flame, one after another, open the rest of its moveset.",
     "parents": [
-     144
+     160
     ],
-    "x": -24.37,
-    "y": 29.78,
+    "x": -33.35,
+    "y": 43.76,
     "side": 3,
     "img": "flameattunement.webp"
    },
    {
-    "id": 151,
+    "id": 167,
     "name": "Frost Attunement",
     "desc": "You can attune the Arcane Bladestaff to frost (the Attune power, or the Mid stance): its first two light attacks cast ice spikes and its power attack a heavier one, repeated. The talents of the frost, one after another, open the rest of its moveset.",
     "parents": [
-     144
+     160
     ],
-    "x": -20.88,
-    "y": 32.49,
+    "x": -29.86,
+    "y": 46.47,
     "side": 2,
     "img": "frostattunement.webp"
    },
    {
-    "id": 154,
+    "id": 170,
     "name": "Storm Attunement",
     "desc": "You can attune the Arcane Bladestaff to storm (the Attune power, or the Low stance): its first two light attacks cast sparks and its power attack chain lightning, repeated. The talents of the storm, one after another, open the rest of its moveset.",
     "parents": [
-     144
+     160
     ],
-    "x": -16.96,
-    "y": 34.54,
+    "x": -25.95,
+    "y": 48.51,
     "side": 2,
     "img": "stormattunement.webp"
    },
    {
-    "id": 146,
+    "id": 162,
     "name": "Misty Step",
     "desc": "With the attuned Arcane Bladestaff drawn, every dodge turns you to mist: unseen for the roll, re-formed where it lands. You can also dodge out of a sprint. With a wand drawn you dodge the wand's own way: its quick steps, roll and whirl.",
     "parents": [
-     144,
-     164
+     160,
+     180
     ],
-    "x": -15.44,
-    "y": 29.57,
+    "x": -24.42,
+    "y": 43.55,
     "side": 2,
     "img": "mistystep.webp"
    },
    {
-    "id": 165,
+    "id": 181,
     "name": "Bombarda",
     "desc": "The wand learns flame (hold LEFT while power attacking): Bombarda, an exploding bolt; charged, Bombarda Maxima; fully charged, Incendio Ardere, a storm of fire on every enemy around you.",
     "parents": [
-     164
+     180
     ],
-    "x": -17.45,
-    "y": 19.01,
-    "side": 0,
+    "x": -26.43,
+    "y": 32.99,
+    "side": 3,
     "img": "bombarda.webp"
    },
    {
-    "id": 166,
+    "id": 182,
     "name": "Glacius",
     "desc": "The wand learns frost (hold RIGHT while power attacking): Glacius, a bolt that slows its target by half for four seconds; charged, Glacius Maxima slows a group; fully charged, Gelida Tempore slows the world around you for six seconds.",
     "parents": [
-     164
+     180
     ],
-    "x": -10.04,
-    "y": 23.77,
-    "side": 0,
+    "x": -19.03,
+    "y": 37.74,
+    "side": 2,
     "img": "glacius.webp"
    },
    {
-    "id": 167,
+    "id": 183,
     "name": "Verdimillious",
     "desc": "The wand learns storm (hold BACK while power attacking): Verdimillious, a crackling bolt; charged, Verdimillious Maxima; fully charged, Tonitrus Canere calls lightning on every enemy around you.",
     "parents": [
-     164
+     180
     ],
-    "x": -13.42,
-    "y": 20.88,
-    "side": 0,
+    "x": -22.4,
+    "y": 34.86,
+    "side": 2,
     "img": "verdimillious.webp"
    },
    {
-    "id": 168,
+    "id": 184,
     "name": "Descendo",
     "desc": "The wand learns gravity (hold FORWARD while power attacking): Descendo slams an enemy with a heavy stagger - dearly paid, so it cannot be spammed; charged, Deprimo crushes a group; fully charged, Levicorpus lifts every enemy around you and throws them down - bosses stand their ground.",
     "parents": [
-     164
+     180
     ],
-    "x": -16.89,
-    "y": 22.22,
+    "x": -25.88,
+    "y": 36.2,
     "side": 3,
     "img": "descendo.webp"
    },
    {
-    "id": 147,
+    "id": 163,
     "name": "Arcane Study",
     "desc": "Your Elementalism skill is increased by 10.",
     "parents": [
-     144,
-     164
+     160,
+     180
     ],
-    "x": -19.58,
-    "y": 30.47,
+    "x": -28.57,
+    "y": 44.45,
+    "side": 2,
+    "stat": true
+   },
+   {
+    "id": 172,
+    "name": "Storm Ward",
+    "desc": "You gain 15% resistance to lightning.",
+    "parents": [
+     170,
+     183
+    ],
+    "x": -23.57,
+    "y": 48.14,
+    "side": 2,
+    "stat": true
+   },
+   {
+    "id": 166,
+    "name": "Ember Ward",
+    "desc": "You gain 15% resistance to fire.",
+    "parents": [
+     164,
+     181
+    ],
+    "x": -34,
+    "y": 41.44,
     "side": 0,
     "stat": true
    },
    {
-    "id": 156,
-    "name": "Storm Ward",
-    "desc": "You gain 15% resistance to lightning.",
-    "parents": [
-     154,
-     167
-    ],
-    "x": -14.59,
-    "y": 34.16,
-    "side": 2,
-    "stat": true
-   },
-   {
-    "id": 150,
-    "name": "Ember Ward",
-    "desc": "You gain 15% resistance to fire.",
-    "parents": [
-     148,
-     165
-    ],
-    "x": -25.02,
-    "y": 27.46,
-    "side": 3,
-    "stat": true
-   },
-   {
-    "id": 157,
+    "id": 173,
     "name": "Breath of Flame",
     "desc": "The flame-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack breathes fire.",
     "parents": [
-     148
+     164
     ],
-    "x": -25.67,
-    "y": 31.8,
+    "x": -34.65,
+    "y": 45.77,
     "side": 3,
     "img": "breathofflame.webp"
    },
    {
-    "id": 159,
+    "id": 175,
     "name": "Frostwind",
     "desc": "The frost-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack scatters wisps of frost.",
     "parents": [
-     151
+     167
     ],
-    "x": -22.18,
-    "y": 34.51,
+    "x": -31.16,
+    "y": 48.49,
     "side": 1,
     "img": "frostwind.webp"
    },
    {
-    "id": 161,
+    "id": 177,
     "name": "Storm Call",
     "desc": "The storm-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack calls a bolt from the sky.",
     "parents": [
-     154
+     170
     ],
-    "x": -18.26,
-    "y": 36.55,
-    "side": 1,
+    "x": -27.24,
+    "y": 50.53,
+    "side": 2,
     "img": "stormcall.webp"
    },
    {
-    "id": 152,
+    "id": 168,
     "name": "Rime Ward",
     "desc": "You gain 15% resistance to frost.",
     "parents": [
-     151,
-     166
+     167,
+     182
     ],
-    "x": -18.44,
-    "y": 32.4,
+    "x": -27.43,
+    "y": 46.37,
     "side": 2,
     "stat": true
    },
    {
-    "id": 163,
+    "id": 179,
     "name": "Arcane Tide",
     "desc": "Your Mana regenerates 10 percent faster.",
     "parents": [
-     146,
-     168
+     162,
+     184
     ],
-    "x": -12.99,
-    "y": 30.2,
-    "side": 1,
+    "x": -21.97,
+    "y": 44.17,
+    "side": 2,
     "stat": true
    },
    {
-    "id": 158,
+    "id": 174,
     "name": "Mantle of Flame",
     "desc": "The flame-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier bolt, the fourth power attack throws a volley of firebolts, the fifth wraps you in a cloak of flames and calls a storm of fire.",
     "parents": [
-     157
+     173
     ],
-    "x": -26.96,
-    "y": 33.82,
+    "x": -35.95,
+    "y": 47.79,
     "side": 3,
     "img": "mantleofflame.webp"
    },
    {
-    "id": 160,
+    "id": 176,
     "name": "Winter Skin",
     "desc": "The frost-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spike, the fourth power attack raises a frostwind, the fifth skins you in winter and calls a blizzard around you.",
     "parents": [
-     159
+     175
     ],
-    "x": -23.48,
-    "y": 36.53,
+    "x": -32.46,
+    "y": 50.51,
     "side": 2,
     "img": "winterskin.webp"
    },
    {
-    "id": 162,
+    "id": 178,
     "name": "Lightning Cowl",
     "desc": "The storm-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spark, the fourth power attack bursts with sparks, the fifth cowls you in lightning and calls a storm of chain lightning.",
     "parents": [
-     161
+     177
     ],
-    "x": -19.56,
-    "y": 38.57,
+    "x": -28.54,
+    "y": 52.55,
     "side": 2,
     "img": "lightningcowl.webp"
    },
    {
-    "id": 149,
+    "id": 165,
     "name": "Wildfire",
     "desc": "Grants the \"Wildfire\" spell: a bolt of flame strikes for 40 damage and leaves a fire that chases your targets for 10 seconds, burning 12 damage each time it catches them. The bladestaff's last two power attacks open with it: Wildfire itself after the first light attack, a Fire Elemental after the third.",
     "parents": [
-     158
+     174
     ],
-    "x": -28.26,
-    "y": 35.84,
+    "x": -37.24,
+    "y": 49.81,
     "side": 3,
     "level": 30,
     "img": "wildfire.webp"
    },
    {
-    "id": 153,
+    "id": 169,
     "name": "Frost Spires",
     "desc": "Grants the \"Frost Spires\" spell: spires of ice burst from the ground, dealing 30 damage to Health and Stamina - up to four times that the more spires strike - and staggering. The bladestaff's last two power attacks open with it: Ice Form after the first light attack, an Ice Elemental after the third.",
     "parents": [
-     160
+     176
     ],
-    "x": -25.21,
-    "y": 39.22,
+    "x": -34.19,
+    "y": 53.2,
     "side": 3,
     "level": 30,
     "img": "frostspires.webp"
    },
    {
-    "id": 155,
+    "id": 171,
     "name": "Twin Effigies",
     "desc": "Grants the \"Twin Effigies\" spell: two copies of you, one on each side, draw your enemies' attacks for 30 seconds and hurl chain lightning at them every 6 seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health. The bladestaff's last two power attacks open with it: a wall of lightning after the first light attack, the effigies after the third. Your effigies carry storm-attuned bladestaffs of their own, fight with its full moveset, and follow you between fights.",
     "parents": [
-     162
+     178
     ],
-    "x": -20.86,
-    "y": 40.59,
+    "x": -29.84,
+    "y": 54.57,
     "side": 2,
     "level": 30,
     "img": "twineffigies.webp"

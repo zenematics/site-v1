@@ -15,7 +15,7 @@ const r2 = (v) => Math.round(v * 100) / 100;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const old = Object.fromEntries(PROPHECY_TREES.map((t) => [t.id, t]));
 // Trees the game renamed (new id -> old), so they keep their colour and banner.
-const RENAMED = { artificer: 'gadgets' };
+const RENAMED = { artificer: 'gadgets', occult: 'necromancy' };
 
 // The routes are in the tree's own shape units; fit the shape-to-map similarity (scale, rotation, offset) from its
 // nodes, which carry both.

@@ -499,7 +499,7 @@ export const ARMOR_SETS = [
     ],
   },
   {
-    name: 'Deathbinder', type: 'Light', tree: 'Necromancy', zenderal: true,
+    name: 'Deathbinder', type: 'Light', tree: 'Occult', zenderal: true,
     bonuses: ['Health and Mana +20.', 'Entropy +10%.', "A Willing Sacrifice's blasts deal 50% more damage."],
     extras: ['Mask (counts in place of the hood)'],
     pieces: [
