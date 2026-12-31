@@ -478,7 +478,8 @@ export const PROPHECY_TREES = [
     ],
     "x": 30.59,
     "y": 19.25,
-    "side": 3
+    "side": 3,
+    "img": "landmines.webp"
    },
    {
     "id": 31,
@@ -513,7 +514,8 @@ export const PROPHECY_TREES = [
     ],
     "x": 34.58,
     "y": 10.52,
-    "side": 0
+    "side": 0,
+    "img": "cryogrenade.webp"
    },
    {
     "id": 37,
@@ -527,7 +529,8 @@ export const PROPHECY_TREES = [
     ],
     "x": 35.95,
     "y": 11.14,
-    "side": 0
+    "side": 0,
+    "img": "silentmender.webp"
    },
    {
     "id": 35,
@@ -575,7 +578,8 @@ export const PROPHECY_TREES = [
     ],
     "x": 33,
     "y": 20.24,
-    "side": 1
+    "side": 1,
+    "img": "chaff.webp"
    },
    {
     "id": 36,
@@ -589,7 +593,8 @@ export const PROPHECY_TREES = [
     ],
     "x": 37.95,
     "y": 12.05,
-    "side": 2
+    "side": 2,
+    "img": "juggernautchassis.webp"
    },
    {
     "id": 41,
@@ -638,7 +643,8 @@ export const PROPHECY_TREES = [
     "x": 40.77,
     "y": 18.62,
     "side": 2,
-    "level": 30
+    "level": 30,
+    "img": "starlingpowerarmor.webp"
    }
   ]
  },
@@ -830,7 +836,8 @@ export const PROPHECY_TREES = [
     "x": 45.75,
     "y": -6.58,
     "side": 0,
-    "level": 30
+    "level": 30,
+    "img": "shadowclone.webp"
    }
   ]
  },
@@ -1463,7 +1470,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -28.28,
     "y": -24.51,
-    "side": 2
+    "side": 2,
+    "img": "gust.webp"
    },
    {
     "id": 108,
@@ -1486,7 +1494,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -27.91,
     "y": -21.27,
-    "side": 2
+    "side": 2,
+    "img": "aspectoftheraven.webp"
    },
    {
     "id": 102,
@@ -1569,7 +1578,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -35.89,
     "y": -21.84,
-    "side": 3
+    "side": 3,
+    "img": "aspectoftheserpent.webp"
    },
    {
     "id": 111,
@@ -1592,7 +1602,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -28.4,
     "y": -31.09,
-    "side": 0
+    "side": 0,
+    "img": "entangle.webp"
    },
    {
     "id": 106,
@@ -1603,7 +1614,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -30.4,
     "y": -26.34,
-    "side": 1
+    "side": 1,
+    "img": "tornado.webp"
    },
    {
     "id": 113,
@@ -1650,7 +1662,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -36.53,
     "y": -24.77,
-    "side": 3
+    "side": 3,
+    "img": "aspectofthebear.webp"
    },
    {
     "id": 107,
@@ -1661,7 +1674,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -31.46,
     "y": -27.26,
-    "side": 3
+    "side": 3,
+    "img": "stormcloud.webp"
    },
    {
     "id": 114,
@@ -1685,7 +1699,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -35.07,
     "y": -26.15,
-    "side": 3
+    "side": 3,
+    "img": "aspectofthecat.webp"
    },
    {
     "id": 121,
@@ -1698,7 +1713,8 @@ export const PROPHECY_TREES = [
     "x": -34.63,
     "y": -30.01,
     "side": 3,
-    "level": 30
+    "level": 30,
+    "img": "fullmoon.webp"
    }
   ]
  },
@@ -2139,7 +2155,8 @@ export const PROPHECY_TREES = [
     "parents": [],
     "x": -18.4,
     "y": 28.62,
-    "side": 0
+    "side": 0,
+    "img": "arcanebladestaff.webp"
    },
    {
     "id": 164,
@@ -2148,7 +2165,8 @@ export const PROPHECY_TREES = [
     "parents": [],
     "x": -16.34,
     "y": 25.43,
-    "side": 3
+    "side": 3,
+    "img": "sorcererswand.webp"
    },
    {
     "id": 169,
@@ -2159,7 +2177,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -13.19,
     "y": 24.6,
-    "side": 2
+    "side": 2,
+    "img": "protego.webp"
    },
    {
     "id": 145,
@@ -2183,7 +2202,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -24.37,
     "y": 29.78,
-    "side": 3
+    "side": 3,
+    "img": "flameattunement.webp"
    },
    {
     "id": 151,
@@ -2194,7 +2214,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -20.88,
     "y": 32.49,
-    "side": 2
+    "side": 2,
+    "img": "frostattunement.webp"
    },
    {
     "id": 154,
@@ -2205,7 +2226,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -16.96,
     "y": 34.54,
-    "side": 2
+    "side": 2,
+    "img": "stormattunement.webp"
    },
    {
     "id": 146,
@@ -2217,7 +2239,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -15.44,
     "y": 29.57,
-    "side": 2
+    "side": 2,
+    "img": "mistystep.webp"
    },
    {
     "id": 165,
@@ -2228,18 +2251,20 @@ export const PROPHECY_TREES = [
     ],
     "x": -17.45,
     "y": 19.01,
-    "side": 0
+    "side": 0,
+    "img": "bombarda.webp"
    },
    {
     "id": 166,
     "name": "Glacius",
-    "desc": "The wand learns frost (hold RIGHT while power attacking): Glacius, a bolt that slows its target by half for four seconds; charged, Glacius Maxima slows a group; fully charged, Gelida Tempore slows the world around you for three seconds.",
+    "desc": "The wand learns frost (hold RIGHT while power attacking): Glacius, a bolt that slows its target by half for four seconds; charged, Glacius Maxima slows a group; fully charged, Gelida Tempore slows the world around you for six seconds.",
     "parents": [
      164
     ],
     "x": -10.04,
     "y": 23.77,
-    "side": 0
+    "side": 0,
+    "img": "glacius.webp"
    },
    {
     "id": 167,
@@ -2250,7 +2275,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -13.42,
     "y": 20.88,
-    "side": 0
+    "side": 0,
+    "img": "verdimillious.webp"
    },
    {
     "id": 168,
@@ -2261,7 +2287,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -16.89,
     "y": 22.22,
-    "side": 3
+    "side": 3,
+    "img": "descendo.webp"
    },
    {
     "id": 147,
@@ -2311,7 +2338,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -25.67,
     "y": 31.8,
-    "side": 3
+    "side": 3,
+    "img": "breathofflame.webp"
    },
    {
     "id": 159,
@@ -2322,7 +2350,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -22.18,
     "y": 34.51,
-    "side": 1
+    "side": 1,
+    "img": "frostwind.webp"
    },
    {
     "id": 161,
@@ -2333,7 +2362,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -18.26,
     "y": 36.55,
-    "side": 1
+    "side": 1,
+    "img": "stormcall.webp"
    },
    {
     "id": 152,
@@ -2370,7 +2400,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -26.96,
     "y": 33.82,
-    "side": 3
+    "side": 3,
+    "img": "mantleofflame.webp"
    },
    {
     "id": 160,
@@ -2381,7 +2412,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -23.48,
     "y": 36.53,
-    "side": 2
+    "side": 2,
+    "img": "winterskin.webp"
    },
    {
     "id": 162,
@@ -2392,7 +2424,8 @@ export const PROPHECY_TREES = [
     ],
     "x": -19.56,
     "y": 38.57,
-    "side": 2
+    "side": 2,
+    "img": "lightningcowl.webp"
    },
    {
     "id": 149,
