@@ -1,7 +1,7 @@
 // Zenderal release stage: 'Alpha' | 'Beta' | 'Release'
 export const ZENDERAL_STAGE = 'Release';
 // The released list's version, shown on the badges in place of the stage once it's 'Release'.
-export const ZENDERAL_VERSION = '1.0.0';
+export const ZENDERAL_VERSION = '1.0.1';
 
 // Social links, used by the home hero and the Zenderal page.
 export const LINKS = {
