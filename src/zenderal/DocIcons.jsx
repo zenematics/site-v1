@@ -254,6 +254,7 @@ export const HEADING_ICONS = {
   'known-issues': 'alert',
   credits: 'heart',
   'recommended-settings': 'sliders',
+  'playing-at-4k': 'gpu',
   'quick-wins': 'zap',
   upscaling: 'scale',
   'theo-s-render-pipeline': 'layers',

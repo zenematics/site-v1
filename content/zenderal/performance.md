@@ -13,7 +13,7 @@ If DLSS or frame generation won't start at all, go through the [DLSS & Frame Gen
 
 ## Recommended settings
 
-Pick your graphics card's maker below, find your card and follow the steps, then fine-tune with the quick wins. They're starting points for **1440p**, not benchmarks: drop the upscaling one step at 4K, and raise it one step at 1080p.
+Pick your graphics card's maker below, find your card and follow the steps, then fine-tune with the quick wins. They're starting points for **1440p**, not benchmarks: drop the upscaling one step at 4K, and raise it one step at 1080p. NVIDIA cards at 4K also need [different Neural Rendering settings](#performance/playing-at-4k).
 
 The upscaling column is the **Upscale Preset**, with the share of your resolution the game renders at, as the menu shows it. At 1440p (2560 × 1440):
 
@@ -99,12 +99,41 @@ DLSS, NVIDIA frame generation, Reflex and Neural Rendering need an NVIDIA RTX ca
 
 ---
 
+## Playing at 4K
+
+At 4K, two things behave differently from 1440p:
+
+- **Neural Rendering has over twice the pixels to process.** By default it runs after upscaling, on the full 3840 × 2160 image, so lowering the upscale preset doesn't make it any cheaper.
+- **Video memory fills up.** With default settings, Zenderal has used about 18 GB on a 32 GB RTX 5090, at 3360 × 1440. A 16 GB card such as the RTX 5080 will run close to full, and a full card causes stutter and FPS drops. Lowering the upscale preset barely helps, because textures stay the same size.
+
+Start from these instead of your card's row:
+
+| Card | Upscaling (Insert → Upscaling) | Neural Rendering (End) | Texture Downscaler |
+| ---- | ------------------------------ | ---------------------- | ------------------ |
+| **RTX 5090** | DLSS **Balanced** (0.59×) | **On**, one pass after upscaling | Not needed |
+| **RTX 5080, 4090, 4080** | DLSS **Performance** (0.5×) | **On**, Placement **Before upscaling** | On for 16 GB cards |
+| **Other RTX cards** | DLSS **Performance** (0.5×) | **Off** | On |
+
+Turn frame generation off while you tune. Once the game holds about 60 FPS, set it back to **x2**.
+
+### Running out of video memory
+
+Check **Task Manager → Performance → GPU → Dedicated GPU memory** while you play. If it sits near your card's limit, turn on **Texture Downscaler**. It ships with Zenderal, switched off:
+
+1. Close the game.
+2. In MO2, open the **Performance** separator and tick **Texture Downscaler**.
+3. Start the game again.
+
+It loads most large textures at 1K or 2K and never changes the files. Untick it to get full-size textures back. Still full? Turn off a few [heavy features](#performance/bottled-shaders) with **Load at Boot**.
+
+---
+
 ## Quick wins
 
 Low FPS? Try these in order. Each one gains more than the next.
 
 1. **Lower the upscale preset.** Insert → **Upscaling** → **Upscale Preset**: Balanced → Performance.
-2. **Make Neural Rendering cheaper.** Press **End** to open Theo's mod menu, then **Neural Rendering** → set **Placement** to **Before upscaling**, or untick it.
+2. **Make Neural Rendering cheaper.** Press **End** to open Theo's mod menu, then **Neural Rendering** → set **Placement** to **Before upscaling**, or untick it. At 4K, do this first.
 3. **Turn off a heavy shader feature.** See [what costs the most](#performance/bottled-shaders).
 4. **Keep frame generation at x2**, and only use it when the game already runs at about 60 FPS.
 
@@ -273,7 +302,7 @@ Still stuttering? Ask in the Zenderal [Discord](https://discord.com/invite/aunT9
 #### It hitches when entering new areas or cities
 
 - **Install on an SSD.** An NVMe drive is best. Zenderal is too big to stream from a hard drive.
-- **Video memory.** Hitching that gets worse the longer you play usually means the GPU is full. Check **Task Manager → Performance → GPU → Dedicated GPU memory**. On 8 GB cards, turn Neural Rendering off and switch off a few [heavy features](#performance/bottled-shaders) with **Load at Boot**.
+- **Video memory.** Hitching that gets worse the longer you play usually means the GPU is full. Check **Task Manager → Performance → GPU → Dedicated GPU memory**. If it's near the limit, turn on [Texture Downscaler](#performance/playing-at-4k). On 8 GB cards, also turn Neural Rendering off and switch off a few [heavy features](#performance/bottled-shaders) with **Load at Boot**.
 - **System memory.** Close browsers and other heavy apps, and set a fixed [page file](#readme/page-file) of at least 40 GB on an SSD.
 
 #### Motion feels uneven even at high FPS
