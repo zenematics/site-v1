@@ -165,8 +165,9 @@ export default function Prophecy() {
             itself when you earn your first point.
           </li>
           <li>
-            Each tree starts from its root talent. Sorcery has two, the Arcane Bladestaff and the Sorcerer's Wand, and you
-            can learn either or both. A talent unlocks once you have the one before it, and where two branches meet,
+            Each tree starts from its root talent. Two trees have two, and you can learn either or both: Sorcery's Arcane
+            Bladestaff and Sorcerer's Wand, and Occult's Corpse Fever (summons) and Soulglass (a floating orb that casts
+            soul magic). A talent unlocks once you have the one before it, and where two branches meet,
             either one is enough.
           </li>
           <li>

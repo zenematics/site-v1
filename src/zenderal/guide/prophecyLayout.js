@@ -1,14 +1,12 @@
-import { PROPHECY_EXTENT, PROPHECY_TREES } from './prophecy.js';
+import { PROPHECY_TREES } from './prophecy.js';
 
 // Where the Prophecy trees and their names sit on the radial map, shared by the guide's map (ProphecyMap.jsx) and
 // the overview's build-crafting section. Units are radial-map units (y up, start point at 0,0).
 
-// The art spans more than the talents, as in game (extent × 1.45 on a square canvas).
-export const BG = PROPHECY_EXTENT * 1.45;
-
-// Every tree's root sits on one circle this far from the start point. The game places them anywhere from 19 to 36
-// units out; each tree slides along its own spoke, so it keeps its angle and stays over its wedge of the art.
-const RING = 26;
+// Every tree's root sits on one circle this far from the start point. The game puts them
+// further out; each tree slides along its own spoke, so it keeps its angle and stays over its wedge of the art.
+// 33 is about as close in as Occult and Sorcery can come without their stars meeting.
+const RING = 33;
 
 function onRing(t) {
   const root = t.nodes.find((n) => n.parents.length === 0);
@@ -27,12 +25,17 @@ function onRing(t) {
 // Firearms' pistol branch) takes the next spot that's clear.
 const PLACED = PROPHECY_TREES.map(onRing);
 
-// The name's box [left, bottom, right, top] at the whole-map zoom, where a letter is about 2.4 units wide and 3 tall.
+// The map's size, from the furthest star; the game's own extent is for its wider ring. The art spans more than the
+// talents, as in game (extent × 1.45 on a square canvas).
+export const EXTENT = 1.344 * Math.max(...PLACED.flatMap((t) => t.nodes.map((n) => Math.hypot(n.x, n.y))));
+export const BG = EXTENT * 1.45;
+
+// The name's box [left, bottom, right, top] at the whole-map zoom, where a letter is about 2.8 units wide and 3.5 tall.
 function box({ name, anchor, baseline, label: [x, y] }) {
-  const w = name.length * 2.4;
+  const w = name.length * 2.8;
   const left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
-  const bottom = baseline === 'hanging' ? y - 3 : y;
-  return [left, bottom, left + w, bottom + 3];
+  const bottom = baseline === 'hanging' ? y - 3.5 : y;
+  return [left, bottom, left + w, bottom + 3.5];
 }
 const meets = (a, b) => a[0] < b[2] + 1 && b[0] < a[2] + 1 && a[1] < b[3] + 1 && b[1] < a[3] + 1;
 
@@ -58,7 +61,7 @@ export const TREES = PLACED.map((t) => {
   return { ...t, ...spot };
 });
 
-// The lines between the stars: a spoke from the start point to each tree's root (Sorcery has two), then each talent to its parents
+// The lines between the stars: a spoke from the start point to each tree's root (Sorcery and Occult have two), then each talent to its parents
 // (along the game's route when it bends). `a` and `b` are the `<tree id>:<node id>` keys at each end (`a` is null
 // for a spoke).
 export const EDGES = TREES.flatMap((t) => {

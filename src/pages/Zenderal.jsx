@@ -214,7 +214,7 @@ export default function Zenderal() {
     // The space beside the rail (above it on phones) that the circle, the ring and the art centre in. The start is
     // the screenshot covering the pin; the peak leaves room round the circle for the ring; the end is the art as
     // big as fits with its names (they reach about 0.26 of its width from the middle up and down, and to the sides
-    // Necromancy ends 0.19 out, its name about 9 font sizes long beyond that).
+    // the leftmost tree ends 0.19 out, its name about 9 font sizes long beyond that).
     const layout = () => {
       const W = pin.offsetWidth;
       const H = pin.offsetHeight;
